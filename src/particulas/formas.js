@@ -133,7 +133,7 @@ export const MARCOS = [0.1, 0.4, 0.7, 0.94]
 export function linha(n) {
   const r = rng(44)
   const pos = new Float32Array(n * 3), luz = new Float32Array(n), ordem = new Float32Array(n)
-  const curva = (s) => [-1.1 + 2.2 * s, 0.14 * Math.sin(s * Math.PI * 2.1 + 0.4)]
+  const curva = (s) => [-1.1 + 2.2 * s, 0.05 * Math.sin(s * Math.PI * 2.1 + 0.4)]
   for (let i = 0; i < n; i++) {
     let s, x, y, z, l
     if (r() < 0.3) {

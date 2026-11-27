@@ -124,16 +124,34 @@ async function rosto() {
   }
   await sharp(prev, { raw: { width: w, height: h, channels: 3 } }).png().toFile('_privado/mascara-previa.png')
 
-  // some suavemente perto do corte do pescoço
+  // contorno: pixel da máscara com vizinho fora dela (até 2 px) — reforça a silhueta
+  const borda = new Uint8Array(w * h)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (!m[y * w + x]) continue
+    let fora = false
+    for (let dy = -2; dy <= 2 && !fora; dy++) for (let dx = -2; dx <= 2 && !fora; dx++) {
+      const xx = x + dx, yy = y + dy
+      if (xx < 0 || yy < 0 || xx >= w || yy >= h || !m[yy * w + xx]) fora = true
+    }
+    borda[y * w + x] = fora ? 1 : 0
+  }
+
+  // luz da foto normalizada dentro da máscara (estica o contraste)
+  let lmin = 255, lmax = 0
+  for (let k = 0; k < m.length; k++) if (m[k]) { const L = lum(px[k * 4], px[k * 4 + 1], px[k * 4 + 2]); lmin = Math.min(lmin, L); lmax = Math.max(lmax, L) }
+  const ln = (r, g, b) => Math.min(1, Math.max(0, (lum(r, g, b) - lmin) / (lmax - lmin || 1)))
+
+  // densidade segue a luz (pele densa, cabelo mais ralo) + contorno forte; some perto do corte do pescoço
   const corte = h * 0.80, inicioFade = h * 0.66
+  const fade = (y) => (y < inicioFade ? 1 : Math.max(0, 1 - (y - inicioFade) / (corte - inicioFade)) ** 1.5)
   const { pos, luz } = amostrar(px, w, h, {
     n: N, semente: 11, profundidade: 0.12,
     peso: (r, g, b, a, x, y) => {
-      if (!m[y * w + x]) return 0
-      if (y < inicioFade) return 1
-      return Math.max(0, 1 - (y - inicioFade) / (corte - inicioFade)) ** 1.5
+      const k = y * w + x
+      if (!m[k]) return 0
+      return (0.22 + 0.78 * ln(r, g, b) ** 1.2 + (borda[k] ? 1.6 : 0)) * fade(y)
     },
-    luz: (r, g, b) => 0.45 + 0.55 * (lum(r, g, b) / 255),
+    luz: (r, g, b, a, x, y) => (borda[y * w + x] ? 1 : 0.3 + 0.7 * ln(r, g, b)),
   })
   return codificar(pos, luz)
 }
