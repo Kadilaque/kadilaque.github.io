@@ -55,6 +55,7 @@ main { position: relative; z-index: 2; }
   text-decoration: none; cursor: pointer; transition: background 0.25s, color 0.25s;
 }
 .botao:hover { background: transparent; color: var(--texto); }
+.botao, .janela-botao { text-shadow: none; }
 .botao-linha { background: transparent; color: var(--texto); border-color: rgba(236, 233, 245, 0.35); }
 .botao-linha:hover { border-color: var(--texto); }
 .acoes { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -198,7 +199,7 @@ main { position: relative; z-index: 2; }
   .numeros { grid-template-columns: 1fr; }
   .numeros li { padding-right: 0; padding-bottom: 18px; border-bottom: 1px solid var(--linha); }
   .janela-palco { aspect-ratio: 9 / 14; }
-  .janela-barra .janela-botao:first-of-type { display: none; }
+  .janela-barra button.janela-botao { display: none; }
   .sobre { grid-template-columns: 1fr; gap: 22px; }
   .trilho { height: auto; margin: 60px 0 0; }
   .trilho-fixo { position: static; height: auto; }
@@ -206,6 +207,13 @@ main { position: relative; z-index: 2; }
   .marcos li { position: static; transform: none; width: auto; text-align: left; opacity: 1; }
   .contato { justify-content: flex-end; padding-bottom: 110px; }
 }
+
+/* ---------- entrada do texto (opacidade; continua acessível) ---------- */
+[data-revelar] { opacity: 0; transform: translateY(26px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+[data-revelar].visivel { opacity: 1; transform: none; }
+.sem-movimento [data-revelar] { opacity: 1; transform: none; }
+.pular { position: fixed; left: 12px; top: -60px; z-index: 10; background: var(--texto); color: var(--fundo); padding: 10px 14px; font-family: var(--mono); font-size: 11px; text-decoration: none; }
+.pular:focus { top: 12px; }
 
 /* ---------- sem movimento ---------- */
 .sem-movimento [data-entrada] { animation: none; opacity: 1; transform: none; }

@@ -30,6 +30,12 @@ describe('posicaoDaEtapa', () => {
   it('no celular tudo fica centralizado', () => {
     for (let i = 0; i < SEQUENCIA.length; i++) expect(posicaoDaEtapa(i, 390).x).toBe(0)
   })
+  it('tablet em pé (mais alto que largo) usa o layout centralizado do celular', () => {
+    for (let i = 0; i < SEQUENCIA.length; i++) expect(posicaoDaEtapa(i, 820, 1180).x).toBe(0)
+  })
+  it('computador deitado continua com a forma à direita', () => {
+    expect(posicaoDaEtapa(0, 1440, 900).x).toBeGreaterThan(0)
+  })
   it('toda etapa tem escala positiva', () => {
     for (const w of [390, 1440]) for (let i = 0; i < SEQUENCIA.length; i++) {
       expect(posicaoDaEtapa(i, w).escala).toBeGreaterThan(0)

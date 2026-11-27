@@ -85,8 +85,10 @@ export default function CampoDePontos({ formas, ordem, n }) {
     m.ry += ((estado.mouse.ativo ? estado.mouse.y : 0) - m.ry) * dt * 2
 
     const cfg = (i, vec) => {
-      const c = posicaoDaEtapa(i, size.width)
-      const esc = c.largura ? (c.escala * hw) / 1.1 : c.escala * hh
+      const c = posicaoDaEtapa(i, size.width, size.height)
+      const emPe = size.width < CELULAR || size.height > size.width
+      const base = emPe ? Math.min(hh, hw * 1.25) : hh
+      const esc = c.largura ? (c.escala * hw) / 1.1 : c.escala * base
       const [ry, rx] = giro(SEQUENCIA[i], tempo, m.rx, m.ry)
       vec.set(c.x * hw, c.y * hh, esc, ry)
       return rx
@@ -101,7 +103,7 @@ export default function CampoDePontos({ formas, ordem, n }) {
     u.uPesoLinha.value = SEQUENCIA[para] === 'linha' ? t : SEQUENCIA[de] === 'linha' ? 1 - t : 0
     u.uDesenho.value = estado.desenho
     u.uPixelRatio.value = state.gl.getPixelRatio()
-    const celular = size.width < CELULAR
+    const celular = size.width < CELULAR || size.height > size.width
     u.uTamanho.value = celular ? 3.2 : 3.1
     u.uOpacidade.value = celular ? 0.6 : 1
   })

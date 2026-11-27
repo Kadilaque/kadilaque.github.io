@@ -5,13 +5,13 @@ import { MARCOS } from '../particulas/formas.js'
 // Onde cada marco fica na tela, casando com a linha de pontos (escala 0.82 em sequencia.js).
 const posMarco = (s) => 50 + ((-1.1 + 2.2 * s) / 1.1) * 0.82 * 50
 
-export function Abertura({ irPara }) {
+export function Abertura({ irPara, interativo }) {
   return (
     <header className="abertura" id="topo">
       <div className="abertura-texto">
         <p className="rotulo" data-entrada>{pessoa.rotulo}</p>
         <h1 data-entrada>
-          {pessoa.nome.split(' ').map((p) => <span key={p}>{p}</span>)}
+          {pessoa.nome.split(' ').map((p) => <span key={p}>{p}{' '}</span>)}
           <em>{pessoa.sobrenome}</em>
         </h1>
         <p className="abertura-frase" data-entrada>{pessoa.frase}</p>
@@ -20,7 +20,7 @@ export function Abertura({ irPara }) {
           <a className="botao botao-linha" href={pessoa.curriculo} download>Currículo (PDF)</a>
         </div>
       </div>
-      <p className="abertura-dica" aria-hidden="true">passe o mouse nos pontos</p>
+      {interativo && <p className="abertura-dica" aria-hidden="true">passe o mouse nos pontos</p>}
       <span className="ancora" data-p="0" />
     </header>
   )
@@ -103,7 +103,7 @@ export function AteAqui() {
             ))}
           </ol>
         </div>
-        <span className="ancora fim-trilho" data-desenho="1" />
+        <span className="ancora fim-trilho" data-desenho="1" data-p="4" />
       </div>
     </section>
   )

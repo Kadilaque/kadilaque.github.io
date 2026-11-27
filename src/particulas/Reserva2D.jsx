@@ -11,14 +11,14 @@ export default function Reserva2D() {
     const canvas = ref.current
     const desenhar = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const w = window.innerWidth, h = window.innerHeight
+      const w = canvas.clientWidth || window.innerWidth, h = canvas.clientHeight || window.innerHeight
       canvas.width = w * dpr; canvas.height = h * dpr
       const ctx = canvas.getContext('2d')
       ctx.scale(dpr, dpr)
       const n = w < 768 ? 6000 : 12000
       const { pos, luz } = decodificar(rostoJson, n)
-      const c = posicaoDaEtapa(0, w)
-      const cx = w / 2 + (c.x * w) / 2, cy = h / 2 - (c.y * h) / 2, esc = (c.escala * h) / 2
+      const c = posicaoDaEtapa(0, w, h)
+      const cx = w / 2 + (c.x * w) / 2, cy = h / 2 - (c.y * h) / 2, esc = (c.escala * ((w < 768 || h > w) ? Math.min(h, w * 1.25) : h)) / 2
       for (let i = 0; i < n; i++) {
         const x = cx + pos[i * 3] * esc, y = cy - pos[i * 3 + 1] * esc
         const t = Math.min(1, Math.max(0, pos[i * 3] * 0.35 + 0.5))

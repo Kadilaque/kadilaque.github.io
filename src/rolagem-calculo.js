@@ -14,3 +14,8 @@ export function interpolar(y, pontos) {
   }
   return fim[1]
 }
+
+/** Fator de aproximação calibrado pra 60 fps, corrigido pro tempo real do quadro (dt em segundos). */
+export function fatorSuave(k, dt) {
+  return Math.min(1, 1 - Math.pow(1 - k, dt * 60))
+}

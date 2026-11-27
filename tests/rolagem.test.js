@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { interpolar } from '../src/rolagem-calculo.js'
+import { interpolar, fatorSuave } from '../src/rolagem-calculo.js'
 
 describe('interpolar (rolagem → progresso das formas)', () => {
   const pontos = [[0, 0], [1000, 1], [3000, 2], [5000, 5]]
@@ -13,4 +13,17 @@ describe('interpolar (rolagem → progresso das formas)', () => {
     expect(interpolar(2000, [[3000, 2], [1000, 1]])).toBeCloseTo(1.5)
   })
   it('sem pontos devolve 0', () => expect(interpolar(10, [])).toBe(0))
+  it('platô: dois marcadores com o mesmo valor seguram a forma entre eles', () => {
+    const p = [[0, 3], [100, 4], [500, 4], [800, 5]]
+    expect(interpolar(300, p)).toBe(4)
+  })
+})
+
+describe('fatorSuave (aproximação que não depende do FPS)', () => {
+  it('a 60 fps devolve o próprio fator', () => expect(fatorSuave(0.1, 1 / 60)).toBeCloseTo(0.1))
+  it('a 20 fps anda o mesmo tanto que 3 quadros a 60 fps', () => {
+    const tres = 1 - (1 - 0.1) ** 3
+    expect(fatorSuave(0.1, 1 / 20)).toBeCloseTo(tres)
+  })
+  it('nunca passa de 1', () => expect(fatorSuave(0.5, 10)).toBeLessThanOrEqual(1))
 })

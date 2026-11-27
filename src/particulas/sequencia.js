@@ -20,8 +20,9 @@ export const CELULAR = 768
  * x: -1 (borda esquerda) .. 1 (borda direita); y: -1 (embaixo) .. 1 (em cima);
  * escala: fração da meia-altura da tela (na linha: fração da meia-largura).
  */
-export function posicaoDaEtapa(indice, largura) {
-  if (largura < CELULAR) {
+export function posicaoDaEtapa(indice, largura, altura = 0) {
+  // celular, ou qualquer tela em pé (tablet), usa o layout centralizado
+  if (largura < CELULAR || altura > largura) {
     const celular = [
       { x: 0, y: 0.34, escala: 0.46 },
       { x: 0, y: 0.3, escala: 0.42 },
