@@ -51,6 +51,7 @@ export default function Folha({ aberta, fechar }) {
         <div className="folha-texto">
           {h.paragrafos.map((t) => <p key={t}>{t}</p>)}
           {h.desfechoForte && <p className="desfecho"><strong>{h.desfechoForte}</strong> {h.desfecho}</p>}
+          {h.aprendi && <p className="aprendi">{h.aprendi}</p>}
         </div>
         {h.numeros && (
           <ul className="folha-numeros">

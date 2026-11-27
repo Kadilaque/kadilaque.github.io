@@ -191,6 +191,7 @@ img { display: block; max-width: 100%; }
 .folha-texto p { color: var(--texto-2); font-size: 16.5px; line-height: 1.75; margin-bottom: 16px; }
 .desfecho { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--borda); }
 .desfecho strong { display: block; color: var(--texto); font-size: 24px; font-weight: 500; letter-spacing: -0.03em; margin-bottom: 4px; }
+.aprendi { margin-top: 18px; padding: 16px 18px; border-radius: 14px; background: var(--fundo-2); border: 1px solid var(--borda); }
 .folha-numeros { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 34px 0; }
 .folha-numeros li { padding: 16px; border-radius: 14px; background: var(--fundo-2); border: 1px solid var(--borda); display: flex; flex-direction: column; gap: 4px; }
 .folha-numeros strong { font-size: 30px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
