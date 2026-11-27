@@ -1,17 +1,23 @@
-import { useEffect, useRef, useState } from 'react'
-import { Topo, Projetos, AteAqui, Contato } from './secoes/Secoes.jsx'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Abertura from './secoes/Abertura.jsx'
+import Projeto from './secoes/Projeto.jsx'
+import Folha from './secoes/Folha.jsx'
+import Sobre from './secoes/Sobre.jsx'
+import BarraFixa from './secoes/BarraFixa.jsx'
+import Tema from './secoes/Tema.jsx'
+import { cisne, landing } from './conteudo.js'
 import { iniciarRolagem } from './rolagem.js'
 
-const LINKS = [
-  ['#cisne', 'Cisne Branco'],
-  ['#primeiro-cliente', 'Primeiro cliente'],
-  ['#ate-aqui', 'Até aqui'],
-  ['#contato', 'Contato'],
+const ITENS = [
+  [cisne.id, cisne.menu],
+  [landing.id, landing.menu],
+  ['sobre', 'Sobre'],
 ]
 
 export default function App() {
   const [semMovimento] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-  const rolagem = useRef({ irPara: (a) => document.querySelector(a)?.scrollIntoView() })
+  const rolagem = useRef({ irPara: (a) => document.querySelector(a)?.scrollIntoView(), pausar() {}, voltar() {} })
+  const [folha, setFolha] = useState(null)
 
   useEffect(() => {
     const r = iniciarRolagem({ semMovimento })
@@ -20,25 +26,21 @@ export default function App() {
   }, [semMovimento])
 
   const irPara = (alvo) => rolagem.current.irPara(alvo)
-  const clique = (href) => (e) => { e.preventDefault(); irPara(href) }
+  const abrir = useCallback((projeto, demo) => { rolagem.current.pausar(); setFolha({ projeto, demo }) }, [])
+  const fechar = useCallback(() => { rolagem.current.voltar(); setFolha(null) }, [])
 
   return (
     <>
-      <a className="pular" href="#projetos">Pular para os projetos</a>
-      <nav className="menu" aria-label="Seções">
-        <a href="#topo" className="menu-marca" onClick={clique('#topo')}>
-          <span className="menu-logo" aria-hidden="true" />Márcio Gabriel
-        </a>
-        <ul>
-          {LINKS.map(([href, nome]) => <li key={href}><a href={href} onClick={clique(href)}>{nome}</a></li>)}
-        </ul>
-      </nav>
+      <a className="pular" href="#cisne">Pular para os projetos</a>
+      <Tema />
       <main>
-        <Topo irPara={irPara} animar={!semMovimento} />
-        <Projetos />
-        <AteAqui />
-        <Contato />
+        <Abertura irPara={irPara} />
+        <Projeto dados={cisne} abrir={abrir} />
+        <Projeto dados={landing} abrir={abrir} />
+        <Sobre />
       </main>
+      <BarraFixa itens={ITENS} irPara={irPara} />
+      <Folha aberta={folha} fechar={fechar} />
     </>
   )
 }

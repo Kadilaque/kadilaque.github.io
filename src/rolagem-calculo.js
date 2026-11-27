@@ -19,9 +19,3 @@ export function interpolar(y, pontos) {
 export function fatorSuave(k, dt) {
   return Math.min(1, 1 - Math.pow(1 - k, dt * 60))
 }
-
-/** Velocidade da rolagem (px por quadro, do Lenis) → graus de curvatura dos cards, limitado a ±7. */
-export function curvaDaRolagem(velocidade) {
-  const MAX = 7
-  return Math.max(-MAX, Math.min(MAX, velocidade * 0.18)) || 0
-}
