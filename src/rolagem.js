@@ -1,10 +1,8 @@
-// Liga a rolagem da página às formas dos pontos e às animações de entrada do texto.
-// Marcadores no HTML: data-p="N" (quando o marcador chega a 55% da tela, a forma vale N)
-// e data-desenho="N" (quanto da linha do tempo já apareceu, 0..1).
+// Rolagem suave (Lenis), cards que entortam com a velocidade, linha do tempo que se desenha
+// e entrada do texto ao aparecer na tela.
+// Marcadores no HTML: data-desenho="N" (quando chega a 55% da tela, a linha do tempo vale N, 0..1).
 import Lenis from 'lenis'
-import { gsap } from 'gsap'
-import { interpolar, fatorSuave } from './rolagem-calculo.js'
-import { estado } from './estado.js'
+import { interpolar, fatorSuave, curvaDaRolagem } from './rolagem-calculo.js'
 
 const LINHA_DA_TELA = 0.55
 
@@ -17,15 +15,13 @@ function medir(atributo) {
   ])
 }
 
-// Entrada do texto: só opacidade e posição (o texto continua acessível pra leitor de tela e Tab).
+// Entrada do texto: só opacidade e posição (continua acessível pra leitor de tela e Tab).
 function iniciarEntradas() {
-  const els = document.querySelectorAll('[data-revelar]')
-  const mostrar = (el) => { el.classList.add('visivel') }
-  const obs = new IntersectionObserver((entradas) => {
-    for (const e of entradas) if (e.isIntersecting) { mostrar(e.target); obs.unobserve(e.target) }
+  const mostrar = (el) => el.classList.add('visivel')
+  const obs = new IntersectionObserver((es) => {
+    for (const e of es) if (e.isIntersecting) { mostrar(e.target); obs.unobserve(e.target) }
   }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 })
-  els.forEach((el) => obs.observe(el))
-  // quem chega pelo teclado vê na hora
+  document.querySelectorAll('[data-revelar]').forEach((el) => obs.observe(el))
   const foco = (e) => { const el = e.target.closest?.('[data-revelar]'); if (el) mostrar(el) }
   document.addEventListener('focusin', foco)
   return () => { obs.disconnect(); document.removeEventListener('focusin', foco) }
@@ -33,87 +29,45 @@ function iniciarEntradas() {
 
 export function iniciarRolagem({ semMovimento }) {
   const limpar = []
-  const ouvir = (alvo, evento, fn, op) => { alvo.addEventListener(evento, fn, op); limpar.push(() => alvo.removeEventListener(evento, fn, op)) }
-
-  let pontosP = medir('data-p')
+  const raiz = document.documentElement
   let pontosD = medir('data-desenho')
-  let ultimaLargura = window.innerWidth, ultimaAltura = window.innerHeight, espera
-  const remedir = () => { pontosP = medir('data-p'); pontosD = medir('data-desenho') }
-  const remedirDepois = () => {
-    // barra de endereço do celular aparecendo/sumindo não conta como mudança de tamanho
-    const mudouLargura = window.innerWidth !== ultimaLargura
-    const mudouMuito = Math.abs(window.innerHeight - ultimaAltura) > 120
-    if (!mudouLargura && !mudouMuito) return
-    ultimaLargura = window.innerWidth; ultimaAltura = window.innerHeight
-    clearTimeout(espera); espera = setTimeout(remedir, 150)
-  }
-  ouvir(window, 'resize', remedirDepois)
-  const ro = new ResizeObserver(() => { clearTimeout(espera); espera = setTimeout(remedir, 150) })
+  let espera
+  const remedir = () => { pontosD = medir('data-desenho') }
+  const remedirDepois = () => { clearTimeout(espera); espera = setTimeout(remedir, 150) }
+  const ro = new ResizeObserver(remedirDepois)
   ro.observe(document.querySelector('main'))
   limpar.push(() => ro.disconnect())
   document.fonts?.ready.then(remedir)
 
-  // mouse / toque
-  const mover = (e) => {
-    estado.mouse.x = (e.clientX / window.innerWidth) * 2 - 1
-    estado.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1
-    estado.mouse.ativo = true
-  }
-  const sair = () => { estado.mouse.ativo = false }
-  ouvir(window, 'pointermove', mover, { passive: true })
-  ouvir(window, 'pointerdown', mover, { passive: true })
-  ouvir(document.documentElement, 'pointerleave', sair)
-  ouvir(window, 'pointerup', (e) => { if (e.pointerType !== 'mouse') sair() })
-  ouvir(window, 'pointercancel', sair) // toque que virou rolagem
-  ouvir(window, 'blur', sair)
-
   const pularProEndereco = (rolar) => {
-    if (!location.hash) return
-    const alvo = document.querySelector(location.hash)
-    if (!alvo) return
-    document.fonts?.ready.then(() => {
-      rolar(alvo)
-      remedir()
-      estado.p = interpolar(window.scrollY, pontosP)
-      estado.desenho = interpolar(window.scrollY, pontosD)
-    })
+    const alvo = location.hash && document.querySelector(location.hash)
+    if (alvo) document.fonts?.ready.then(() => rolar(alvo))
   }
 
   if (semMovimento) {
-    estado.p = 0
-    estado.desenho = 1
-    document.documentElement.classList.add('sem-movimento')
+    raiz.classList.add('sem-movimento')
+    raiz.style.setProperty('--desenho', '1')
     pularProEndereco((el) => el.scrollIntoView())
-    return {
-      irPara: (alvo) => document.querySelector(alvo)?.scrollIntoView(),
-      destruir: () => limpar.forEach((f) => f()),
-    }
+    return { irPara: (a) => document.querySelector(a)?.scrollIntoView(), destruir: () => limpar.forEach((f) => f()) }
   }
 
   limpar.push(iniciarEntradas())
 
-  const raiz = document.documentElement
   const lenis = new Lenis({ duration: 1.15, smoothWheel: true })
-  const tique = (t, dtMs) => {
-    lenis.raf(t * 1000)
-    const dt = Math.min(0.1, (dtMs || 16.7) / 1000)
-    const y = window.scrollY
-    const alvoP = interpolar(y, pontosP)
-    const alvoD = interpolar(y, pontosD)
-    // pulo grande (link direto pra uma seção): não fica preso numa forma do meio do caminho
-    const k = Math.abs(alvoP - estado.p) > 1.5 ? 0.25 : 0.09
-    estado.p += (alvoP - estado.p) * fatorSuave(k, dt)
-    estado.desenho += (alvoD - estado.desenho) * fatorSuave(0.12, dt)
-    raiz.style.setProperty('--desenho', estado.desenho.toFixed(3))
+  let curva = 0, desenho = 0, ultimo = performance.now(), raf
+  const quadro = (agora) => {
+    raf = requestAnimationFrame(quadro)
+    const dt = Math.min(0.1, (agora - ultimo) / 1000); ultimo = agora
+    lenis.raf(agora)
+    curva += (curvaDaRolagem(lenis.velocity) - curva) * fatorSuave(0.12, dt)
+    desenho += (interpolar(window.scrollY, pontosD) - desenho) * fatorSuave(0.12, dt)
+    raiz.style.setProperty('--curva', `${curva.toFixed(2)}deg`)
+    raiz.style.setProperty('--desenho', desenho.toFixed(3))
   }
-  gsap.ticker.add(tique)
-  gsap.ticker.lagSmoothing(0)
-  limpar.push(() => { gsap.ticker.remove(tique); lenis.destroy() })
+  raf = requestAnimationFrame(quadro)
+  limpar.push(() => { cancelAnimationFrame(raf); lenis.destroy() })
 
-  pularProEndereco((el) => lenis.scrollTo(el, { immediate: true }))
+  pularProEndereco((el) => { lenis.scrollTo(el, { immediate: true }); desenho = interpolar(window.scrollY, pontosD) })
 
-  return {
-    irPara: (alvo) => lenis.scrollTo(alvo, { offset: -20 }),
-    destruir: () => limpar.forEach((f) => f()),
-  }
+  return { irPara: (a) => lenis.scrollTo(a, { offset: -20 }), destruir: () => limpar.forEach((f) => f()) }
 }

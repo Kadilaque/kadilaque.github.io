@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { interpolar, fatorSuave } from '../src/rolagem-calculo.js'
+import { interpolar, fatorSuave, curvaDaRolagem } from '../src/rolagem-calculo.js'
 
 describe('interpolar (rolagem → progresso das formas)', () => {
   const pontos = [[0, 0], [1000, 1], [3000, 2], [5000, 5]]
@@ -26,4 +26,16 @@ describe('fatorSuave (aproximação que não depende do FPS)', () => {
     expect(fatorSuave(0.1, 1 / 20)).toBeCloseTo(tres)
   })
   it('nunca passa de 1', () => expect(fatorSuave(0.5, 10)).toBeLessThanOrEqual(1))
+})
+
+describe('curvaDaRolagem (quanto o card entorta)', () => {
+  it('parado não entorta', () => expect(curvaDaRolagem(0)).toBe(0))
+  it('rolando pra baixo entorta pra um lado, pra cima pro outro', () => {
+    expect(curvaDaRolagem(20)).toBeGreaterThan(0)
+    expect(curvaDaRolagem(-20)).toBeLessThan(0)
+  })
+  it('nunca passa de 7 graus, mesmo rolando muito rápido', () => {
+    expect(curvaDaRolagem(5000)).toBe(7)
+    expect(curvaDaRolagem(-5000)).toBe(-7)
+  })
 })
