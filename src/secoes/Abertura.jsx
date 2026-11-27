@@ -10,19 +10,18 @@ export default function Abertura({ irPara }) {
         </p>
         <h1 className="frase">{pessoa.frase}</h1>
         <p className="apresento">
-          Sou <strong>{pessoa.nome}</strong>, auxiliar de despachante na <span className="destaque">Salineira</span> e
-          estudante de Ciência da Computação na <span className="destaque">UVA</span>.
+          Olá, me chamo <strong>Márcio Gabriel</strong> e esse é meu portfólio. Atualmente trabalho como auxiliar de
+          despachante e como <span className="destaque">sonhador em tempo integral</span>. Desejo uma vaga na área de TI,
+          para poder me aprimorar como profissional e botar em prática tantas coisas que tenho em mente.
         </p>
         <p>
-          Fiz o <a href="#cisne" onClick={ir('#cisne')}>Cisne Branco</a>, o sistema que a portaria de um condomínio
-          usa todo dia, e o site do meu <a href="#primeiro-cliente" onClick={ir('#primeiro-cliente')}>primeiro cliente</a>.
+          Faço <span className="destaque">Ciência da Computação na Universidade Veiga de Almeida</span>, e já venho
+          desenvolvendo e estudando a área desde um pouco antes de entrar na faculdade. Com uma parte da minha família
+          muito ligada à tecnologia, esse era o meu destino.
         </p>
         <p>
-          Gosto de ir atrás do problema de verdade em vez de sair chutando. Agora estou procurando minha primeira vaga em TI.
-        </p>
-        <p>
-          Me chama no <a href={`mailto:${pessoa.email}`}>e-mail</a> ou no{' '}
-          <a href={pessoa.linkedin} target="_blank" rel="noopener">LinkedIn</a>.
+          Gosto da parte de solução de problemas, de automação e, claro, de ver as pessoas satisfeitas com o meu
+          trabalho. Não tem nada que consiga descrever isso.
         </p>
         <div className="acoes">
           <a className="botao" href="#cisne" onClick={ir('#cisne')}>Ver projetos</a>
