@@ -1,35 +1,36 @@
-import Terminal from './Terminal.jsx'
 import { cisne, landing } from '../conteudo.js'
-
-function Janela({ nome, children }) {
-  return (
-    <figure className="janela-print">
-      <div className="janela-print-barra"><span className="pontos" aria-hidden="true"><i /><i /><i /></span><code>{nome}</code></div>
-      <div className="imagem">{children}</div>
-    </figure>
-  )
-}
+import Terminal from './Terminal.jsx'
+import { Inclinar, Numero, Palavras, Rotulo } from './Pecas.jsx'
 
 export function Cisne({ abrir }) {
   return (
-    <section className="secao projeto" id="cisne" data-fase="0" aria-labelledby="cisne-titulo">
-      <p className="rotulo" data-bloco="Projeto"><span>01 · projeto · {cisne.status}</span></p>
-      <h2 id="cisne-titulo" className="titulo-projeto" data-bloco="Projeto"><span>{cisne.titulo}</span></h2>
-      <p className="projeto-linha" data-bloco="Descricao"><span>{cisne.linha}</span></p>
-      <ul className="numeros" data-bloco="Numeros">
-        {cisne.numeros.map((n) => <li key={n.texto}><strong>{n.valor}</strong><span>{n.texto}</span></li>)}
-      </ul>
-      <div className="cisne-grade">
-        <div data-bloco="Terminal"><Terminal inicial={cisne.encomendas} /></div>
-        <div className="prints" data-bloco="Prints">
-          {cisne.prints.map((p) => <Janela nome={p.legenda} key={p.src}><img src={p.src} alt={p.alt} loading="lazy" /></Janela>)}
+    <section className="secao projeto" id="cisne" aria-labelledby="cisne-titulo">
+      <div className="zigue">
+        <div className="zigue-texto">
+          <Rotulo n="01">{cisne.status}</Rotulo>
+          <Palavras texto={cisne.titulo} id="cisne-titulo" className="titulo-secao" />
+          <p className="texto-corrido" data-surgir>{cisne.linha}</p>
+          <ul className="numeros" data-surgir>
+            <li><Numero alvo={55919} texto="55.919" /><span>encomendas registradas</span></li>
+            <li><Numero alvo={10033} texto="10.033" /><span>só em outubro</span></li>
+            <li><Numero desce={[25, '<1 s']} texto="menos de 1 segundo" /><span>pra abrir. Antes eram 25</span></li>
+          </ul>
+          <p className="acoes" data-surgir>
+            <button type="button" className="link" onClick={() => abrir(cisne, false)}>Ler a história <i>→</i></button>
+            <button type="button" className="link" onClick={() => abrir(cisne, true)}>Abrir a demo <i>↗</i></button>
+          </p>
+        </div>
+        <div className="zigue-midia" data-surgir>
+          <Terminal inicial={cisne.encomendas} />
         </div>
       </div>
-      <div className="acoes" data-bloco="Historia">
-        <span>
-          <button type="button" className="link" onClick={() => abrir(cisne, false)}>Ler a história <i>→</i></button>
-          <button type="button" className="link" onClick={() => abrir(cisne, true)}>Testar a demo <i>→</i></button>
-        </span>
+      <div className="prints">
+        {cisne.prints.map((p, i) => (
+          <figure key={p.src} className="print" data-surgir style={{ '--atraso': `${i * 140}ms` }}>
+            <Inclinar><img src={p.src} alt={p.alt} loading="lazy" /></Inclinar>
+            <figcaption>{p.legenda}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   )
@@ -37,19 +38,22 @@ export function Cisne({ abrir }) {
 
 export function Consultorio({ abrir }) {
   return (
-    <section className="secao projeto" id="primeiro-cliente" data-fase="0" aria-labelledby="landing-titulo">
-      <p className="rotulo" data-bloco="Projeto"><span>02 · projeto · {landing.status}</span></p>
-      <h2 id="landing-titulo" className="titulo-projeto" data-bloco="Projeto"><span>{landing.titulo}</span></h2>
-      <p className="projeto-linha" data-bloco="Descricao"><span>{landing.linha}</span></p>
-      <div className="landing-telas" data-bloco="Telas">
-        <Janela nome={landing.link.texto}><img src={landing.print.src} alt={landing.print.alt} loading="lazy" /></Janela>
-        <div className="celular imagem"><img src={landing.celular.src} alt={landing.celular.alt} loading="lazy" /></div>
-      </div>
-      <div className="acoes" data-bloco="Link">
-        <span>
-          <button type="button" className="link" onClick={() => abrir(landing, false)}>Ler a história <i>→</i></button>
-          <a className="link" href={landing.link.href} target="_blank" rel="noopener">{landing.link.texto} <i>↗</i></a>
-        </span>
+    <section className="secao projeto" id="consultorio" aria-labelledby="consultorio-titulo">
+      <div className="zigue zigue-invertido">
+        <div className="zigue-midia profundidade" data-surgir>
+          <Inclinar className="prof-tela"><img src={landing.print.src} alt={landing.print.alt} loading="lazy" /></Inclinar>
+          <img className="prof-celular" src={landing.celular.src} alt={landing.celular.alt} loading="lazy" />
+        </div>
+        <div className="zigue-texto">
+          <Rotulo n="02">Primeiro cliente · {landing.status}</Rotulo>
+          <Palavras texto={landing.titulo} id="consultorio-titulo" className="titulo-secao" />
+          <p className="texto-corrido" data-surgir>{landing.linha}</p>
+          <ul className="etiquetas" data-surgir>{landing.tecnologias.map((t) => <li key={t}>{t}</li>)}</ul>
+          <p className="acoes" data-surgir>
+            <button type="button" className="link" onClick={() => abrir(landing, false)}>Ler a história <i>→</i></button>
+            <a className="link" href={landing.link.href} target="_blank" rel="noopener">{landing.link.texto} <i>↗</i></a>
+          </p>
+        </div>
       </div>
     </section>
   )
