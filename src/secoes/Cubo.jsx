@@ -24,17 +24,17 @@ export default function Cubo({ animar = true }) {
       camera.position.set(0, 0, 7.2)
 
       const geo = new THREE.BoxGeometry(2, 2, 2)
-      const corpo = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x050505, roughness: 0.32, metalness: 0.75 }))
-      const arestas = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x4a5055 }))
+      const corpo = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x0a0a0b, roughness: 0.28, metalness: 0.6 }))
+      const arestas = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: 0x6e737a }))
       const cubo = new THREE.Group()
       cubo.add(corpo, arestas)
       cubo.rotation.set(0.55, 0.75, 0)
       cena.add(cubo)
 
       // luz fraca: só o suficiente pra separar as faces do preto do fundo
-      cena.add(new THREE.AmbientLight(0xffffff, 0.15))
-      const luz = new THREE.DirectionalLight(0xffffff, 1.4); luz.position.set(-3, 4, 5); cena.add(luz)
-      const contra = new THREE.DirectionalLight(0x9281f7, 0.5); contra.position.set(4, -2, -3); cena.add(contra)
+      cena.add(new THREE.AmbientLight(0xffffff, 0.3))
+      const luz = new THREE.DirectionalLight(0xffffff, 2.6); luz.position.set(-3, 4, 5); cena.add(luz)
+      const contra = new THREE.DirectionalLight(0x9281f7, 1.1); contra.position.set(4, -2, -3); cena.add(contra)
 
       const ajustar = () => {
         const w = el.clientWidth, h = el.clientHeight

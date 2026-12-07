@@ -2,29 +2,53 @@
 
 export const pessoa = {
   nome: 'Márcio Gabriel Xavier Vieira',
-  assinatura: 'márcio',
-  frase: 'Programando entre um despacho e outro.',
+  curto: 'Márcio Gabriel',
+  aviso: 'Procurando minha primeira vaga em TI',
+  frase: 'Gosto de resolver problemas com código.',
+  resumo: 'Estudo Ciência da Computação na Universidade Veiga de Almeida e faço sistemas, automações e jogos. Já tenho um sistema meu rodando todo dia numa portaria.',
   email: 'angel.marciogabriel2304@gmail.com',
   github: 'https://github.com/Kadilaque',
+  githubUsuario: 'Kadilaque',
   linkedin: 'https://www.linkedin.com/in/m%C3%A1rcio-gabriel-xavier-vieira-2462922b0',
+  linkedinUsuario: 'márcio-gabriel-xavier-vieira',
   curriculo: '/assets/curriculo-marcio-gabriel-xavier-vieira.pdf',
+}
+
+export const sobre = {
+  titulo: 'Sonhador em tempo integral.',
+  paragrafos: [
+    'Olá, me chamo Márcio Gabriel e esse é meu portfólio. Sou sonhador em tempo integral e desejo uma vaga na área de TI, para poder me aprimorar como profissional e botar em prática tantas coisas que tenho em mente.',
+    'Faço Ciência da Computação na Universidade Veiga de Almeida, e já venho desenvolvendo e estudando a área desde um pouco antes de entrar na faculdade. Com uma parte da minha família muito ligada à tecnologia, esse era o meu destino.',
+    'Comecei a programar de tanto observar meu irmão e meu tio. Eu admirava aquelas famosas letrinhas coloridas na tela e ficava impressionado de ver aquilo virar tanta coisa diferente.',
+  ],
+  cartoes: [
+    {
+      titulo: 'O que eu gosto de programar',
+      texto: 'Sistemas que resolvem problemas de verdade, automações e jogos. Gosto da parte de solução de problemas e, claro, de ver as pessoas satisfeitas com o meu trabalho. Não tem nada que consiga descrever isso.',
+    },
+    {
+      titulo: 'O que eu já programei',
+      texto: 'O sistema de encomendas que a portaria de um condomínio usa todo dia, o site do meu primeiro cliente, jogos em Godot, criadores de fichas de RPG e apps de computador com Electron.',
+    },
+  ],
 }
 
 export const cisne = {
   id: 'cisne',
-  menu: 'Cisne Branco',
-  icone: '/cisne-demo/cisne.jpg',
   titulo: 'Cisne Branco',
-  linha: 'O sistema de encomendas da portaria de um condomínio.',
-  meta: ['Desenvolvedor', 'desde jun 2026', 'em uso todo dia'],
+  linha: 'O sistema de encomendas da portaria de um condomínio. Registra a chegada, cadastra e entrega cada encomenda ao morador, com assinatura na tela.',
+  status: 'em uso todo dia · desde jun 2026',
   encomendas: 55919,
-  cards: [
-    { tipo: 'imagem', selo: 'Em uso', src: '/assets/projetos/cisne-painel.png', alt: 'Painel do Cisne Branco com 55.919 encomendas no total e 921 aguardando retirada. Nomes dos moradores ocultados.', legenda: 'Painel da portaria' },
-    { tipo: 'bipar', selo: 'Experimente' },
-    { tipo: 'numero', selo: 'História', grande: '25 s → <1 s', texto: 'O sistema chegou a levar 25 segundos pra abrir. Hoje abre em menos de um.', legenda: 'Como eu resolvi' },
-    { tipo: 'imagem', selo: 'Print', src: '/assets/projetos/cisne-modos.png', alt: 'Tela inicial do Cisne Branco com os três modos: Encomendas, Baixa e Scanner.', legenda: 'Três modos: Scanner, Cadastro e Baixa' },
-    { tipo: 'demo', selo: 'Demo', texto: 'Uma cópia com dados inventados, pra você mexer à vontade.', legenda: 'Testar a demo' },
+  numeros: [
+    { valor: '55.919', texto: 'encomendas registradas' },
+    { valor: '10.033', texto: 'só em outubro' },
+    { valor: '<1 s', texto: 'pra abrir. Antes eram 25' },
   ],
+  prints: [
+    { src: '/assets/projetos/cisne-painel.png', alt: 'Painel do Cisne Branco com 55.919 encomendas no total e 921 aguardando retirada. Nomes dos moradores ocultados.', legenda: 'painel.html' },
+    { src: '/assets/projetos/cisne-modos.png', alt: 'Tela inicial do Cisne Branco com os três modos: Encomendas, Baixa e Scanner.', legenda: 'modos.html' },
+  ],
+  tecnologias: ['JavaScript', 'Firebase Firestore', 'Firebase Hosting', 'Firebase Authentication'],
   historia: {
     rotulo: 'Cisne Branco · desde junho de 2026',
     chamada: '25 segundos pra abrir. Às vezes, nem abria.',
@@ -56,18 +80,13 @@ export const cisne = {
 
 export const landing = {
   id: 'primeiro-cliente',
-  menu: 'Primeiro cliente',
-  letra: 'M',
   titulo: 'Consultório médico',
-  linha: 'Meu primeiro cliente, que chegou por indicação.',
-  meta: ['Landing page', 'jan 2026'],
+  linha: 'Meu primeiro cliente, que chegou por indicação. Fiz tudo, da conversa inicial até a publicação no domínio dela.',
+  status: 'no ar · jan 2026',
   link: { href: 'https://dramarcelinanogueira.com', texto: 'dramarcelinanogueira.com' },
-  cards: [
-    { tipo: 'imagem', selo: 'No ar', src: '/assets/projetos/medica.jpg', alt: 'Página inicial do site da Dra. Marcelina Nogueira.', legenda: 'Página inicial' },
-    { tipo: 'imagem', selo: 'Print', src: '/assets/projetos/medica-abordagem.jpg', alt: 'Seção "Abordagem Ortomolecular" do site.', legenda: 'Seção de abordagem' },
-    { tipo: 'celular', selo: 'Celular', src: '/assets/projetos/medica-celular.jpg', alt: 'O site aberto num celular.', legenda: 'No celular' },
-    { tipo: 'demo', selo: 'Ao vivo', texto: 'O site publicado, direto aqui dentro.', legenda: 'Ver ao vivo' },
-  ],
+  print: { src: '/assets/projetos/medica-abordagem.jpg', alt: 'Seção "Abordagem Ortomolecular" do site do consultório.' },
+  celular: { src: '/assets/projetos/medica-celular.jpg', alt: 'O site do consultório aberto num celular.' },
+  tecnologias: ['HTML', 'CSS', 'JavaScript'],
   historia: {
     rotulo: 'Primeiro cliente · janeiro de 2026',
     chamada: 'Meu primeiro cliente veio por indicação.',
@@ -85,15 +104,15 @@ export const landing = {
   },
 }
 
-export const sobre = {
-  experiencia: [
-    { onde: 'Salineira', oque: 'Auxiliar de despachante', quando: '2026 – hoje' },
-    { onde: 'Cisne Branco', oque: 'Desenvolvedor', quando: '2026 – hoje' },
-    { onde: 'Consultório médico', oque: 'Landing page', quando: '2026' },
-    { onde: 'Universidade Veiga de Almeida', oque: 'Ciência da Computação', quando: 'em curso' },
-  ],
-  comecei: [
-    'Comecei a programar de tanto observar meu irmão e meu tio. Eu admirava aquelas famosas letrinhas coloridas na tela e ficava impressionado de ver aquilo virar tanta coisa diferente.',
-    'O que eu mais tenho gostado no desenvolvimento é resolver problemas e pendências. É prazeroso ver as coisas funcionando como devem e as pessoas satisfeitas.',
-  ],
-}
+// logos das ferramentas (cores originais, servidas pelo Simple Icons)
+export const ferramentas = [
+  ['javascript', 'JavaScript'], ['react', 'React'], ['nodedotjs', 'Node.js'], ['vite', 'Vite'],
+  ['firebase', 'Firebase'], ['supabase', 'Supabase'], ['python', 'Python'], ['godotengine', 'Godot'],
+  ['electron', 'Electron'], ['git', 'Git'],
+]
+
+export const experiencia = [
+  { onde: 'Cisne Branco', oque: 'Desenvolvedor', quando: '2026 – hoje' },
+  { onde: 'Consultório médico', oque: 'Landing page', quando: '2026' },
+  { onde: 'Universidade Veiga de Almeida', oque: 'Ciência da Computação', quando: 'em curso' },
+]

@@ -1,40 +1,54 @@
-import { useEffect, useState } from 'react'
-import { pessoa, sobre } from '../conteudo.js'
-import { horaBrasilia } from '../util.js'
+import { sobre, ferramentas, experiencia } from '../conteudo.js'
 
-function Relogio() {
-  const [hora, setHora] = useState(() => horaBrasilia())
-  useEffect(() => {
-    const id = setInterval(() => setHora(horaBrasilia()), 15000)
-    return () => clearInterval(id)
-  }, [])
-  return <time>{hora}</time>
+export function Sobre() {
+  return (
+    <section className="secao" id="sobre" aria-labelledby="sobre-titulo">
+      <p className="secao-rotulo" data-revelar>sobre</p>
+      <div className="sobre-grade">
+        <h2 id="sobre-titulo" className="titulo-secao" data-revelar>{sobre.titulo}</h2>
+        <div className="sobre-texto" data-revelar>
+          {sobre.paragrafos.map((t) => <p key={t}>{t}</p>)}
+        </div>
+      </div>
+      <div className="duas-colunas">
+        {sobre.cartoes.map((c) => (
+          <article className="cartao" key={c.titulo} data-revelar>
+            <h3>{c.titulo}</h3>
+            <p>{c.texto}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
 }
 
-export default function Sobre() {
+export function Ferramentas() {
   return (
-    <section className="sobre" id="sobre" aria-labelledby="sobre-titulo">
-      <div className="coluna">
-        <h2 id="sobre-titulo" data-revelar>Experiência</h2>
-        <ul className="experiencia" data-revelar>
-          {sobre.experiencia.map((x) => (
-            <li key={x.onde}><strong>{x.onde}</strong><span>{x.oque} / {x.quando}</span></li>
-          ))}
-        </ul>
-        <details className="comecei" data-revelar>
-          <summary>Como eu comecei <span aria-hidden="true">⌄</span></summary>
-          {sobre.comecei.map((t) => <p key={t}>{t}</p>)}
-        </details>
-        <div className="contato" data-revelar>
-          <p>Bora conversar? Me chama em <a href={`mailto:${pessoa.email}`}>{pessoa.email}</a></p>
-          <ul>
-            <li><a href={pessoa.linkedin} target="_blank" rel="noopener">LinkedIn ↗</a></li>
-            <li><a href={pessoa.github} target="_blank" rel="noopener">GitHub ↗</a></li>
-            <li><a href={pessoa.curriculo} download>Currículo ↓</a></li>
-          </ul>
-        </div>
-        <footer className="rodape">márcio. 2026 · Brasília <Relogio /></footer>
-      </div>
+    <section className="secao" id="ferramentas" aria-labelledby="ferramentas-titulo">
+      <p className="secao-rotulo" data-revelar>ferramentas</p>
+      <h2 id="ferramentas-titulo" className="titulo-secao" data-revelar>O que eu uso.</h2>
+      <ul className="logos" data-revelar>
+        {ferramentas.map(([slug, nome]) => (
+          <li key={slug}>
+            <img src={`https://cdn.simpleicons.org/${slug}`} alt="" width="34" height="34" loading="lazy" />
+            <span>{nome}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+export function Experiencia() {
+  return (
+    <section className="secao" id="experiencia" aria-labelledby="exp-titulo">
+      <p className="secao-rotulo" data-revelar>experiência</p>
+      <h2 id="exp-titulo" className="titulo-secao" data-revelar>Até aqui.</h2>
+      <ul className="lista-exp" data-revelar>
+        {experiencia.map((x) => (
+          <li key={x.onde}><strong>{x.onde}</strong><span>{x.oque}</span><code>{x.quando}</code></li>
+        ))}
+      </ul>
     </section>
   )
 }
