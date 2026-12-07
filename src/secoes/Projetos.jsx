@@ -1,74 +1,56 @@
 import Terminal from './Terminal.jsx'
 import { cisne, landing } from '../conteudo.js'
 
-const IconeCaixa = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" strokeWidth="1.5" aria-hidden="true">
-    <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" /><path d="m3 8 9 5 9-5M12 13v8" />
-  </svg>
-)
-const IconeFolha = () => (
-  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" strokeWidth="1.5" aria-hidden="true">
-    <path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19Z" /><path d="M5 19 13 11" />
-  </svg>
-)
-
 function Janela({ nome, children }) {
   return (
     <figure className="janela-print">
       <div className="janela-print-barra"><span className="pontos" aria-hidden="true"><i /><i /><i /></span><code>{nome}</code></div>
-      {children}
+      <div className="imagem">{children}</div>
     </figure>
   )
 }
 
-function Cabeca({ icone, titulo, status, linha, tecnologias }) {
+export function Cisne({ abrir }) {
   return (
-    <div className="projeto-cabeca">
-      <span className="icone-caixa">{icone}</span>
-      <h3>{titulo}</h3>
-      <p className="status"><span className="dot dot-verde" />{status}</p>
-      <p className="projeto-linha">{linha}</p>
-      <ul className="badges">{tecnologias.map((t) => <li key={t}>{t}</li>)}</ul>
-    </div>
+    <section className="secao projeto" id="cisne" data-fase="0" aria-labelledby="cisne-titulo">
+      <p className="rotulo" data-bloco="Projeto"><span>01 · projeto · {cisne.status}</span></p>
+      <h2 id="cisne-titulo" className="titulo-projeto" data-bloco="Projeto"><span>{cisne.titulo}</span></h2>
+      <p className="projeto-linha" data-bloco="Descricao"><span>{cisne.linha}</span></p>
+      <ul className="numeros" data-bloco="Numeros">
+        {cisne.numeros.map((n) => <li key={n.texto}><strong>{n.valor}</strong><span>{n.texto}</span></li>)}
+      </ul>
+      <div className="cisne-grade">
+        <div data-bloco="Terminal"><Terminal inicial={cisne.encomendas} /></div>
+        <div className="prints" data-bloco="Prints">
+          {cisne.prints.map((p) => <Janela nome={p.legenda} key={p.src}><img src={p.src} alt={p.alt} loading="lazy" /></Janela>)}
+        </div>
+      </div>
+      <div className="acoes" data-bloco="Historia">
+        <span>
+          <button type="button" className="link" onClick={() => abrir(cisne, false)}>Ler a história <i>→</i></button>
+          <button type="button" className="link" onClick={() => abrir(cisne, true)}>Testar a demo <i>→</i></button>
+        </span>
+      </div>
+    </section>
   )
 }
 
-export default function Projetos({ abrir }) {
+export function Consultorio({ abrir }) {
   return (
-    <section className="secao" id="projetos" aria-labelledby="projetos-titulo">
-      <p className="secao-rotulo" data-revelar>projetos</p>
-      <h2 id="projetos-titulo" className="titulo-secao" data-revelar>O que já está no ar.</h2>
-
-      <article className="painel" id={cisne.id} data-revelar>
-        <div className="painel-topo">
-          <Cabeca icone={<IconeCaixa />} titulo={cisne.titulo} status={cisne.status} linha={cisne.linha} tecnologias={cisne.tecnologias} />
-          <Terminal inicial={cisne.encomendas} />
-        </div>
-        <ul className="numeros">
-          {cisne.numeros.map((n) => <li key={n.texto}><strong>{n.valor}</strong><span>{n.texto}</span></li>)}
-        </ul>
-        <div className="prints">
-          {cisne.prints.map((p) => (
-            <Janela nome={p.legenda} key={p.src}><img src={p.src} alt={p.alt} loading="lazy" /></Janela>
-          ))}
-        </div>
-        <div className="acoes">
-          <button type="button" className="link-seta" onClick={() => abrir(cisne, false)}>Ler a história <span aria-hidden="true">›</span></button>
-          <button type="button" className="botao" onClick={() => abrir(cisne, true)}>Testar a demo</button>
-        </div>
-      </article>
-
-      <article className="painel painel-landing" id={landing.id} data-revelar>
-        <Cabeca icone={<IconeFolha />} titulo={landing.titulo} status={landing.status} linha={landing.linha} tecnologias={landing.tecnologias} />
-        <div className="landing-telas">
-          <Janela nome={landing.link.texto}><img src={landing.print.src} alt={landing.print.alt} loading="lazy" /></Janela>
-          <div className="celular"><img src={landing.celular.src} alt={landing.celular.alt} loading="lazy" /></div>
-        </div>
-        <div className="acoes">
-          <button type="button" className="link-seta" onClick={() => abrir(landing, false)}>Ler a história <span aria-hidden="true">›</span></button>
-          <a className="botao" href={landing.link.href} target="_blank" rel="noopener">Ver o site no ar</a>
-        </div>
-      </article>
+    <section className="secao projeto" id="primeiro-cliente" data-fase="0" aria-labelledby="landing-titulo">
+      <p className="rotulo" data-bloco="Projeto"><span>02 · projeto · {landing.status}</span></p>
+      <h2 id="landing-titulo" className="titulo-projeto" data-bloco="Projeto"><span>{landing.titulo}</span></h2>
+      <p className="projeto-linha" data-bloco="Descricao"><span>{landing.linha}</span></p>
+      <div className="landing-telas" data-bloco="Telas">
+        <Janela nome={landing.link.texto}><img src={landing.print.src} alt={landing.print.alt} loading="lazy" /></Janela>
+        <div className="celular imagem"><img src={landing.celular.src} alt={landing.celular.alt} loading="lazy" /></div>
+      </div>
+      <div className="acoes" data-bloco="Link">
+        <span>
+          <button type="button" className="link" onClick={() => abrir(landing, false)}>Ler a história <i>→</i></button>
+          <a className="link" href={landing.link.href} target="_blank" rel="noopener">{landing.link.texto} <i>↗</i></a>
+        </span>
+      </div>
     </section>
   )
 }

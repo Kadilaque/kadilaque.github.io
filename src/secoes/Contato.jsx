@@ -10,27 +10,18 @@ function Relogio() {
 
 export default function Contato() {
   return (
-    <section className="secao" id="contato" aria-labelledby="contato-titulo">
-      <p className="secao-rotulo" data-revelar>contato</p>
-      <h2 id="contato-titulo" className="titulo-secao" data-revelar>Bora conversar.</h2>
-      <p className="contato-texto" data-revelar>Se você tem uma vaga, um projeto ou uma pergunta sobre o que eu fiz aqui, me chama.</p>
-      <figure className="codigo" data-revelar>
-        <div className="janela-print-barra"><span className="pontos" aria-hidden="true"><i /><i /><i /></span><code>contato.js</code></div>
-        <pre>
-          <span className="c-key">const</span> contato = {'{'}{'\n'}
-          {'  '}email: <a className="c-str" href={`mailto:${pessoa.email}`}>"{pessoa.email}"</a>,{'\n'}
-          {'  '}linkedin: <a className="c-str" href={pessoa.linkedin} target="_blank" rel="noopener">"{pessoa.linkedinUsuario}"</a>,{'\n'}
-          {'  '}github: <a className="c-str" href={pessoa.github} target="_blank" rel="noopener">"{pessoa.githubUsuario}"</a>,{'\n'}
-          {'}'}
-        </pre>
-      </figure>
-      <div className="acoes" data-revelar>
-        <a className="botao" href={`mailto:${pessoa.email}`}>Mandar um e-mail</a>
-        <a className="link-seta" href={pessoa.curriculo} download>Baixar currículo <span aria-hidden="true">›</span></a>
-      </div>
+    <section className="secao contato" id="contato" data-fase="0" aria-labelledby="contato-titulo">
+      <p className="rotulo" data-bloco="Contato"><span>06 · contato</span></p>
+      <h2 id="contato-titulo" className="titulo-gigante" data-bloco="Contato"><span>Bora conversar.</span></h2>
+      <p className="contato-texto" data-bloco="Contato"><span>Se você tem uma vaga, um projeto ou uma pergunta sobre o que eu fiz aqui, me chama.</span></p>
+      <ul className="contato-links" data-bloco="Email">
+        <li><a className="link link-grande" href={`mailto:${pessoa.email}`}>{pessoa.email.split('@')[0]}<wbr />@{pessoa.email.split('@')[1]} <i>→</i></a></li>
+        <li><a className="link" href={pessoa.linkedin} target="_blank" rel="noopener">LinkedIn <i>↗</i></a></li>
+        <li><a className="link" href={pessoa.github} target="_blank" rel="noopener">GitHub <i>↗</i></a></li>
+        <li><a className="link" href={pessoa.curriculo} download>Currículo <i>↓</i></a></li>
+      </ul>
       <footer className="rodape">
-        <a href={pessoa.github} target="_blank" rel="noopener">GitHub</a>
-        <a href={pessoa.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <span>{pessoa.nome}</span>
         <span>Brasília <Relogio /></span>
       </footer>
     </section>
