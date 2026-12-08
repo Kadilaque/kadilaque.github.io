@@ -421,7 +421,8 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
 /* ── CADASTRO: duas colunas ─────────────────────────────────────────────── */
 .cad{flex:1;display:grid;grid-template-columns:minmax(0,1fr) var(--w-resumo,340px);gap:0;min-height:0}
 .cad-form{overflow-y:auto;padding:0 28px 40px}
-.bloco{border:1px solid var(--borda);border-radius:var(--r-card);padding:18px 20px;margin-bottom:12px;background:var(--sup)}
+.bloco{border:1px solid var(--borda);border-radius:var(--r-card);padding:18px 20px;margin-bottom:12px;background:var(--sup);transition:border-color .4s}
+.bloco.proxima{border-color:var(--azul-borda)}
 .bloco-tit{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);margin-bottom:14px}
 .bloco-tit .n{font-family:var(--mono);font-size:11px;color:var(--txt4);border:1px solid var(--borda);border-radius:var(--r-pill);padding:1px 7px}
 .bloco-tit .ok{margin-left:auto;color:var(--retirado);display:none}
@@ -1248,9 +1249,9 @@ const C={morador:null,local:'',transp:'',cores:[],tam:'',qtd:1};
 function montarCadastro(){
   $('prox-num').innerHTML=`<span class="mono">#${NUM}</span>`;
   $('c-locais').innerHTML=LOCAIS.map(([s,ops])=>`<div class="secao"><small>${s}</small><div class="ops">${ops.map(o=>`<button class="op${o.length>3?' txt':''}" data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
-  $('c-locais').onclick=e=>{const b=e.target.closest('.op');if(!b)return;C.local=b.dataset.v;document.querySelectorAll('#c-locais .op').forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();};
+  $('c-locais').onclick=e=>{const b=e.target.closest('.op');if(!b)return;C.local=b.dataset.v;document.querySelectorAll('#c-locais .op').forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();avancar('b-local');};
   $('c-transp').innerHTML=Object.keys(TRANSP).map(t=>`<button class="cor-op" data-v="${t}"><span class="ponto" style="background:${TRANSP[t]}"></span>${t}</button>`).join('');
-  $('c-transp').onclick=e=>{const b=e.target.closest('.cor-op');if(!b)return;C.transp=b.dataset.v;document.querySelectorAll('#c-transp .cor-op').forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();};
+  $('c-transp').onclick=e=>{const b=e.target.closest('.cor-op');if(!b)return;C.transp=b.dataset.v;document.querySelectorAll('#c-transp .cor-op').forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();avancar('b-transp');};
   $('c-cores').innerHTML=Object.entries(CORES).map(([n,c])=>`<button class="cor-op" data-v="${n}"><span class="ponto" style="background:${c}"></span>${n}</button>`).join('');
   $('c-cores').onclick=e=>{const b=e.target.closest('.cor-op');if(!b)return;b.classList.toggle('on');C.cores=[...document.querySelectorAll('#c-cores .cor-op.on')].map(x=>x.dataset.v);atualizarResumo();};
   $('c-tam').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.tam=b.textContent;[...$('c-tam').children].forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();};
@@ -1265,12 +1266,26 @@ function montarCadastro(){
     box.innerHTML=r.length?r.map(x=>`<div class="r" data-n="${esc(x.nome)}"><span><span class="${x.marca?'nome marcado':''}">${esc(x.nome)}</span>${x.marca?`<div class="motivo"><i class="ti ti-alert-triangle"></i>${esc(x.marca)}</div>`:''}</span><small>${esc(x.lote)} / ${esc(x.un)}</small></div>`).join(''):'<div class="r" style="color:var(--txt3)">Nenhum morador — cadastrar novo?</div>';
     box.classList.add('on');
   };
+  nome.addEventListener('keydown',e=>{if(e.key!=='Enter'||!$('c-auto').classList.contains('on'))return;const r=$('c-auto').querySelector('.r[data-n]');if(!r)return;e.preventDefault();e.stopPropagation();escolherMorador(MORADORES.find(x=>x.nome===r.dataset.n));});
   $('c-auto').onclick=e=>{const r=e.target.closest('.r[data-n]');if(!r)return;escolherMorador(MORADORES.find(x=>x.nome===r.dataset.n));};
   $('c-locais').insertAdjacentHTML('beforebegin','<div id="c-sug-local"></div>');
   $('c-transp').insertAdjacentHTML('beforebegin','<div id="c-sug-transp"></div>');
   $('c-rastreio').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.stopPropagation();identificarCodigo();}});
   $('c-rastreio').addEventListener('change',identificarCodigo);
   atualizarResumo();
+}
+// Etapa confirmada → rola sozinho até a próxima que falta (só se ela não estiver toda à vista)
+const ETAPAS=['b-morador','b-local','b-transp','b-det'];
+function avancar(de){
+  const i=ETAPAS.indexOf(de);let alvo=ETAPAS.slice(i+1).map(id=>$(id)).find(b=>!b.classList.contains('feito'));
+  if(!alvo)return;
+  alvo.classList.remove('fechado');
+  const box=alvo.closest('.cad-form');if(!box)return;
+  const rb=box.getBoundingClientRect(),ra=alvo.getBoundingClientRect(),folga=parseFloat(getComputedStyle(box).paddingBottom)||0;
+  const visivel=ra.top>=rb.top&&ra.bottom<=rb.bottom-Math.min(folga,90);
+  if(!visivel)box.scrollTo({top:box.scrollTop+(ra.top-rb.top)-12,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  document.querySelectorAll('.bloco.proxima').forEach(b=>b.classList.remove('proxima'));
+  alvo.classList.add('proxima');clearTimeout(avancar._t);avancar._t=setTimeout(()=>alvo.classList.remove('proxima'),1400);
 }
 function qtd(d){C.qtd=Math.max(1,C.qtd+d);$('c-qtd').value=C.qtd;atualizarResumo();}
 function atualizarResumo(){
@@ -1313,7 +1328,7 @@ const prefixo=c=>(String(c).toUpperCase().match(/^[A-Z]+/)||[''])[0];
 function escolherMorador(m){
   if(!m)return;
   C.morador=m;$('c-nome').value=m.nome;$('c-lote').value=m.lote;$('c-un').value=m.un;$('c-auto').classList.remove('on');
-  sugerirLocal();atualizarResumo();
+  sugerirLocal();atualizarResumo();avancar('b-morador');
 }
 function sugerirLocal(){
   const box=$('c-sug-local');box.innerHTML='';
