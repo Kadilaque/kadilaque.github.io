@@ -85,7 +85,28 @@ button{cursor:pointer;background:none;border:none}
 .casca[data-menu="topo"] .grupo-itens{top:calc(100% + 8px)}
 .casca[data-menu="embaixo"] .grupo-itens{bottom:calc(100% + 8px)}
 .grupo.aberto .grupo-itens{display:block!important}
-.casca[data-menu="topo"] .grupo-nome .ti-chevron-down,.casca[data-menu="embaixo"] .grupo-nome .ti-chevron-down{display:inline-block}
+/* topo: grupos sem setinha; abrem ao passar o mouse ou clicar */
+.casca[data-menu="topo"] .grupo:hover .grupo-itens{display:block}
+.casca[data-menu="topo"] .grupo-itens::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+/* embaixo: DOCK — barra flutuante só com ícones, cresce de leve ao passar o mouse */
+.casca[data-menu="embaixo"] .menu{justify-self:center;width:max-content;max-width:calc(100vw - 32px);height:auto;margin:0 0 12px;padding:7px 9px;gap:0;border:1px solid var(--borda);border-radius:22px;background:var(--sup);overflow:visible}
+.casca[data-menu="embaixo"] .marca-cisne{padding:0 4px 0 2px}
+.casca[data-menu="embaixo"] .marca-cisne div{display:none}
+.casca[data-menu="embaixo"] .marca-cisne img{width:36px;height:36px;border-radius:10px}
+.casca[data-menu="embaixo"] .grupo{display:flex;align-items:center}
+.casca[data-menu="embaixo"] .grupo::before{content:"";width:1px;height:26px;background:var(--borda);margin:0 7px}
+.casca[data-menu="embaixo"] .grupo-nome{display:none}
+.casca[data-menu="embaixo"] .grupo-itens{display:flex!important;position:static;min-width:0;background:none;border:0;padding:0;gap:2px}
+.casca[data-menu="embaixo"] .item{width:44px;height:44px;padding:0;justify-content:center;border-radius:12px;background:none!important;transform-origin:50% 100%;transition:transform .18s cubic-bezier(.3,.7,.4,1)}
+.casca[data-menu="embaixo"] .item i{font-size:21px;color:var(--txt2)}
+.casca[data-menu="embaixo"] .item:hover i,.casca[data-menu="embaixo"] .item.ativo i{color:var(--txt)}
+.casca[data-menu="embaixo"] .item.ativo i{color:var(--azul)}
+.casca[data-menu="embaixo"] .item:hover{transform:translateY(-6px) scale(1.3)}
+.casca[data-menu="embaixo"] .item:has(+ .item:hover),.casca[data-menu="embaixo"] .item:hover + .item{transform:translateY(-2px) scale(1.12)}
+.casca[data-menu="embaixo"] .item .txt{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) scale(.77);transform-origin:50% 100%;background:var(--elev);border:1px solid var(--borda);color:var(--txt);border-radius:8px;padding:4px 10px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .12s;white-space:nowrap;overflow:visible}
+.casca[data-menu="embaixo"] .item:hover .txt{opacity:1}
+.casca[data-menu="embaixo"] .item.ativo::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--azul)}
+@media (prefers-reduced-motion:reduce){.casca[data-menu="embaixo"] .item{transition:none;transform:none!important}}
 .grupo-nome .ti-chevron-down{display:none;font-size:14px}
 .casca[data-menu="embaixo"] .grupo-nome .ti-chevron-down{transform:rotate(180deg)}
 
@@ -139,6 +160,88 @@ body.arrastando *{pointer-events:none}
 .btn-ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--txt2);border:1px solid transparent}
 .btn-ic:hover{background:var(--hover);color:var(--txt)}
 .usuario{position:relative}
+/* EQUIPE — ranking + conquistas */
+#t-equipe .lista-col{container-type:inline-size}
+#eq-corpo{padding:0 28px 40px}
+#t-equipe .filtros{justify-content:space-between}
+.av{width:30px;height:30px;border-radius:50%;background:var(--elev);border:1px solid var(--borda);display:inline-grid;place-items:center;font-size:11px;font-weight:500;color:var(--txt2);flex-shrink:0}
+.av.grande{width:46px;height:46px;font-size:15px}
+.medalha{width:9px;height:9px;border-radius:50%;flex-shrink:0;display:inline-block}
+.ouro{background:#F2C94C}.prata{background:#C0C7D1}.bronze{background:#CD8B5A}
+.eq-podio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end;margin:6px 0 8px}
+.pod{border:1px solid var(--borda);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;cursor:pointer;background:var(--sup);min-width:0;animation:surge .35s ease both}
+.pod:hover{border-color:var(--borda-campo)}
+.pod.sel{border-color:var(--azul-borda);background:var(--azul-fundo)}
+.pod.p1{order:2;padding:22px 18px;border-color:rgba(242,201,76,.4)}
+.pod.p1.sel{border-color:var(--azul-borda)}
+.pod.p2{order:1}.pod.p3{order:3}
+.pod .pos{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--txt3)}
+.pod-quem{display:flex;align-items:center;gap:10px;min-width:0}
+.pod-nome{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod .pts{font-family:var(--mono);font-size:28px;letter-spacing:-.03em;line-height:1}
+.pod.p1 .pts{font-size:36px}
+.pod .pts small{font-size:13px;color:var(--txt3);letter-spacing:0}
+.pod-det{font-size:12px;color:var(--txt3)}
+.eq-sec{font-size:11px;color:var(--txt4);text-transform:uppercase;letter-spacing:.08em;margin:26px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.eq-sec small{text-transform:none;letter-spacing:0;font-size:12px}
+.rk{display:grid;grid-template-columns:28px minmax(0,1fr) 84px 72px 70px 170px;align-items:center;gap:12px;min-height:50px;padding:0 12px;border-radius:12px;border:1px solid transparent;cursor:pointer;animation:surge .35s ease both;font-size:14px}
+.rk+.rk{margin-top:2px}
+.rk:hover{background:var(--hover)}
+.rk.sel{background:var(--azul-fundo);border-color:var(--azul-borda)}
+.rk-cab{min-height:30px;cursor:default;font-size:11px;color:var(--txt4);text-transform:uppercase;letter-spacing:.08em;animation:none}
+.rk-cab:hover{background:none}
+.rk>.mono{color:var(--txt2)}
+.rk-pos{color:var(--txt3)!important}
+.rk-quem{display:flex;align-items:center;gap:10px;min-width:0}
+.rk-nome{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.voce{font-size:11px;color:var(--txt4);margin-left:4px}
+.rk-pts{display:flex;align-items:center;gap:10px}
+.rk-pts b{font-weight:500;min-width:50px;text-align:right}
+.barra{flex:1;height:4px;border-radius:4px;background:var(--borda);overflow:hidden;display:block}
+.barra>i{display:block;height:100%;background:var(--azul);border-radius:4px}
+.eq-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cat{border:1px solid var(--borda);border-radius:16px;padding:14px 16px;min-width:0}
+.cat-tit{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);margin-bottom:8px}
+.cat-tit i{font-size:16px;color:var(--txt3)}
+.cat-lin{display:flex;align-items:center;gap:10px;padding:6px 4px;border-radius:8px;cursor:pointer;font-size:13px}
+.cat-lin:hover{background:var(--hover)}
+.cat-nome{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cat-lin .mono{color:var(--txt2)}
+.eq-titulos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tit-card{border:1px solid var(--borda);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px;cursor:pointer;min-width:0}
+.tit-card:hover{border-color:var(--borda-campo)}
+.tit-card.ouro-borda{border-color:rgba(242,201,76,.4)}
+.tit-ic{font-size:20px;color:var(--txt3);margin-bottom:6px}
+.ouro-borda .tit-ic{color:#F2C94C}
+.tit-nome{font-size:14px}
+.tit-desc{font-size:12px;color:var(--txt3)}
+.tit-quem{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:14px;min-width:0}
+.tit-quem>span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tit-qto{font-size:12px;color:var(--txt3)}
+.ht{display:grid;grid-template-columns:100px repeat(4,minmax(0,1fr));gap:12px;padding:10px 12px;border-bottom:1px solid var(--borda);font-size:13px;color:var(--txt2);align-items:center}
+.ht>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ht>span[data-u]{cursor:pointer}.ht>span[data-u]:hover{color:var(--txt)}
+.ht small{color:var(--txt4);margin-left:4px}
+.ht-cab{font-size:11px;color:var(--txt4);text-transform:uppercase;letter-spacing:.08em;border-bottom:0}
+.eq-camp{max-width:420px}
+.eq-pcab{gap:14px;align-items:center}
+.eq-pcab small{font-size:12px;color:var(--txt3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--borda);border-radius:9999px;font-size:12.5px;color:var(--txt2)}
+.chip i{font-size:15px;color:var(--txt3)}
+.chip.tit{border-color:rgba(242,201,76,.4);color:var(--txt)}
+.chip.tit i{color:#F2C94C}
+.nada{font-size:13px;color:var(--txt4)}
+.marco{margin-bottom:12px}
+.marco-l{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:6px}
+.marco-l small{color:var(--txt3);font-size:12px}
+.marco .barra{height:6px}
+.mm{display:grid;grid-template-columns:86px minmax(0,1fr) 60px 30px;gap:10px;align-items:center;font-size:13px;padding:5px 0;color:var(--txt2)}
+.mm .mono{text-align:right}
+.mm-pos{color:var(--txt3);font-size:12px;text-align:right}
+.nota{font-size:11.5px;color:var(--txt4);margin-top:10px}
+@container (max-width:860px){.rk{grid-template-columns:28px minmax(0,1fr) 120px}.rk>:nth-child(3),.rk>:nth-child(4),.rk>:nth-child(5){display:none}.eq-titulos{grid-template-columns:1fr 1fr}.eq-cats{grid-template-columns:1fr}.ht{grid-template-columns:80px repeat(2,minmax(0,1fr))}.ht>:nth-child(4),.ht>:nth-child(5){display:none}}
+@container (max-width:560px){.eq-podio{grid-template-columns:1fr}.pod.p1,.pod.p2,.pod.p3{order:0}}
 /* MINHA MESA — blocos lado a lado */
 .mesa-tela{flex-direction:column}
 .mesa-barra{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:22px 24px 14px}
@@ -534,6 +637,16 @@ body.trancado{overflow:hidden}
         </div>
       </section>
 
+      <!-- EQUIPE: RANKING + CONQUISTAS -->
+      <section class="tela" id="t-equipe">
+        <div class="lista-col">
+          <div class="cab"><h1>Equipe</h1><span class="conta" id="eq-sub"></span></div>
+          <div class="filtros"><div class="abas" id="eq-abas"></div><div class="abas" id="eq-mes"></div></div>
+          <div class="lista" id="eq-corpo"></div>
+        </div>
+        <aside class="painel" id="eq-painel"><div class="painel-in" id="eq-painel-in"></div></aside>
+      </section>
+
       <!-- MINHA MESA -->
       <section class="tela mesa-tela" id="t-mesa">
         <div class="mesa-barra"><h1>Minha mesa</h1><div class="abas" id="mesa-blocos"></div><div class="espaco"></div>
@@ -636,6 +749,7 @@ function irPara(id){
   montarMenu();
   if(id==='receber')setTimeout(()=>$('c-nome').focus(),50);
   if(id==='mesa')montarMesa();
+  if(id==='equipe')renderEquipe();
 }
 
 // ── PREFERÊNCIAS (na versão real: gravadas no cadastro do funcionário) ──
@@ -1064,6 +1178,154 @@ $('pm-lista').addEventListener('click',e=>{
   if(naMesa('receber')){escolherMorador(m);feitos.push('Cadastrar');}
   if(naMesa('aguardando')){filtroTxt=m.nome;renderAw();feitos.push('Aguardando baixa');}
   toast(feitos.length?m.nome.split(' ')[0]+' em '+feitos.join(' e ')+'.':'Na versão real, abre o painel do morador.');
+});
+
+// ── EQUIPE (Ranking + Conquistas juntos) — dados de mentira: 10 funcionários ──
+// Mesmas regras do site atual: cadastro 1 pt · baixa 1 pt · casar 1 pt; mês fechado vira
+// "documento" com os vencedores; insígnias = pódio acumulado, marcos (100/500/1000/5000) e sequências.
+const EU='carla';
+const EQUIPE=[
+  ['carla','Carla Andrade',{cad:1.2,baixa:1.1,cas:1.3}],
+  ['rogerio','Rogério Lima',{cad:1.3,baixa:1.1,cas:.9}],
+  ['marcos','Marcos Paulo',{cad:.8,baixa:1.35,cas:.6}],
+  ['anaclara','Ana Clara Souza',{cad:1.05,baixa:.9,cas:1.7}],
+  ['bruno','Bruno Teixeira',{cad:.95,baixa:1,cas:.8}],
+  ['juliana','Juliana Prado',{cad:1.05,baixa:.75,cas:1.1}],
+  ['diego','Diego Martins',{cad:.7,baixa:1.2,cas:.5}],
+  ['fernanda','Fernanda Lopes',{cad:.9,baixa:.85,cas:1}],
+  ['paulo','Paulo Henrique',{cad:.6,baixa:.7,cas:.4}],
+  ['sabrina','Sabrina Costa',{cad:.75,baixa:.95,cas:.7}]
+];
+EQUIPE.forEach(([l,n])=>NOMES_FUNC[l]=n);
+const iniciaisDe=l=>(NOMES_FUNC[l]||l).split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const sorteio=(s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;})(2053);
+function gerarMes(dias,ajuste){
+  const c={};
+  EQUIPE.forEach(([l,,w])=>{
+    const f=ajuste[l]||1,v=(k,base)=>Math.round(w[k]*f*(.88+sorteio()*.24)*base*dias);
+    c[l]={cad:v('cad',30),baixa:v('baixa',29),casadas:v('cas',1.1)};c[l].pts=c[l].cad+c[l].baixa+c[l].casadas;
+  });
+  return c;
+}
+const MESES_FECHADOS={'2026-09':gerarMes(30,{rogerio:1.18,carla:.92}),'2026-10':gerarMes(31,{carla:1.22,rogerio:.95}),'2026-11':gerarMes(30,{carla:1.25,rogerio:.97})};
+const MES_ATUAL=gerarMes(8,{rogerio:1.22,carla:1.02,marcos:1.1});
+const ROT_MES={'2026-09':'Setembro','2026-10':'Outubro','2026-11':'Novembro'};
+const CATEG=[
+  {chave:'campeao',nome:'Campeão do Mês',ic:'ti-crown',desc:'1º lugar em pontos',campo:'pts'},
+  {chave:'cadastrador',nome:'Melhor Cadastrador',ic:'ti-package-import',desc:'mais encomendas cadastradas',campo:'cad'},
+  {chave:'baixa',nome:'Melhor na Baixa',ic:'ti-writing-sign',desc:'mais retiradas confirmadas',campo:'baixa'},
+  {chave:'casamento',nome:'Mestre do Casamento',ic:'ti-link',desc:'mais encomendas unidas',campo:'casadas'}
+];
+const ordenar=(c,campo='pts')=>Object.entries(c).sort((a,b)=>b[1][campo]-a[1][campo]);
+function apurar(c){
+  const r={contagens:c,podio:ordenar(c).slice(0,3).map(x=>x[0])};
+  CATEG.forEach(k=>{const [quem,v]=ordenar(c,k.campo)[0];r[k.chave]={quem,quanto:v[k.campo]};});
+  return r;
+}
+const TITULOS={};Object.entries(MESES_FECHADOS).forEach(([k,c])=>TITULOS[k]=apurar(c));
+const MARCOS_V=[100,500,1000,5000];
+function conquistas(u){
+  const ks=Object.keys(TITULOS).sort(),podio={ouro:0,prata:0,bronze:0},tot={cad:0,baixa:0,casadas:0},ganhos={};
+  let sP=0,mP=0,sC=0,mC=0;
+  ks.forEach(k=>{
+    const m=TITULOS[k],p=m.podio;
+    if(p[0]===u)podio.ouro++;else if(p[1]===u)podio.prata++;else if(p[2]===u)podio.bronze++;
+    if(p.includes(u)){sP++;mP=Math.max(mP,sP);}else sP=0;
+    if(p[0]===u){sC++;mC=Math.max(mC,sC);}else sC=0;
+    CATEG.forEach(c=>{if(m[c.chave].quem===u)ganhos[c.chave]=(ganhos[c.chave]||0)+1;});
+    const cg=m.contagens[u];tot.cad+=cg.cad;tot.baixa+=cg.baixa;tot.casadas+=cg.casadas;
+  });
+  const at=MES_ATUAL[u];tot.cad+=at.cad;tot.baixa+=at.baixa;tot.casadas+=at.casadas;
+  return{podio,tot,mP,mC,ganhos,meses:ks.length};
+}
+function insignias(u){
+  const q=conquistas(u),out=[];
+  if(q.podio.ouro)out.push({ic:'ti-medal',cor:'#F2C94C',t:q.podio.ouro+'× 1º lugar'});
+  if(q.podio.prata)out.push({ic:'ti-medal',cor:'#C0C7D1',t:q.podio.prata+'× 2º lugar'});
+  if(q.podio.bronze)out.push({ic:'ti-medal',cor:'#CD8B5A',t:q.podio.bronze+'× 3º lugar'});
+  [['cad','cadastradas','ti-package'],['baixa','baixas','ti-checks']].forEach(([c,nome,ic])=>{
+    const a=MARCOS_V.filter(x=>q.tot[c]>=x).pop();
+    if(a)out.push({ic,cor:'',t:(a>=1000?(a/1000).toLocaleString('pt-BR')+' mil':a)+' '+nome});
+  });
+  if(q.mC>=2)out.push({ic:'ti-flame',cor:'#F59E0B',t:'Campeão '+q.mC+' meses seguidos'});
+  else if(q.mP>=3)out.push({ic:'ti-flame',cor:'#F59E0B',t:q.mP+' meses seguidos no pódio'});
+  return out;
+}
+const fmt=n=>n.toLocaleString('pt-BR');
+const avatar=(l,cls='')=>`<span class="av ${cls}">${iniciaisDe(l)}</span>`;
+let eqAba='ranking',eqMes='atual',eqSel=EU;
+
+function fecharPainelEq(){$('eq-painel').classList.add('fechado');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('t-equipe').classList.contains('on')&&!$('eq-painel').classList.contains('fechado'))fecharPainelEq();});
+let eqPainelVisto=false;
+function renderEquipe(){
+  if(!eqPainelVisto){eqPainelVisto=true;if(innerWidth<1280)$('eq-painel').classList.add('fechado');}
+  $('eq-sub').textContent='10 funcionários';
+  $('eq-abas').innerHTML=[['ranking','Ranking'],['titulos','Títulos e histórico']].map(([v,n])=>`<button class="aba${eqAba===v?' on':''}" data-aba="${v}">${n}</button>`).join('');
+  $('eq-mes').innerHTML=eqAba==='ranking'?[['atual','Dezembro · até dia 8'],['anterior','Novembro']].map(([v,n])=>`<button class="aba${eqMes===v?' on':''}" data-mes="${v}">${n}</button>`).join(''):'';
+  $('eq-corpo').innerHTML=eqAba==='ranking'?htmlRanking():htmlTitulos();
+  renderPainelEq();
+}
+function htmlRanking(){
+  const c=eqMes==='atual'?MES_ATUAL:MESES_FECHADOS['2026-11'],l=ordenar(c),max=l[0][1].pts;
+  const md=['ouro','prata','bronze'],rot=eqMes==='atual'?['Lidera dezembro','2º lugar','3º lugar']:['Campeão de novembro','2º lugar','3º lugar'];
+  const podio=`<div class="eq-podio">${l.slice(0,3).map(([u,v],i)=>`<div class="pod p${i+1}${u===eqSel?' sel':''}" data-u="${u}">
+      <div class="pos"><span class="medalha ${md[i]}"></span>${rot[i]}</div>
+      <div class="pod-quem">${avatar(u)}<span class="pod-nome">${nomeFunc(u)}</span></div>
+      <div class="pts">${fmt(v.pts)}<small> pts</small></div>
+      <div class="pod-det">${fmt(v.cad)} cadastros · ${fmt(v.baixa)} baixas · ${fmt(v.casadas)} casadas</div></div>`).join('')}</div>`;
+  const tabela=`<div class="rk rk-cab"><span>#</span><span>Funcionário</span><span>Cadastros</span><span>Baixas</span><span>Casadas</span><span>Pontos</span></div>`+
+    l.map(([u,v],i)=>`<div class="rk${u===eqSel?' sel':''}" data-u="${u}" style="animation-delay:${i*25}ms">
+      <span class="mono rk-pos">${i+1}</span>
+      <span class="rk-quem">${avatar(u)}<span class="rk-nome">${nomeFunc(u)}${u===EU?' <small class="voce">você</small>':''}</span></span>
+      <span class="mono">${fmt(v.cad)}</span><span class="mono">${fmt(v.baixa)}</span><span class="mono">${fmt(v.casadas)}</span>
+      <span class="rk-pts"><span class="barra"><i style="width:${Math.round(v.pts/max*100)}%"></i></span><b class="mono">${fmt(v.pts)}</b></span></div>`).join('');
+  const cats=`<div class="eq-cats">${CATEG.slice(1).map(k=>`<div class="cat"><div class="cat-tit"><i class="ti ${k.ic}"></i>Mais ${k.campo==='cad'?'cadastros':k.campo==='baixa'?'baixas':'casadas'}</div>
+      ${ordenar(c,k.campo).slice(0,3).map(([u,v],i)=>`<div class="cat-lin" data-u="${u}"><span class="medalha ${md[i]}"></span><span class="cat-nome">${nomeFunc(u)}</span><span class="mono">${fmt(v[k.campo])}</span></div>`).join('')}</div>`).join('')}</div>`;
+  return podio+`<div class="eq-sec">Pontos de ${eqMes==='atual'?'dezembro':'novembro'} <small>cadastro 1 pt · baixa 1 pt · casar 1 pt</small></div>`+tabela+`<div class="eq-sec">Destaques do mês</div>`+cats;
+}
+function htmlTitulos(){
+  const ks=Object.keys(TITULOS).sort().reverse(),ult=TITULOS[ks[0]];
+  const cards=`<div class="eq-sec">Títulos de ${ROT_MES[ks[0]].toLowerCase()} <small>valem durante dezembro inteiro</small></div><div class="eq-titulos">${CATEG.map(k=>`<div class="tit-card${k.chave==='campeao'?' ouro-borda':''}" data-u="${ult[k.chave].quem}">
+      <i class="ti ${k.ic} tit-ic"></i><div class="tit-nome">${k.nome}</div><div class="tit-desc">${k.desc}</div>
+      <div class="tit-quem">${avatar(ult[k.chave].quem)}<span>${nomeFunc(ult[k.chave].quem)}</span></div><div class="tit-qto mono">${fmt(ult[k.chave].quanto)} ${k.campo==='pts'?'pts':k.campo==='cad'?'cadastros':k.campo==='baixa'?'baixas':'casadas'}</div></div>`).join('')}</div>`;
+  const hist=`<div class="eq-sec">Histórico de títulos</div><div class="ht ht-cab"><span>Mês</span>${CATEG.map(k=>`<span>${k.nome}</span>`).join('')}</div>`+
+    ks.map(k=>`<div class="ht"><span>${ROT_MES[k]}</span>${CATEG.map(c=>`<span data-u="${TITULOS[k][c.chave].quem}">${esc(NOMES_FUNC[TITULOS[k][c.chave].quem])} <small class="mono">${fmt(TITULOS[k][c.chave].quanto)}</small></span>`).join('')}</div>`).join('');
+  const tally={};ks.forEach(k=>{const q=TITULOS[k].campeao.quem;tally[q]=(tally[q]||0)+1;});
+  const camp=`<div class="eq-sec">Quem mais foi campeão</div><div class="eq-camp">${Object.entries(tally).sort((a,b)=>b[1]-a[1]).map(([u,n])=>`<div class="cat-lin" data-u="${u}">${avatar(u)}<span class="cat-nome">${nomeFunc(u)}</span><span class="mono">${n}×</span><i class="ti ti-crown" style="color:#F2C94C"></i></div>`).join('')}</div>`;
+  return cards+hist+camp;
+}
+function renderPainelEq(){
+  const u=eqSel,q=conquistas(u),mc=eqMes==='atual'?MES_ATUAL:MESES_FECHADOS['2026-11'],at=mc[u],pos=ordenar(mc).findIndex(x=>x[0]===u)+1;
+  const tits=CATEG.filter(k=>TITULOS['2026-11'][k.chave].quem===u);
+  const ins=insignias(u);
+  const barras=[['cad','cadastradas'],['baixa','baixas']].map(([c,nome])=>{
+    const n=q.tot[c],prox=MARCOS_V.find(x=>n<x),base=MARCOS_V.filter(x=>n>=x).pop()||0,pct=prox?Math.round((n-base)/(prox-base)*100):100;
+    return`<div class="marco"><div class="marco-l"><span>${fmt(n)} ${nome}</span><small>${prox?'faltam '+fmt(prox-n)+' para '+fmt(prox):'todos os marcos'}</small></div><div class="barra"><i style="width:${pct}%"></i></div></div>`;}).join('');
+  const meses=[...Object.keys(MESES_FECHADOS).map(k=>[ROT_MES[k],MESES_FECHADOS[k]]),['Dezembro*',MES_ATUAL]];
+  const maxM=Math.max(...meses.map(([,c])=>c[u].pts));
+  const mam=meses.map(([n,c])=>{const p=ordenar(c).findIndex(x=>x[0]===u)+1;return`<div class="mm"><span>${n}</span><span class="barra"><i style="width:${Math.round(c[u].pts/maxM*100)}%"></i></span><span class="mono">${fmt(c[u].pts)}</span><span class="mm-pos">${p}º</span></div>`;}).join('');
+  $('eq-painel-in').innerHTML=`
+    <div class="painel-cab eq-pcab">${avatar(u,'grande')}<div style="min-width:0"><div class="p-nome">${nomeFunc(u)}</div><small>${u===EU?'Você · ':''}${q.meses} meses fechados</small></div><div class="espaco"></div><button class="btn-ic" onclick="fecharPainelEq()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-corpo">
+      <div class="rot">${eqMes==='atual'?'Dezembro até agora':'Novembro (fechado)'}</div>
+      <div class="dados"><div><small>Posição</small><span class="mono">${pos}º de 10</span></div><div><small>Pontos</small><span class="mono">${fmt(at.pts)}</span></div>
+        <div><small>Cadastros</small><span class="mono">${fmt(at.cad)}</span></div><div><small>Baixas</small><span class="mono">${fmt(at.baixa)}</span></div>
+        <div style="grid-column:1/-1"><small>Casadas</small><span class="mono">${fmt(at.casadas)}</span></div></div>
+      <div class="rot">Títulos de novembro</div>
+      <div class="chips">${tits.length?tits.map(k=>`<span class="chip tit"><i class="ti ${k.ic}"></i>${k.nome}</span>`).join(''):'<span class="nada">Nenhum título em novembro.</span>'}</div>
+      <div class="rot">Insígnias</div>
+      <div class="chips">${ins.length?ins.map(i=>`<span class="chip"><i class="ti ${i.ic}"${i.cor?` style="color:${i.cor}"`:''}></i>${i.t}</span>`).join(''):'<span class="nada">Ainda nenhuma.</span>'}</div>
+      <div class="rot">Próximos marcos</div>${barras}
+      <div class="rot">Mês a mês</div>${mam}
+      <div class="nota">* dezembro ainda está aberto: fecha na virada do mês.</div>
+    </div>`;
+}
+$('t-equipe').addEventListener('click',e=>{
+  const a=e.target.closest('[data-aba]'),m=e.target.closest('[data-mes]'),q=e.target.closest('[data-u]');
+  if(a){eqAba=a.dataset.aba;renderEquipe();}
+  else if(m){eqMes=m.dataset.mes;renderEquipe();}
+  else if(q&&!e.target.closest('#eq-painel')){eqSel=q.dataset.u;document.querySelectorAll('#t-equipe [data-u].sel').forEach(x=>x.classList.remove('sel'));document.querySelectorAll(`#t-equipe .rk[data-u="${eqSel}"],#t-equipe .pod[data-u="${eqSel}"]`).forEach(x=>x.classList.add('sel'));$('eq-painel').classList.remove('fechado');renderPainelEq();}
 });
 
 aplicarPref();montarMenu();renderAw();montarCadastro();
