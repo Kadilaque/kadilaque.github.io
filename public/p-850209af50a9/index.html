@@ -292,13 +292,13 @@ body.arrastando-bloco,body.arrastando-bloco *{cursor:grabbing!important;user-sel
 .div-mesa{width:11px;margin:0 -5px;cursor:col-resize;position:relative;z-index:5;flex-shrink:0;touch-action:none}
 .div-mesa::after{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--borda);transition:background .15s}
 .div-mesa:hover::after,.div-mesa.arrastando::after{background:var(--azul);left:4px;width:3px}
-@container (max-width:900px){.bloco-mesa .lin{grid-template-columns:56px minmax(0,1fr) 64px 92px 40px}.bloco-mesa .lin .transp,.bloco-mesa .lin .tempo{display:none}}
+@container (max-width:900px){.bloco-mesa .lin{grid-template-columns:56px minmax(0,1fr) 64px 92px 40px 64px}.bloco-mesa .lin .transp,.bloco-mesa .lin .tempo{display:none}}
 @container (max-width:860px){.bloco-mesa #t-aguardando{position:relative}.bloco-mesa .painel{position:absolute;inset:0;width:auto;z-index:4}.bloco-mesa .painel .alca{display:none}
   .bloco-mesa .cad{display:flex;flex-direction:column}.bloco-mesa .cad-form{flex:1;min-height:0}
   .bloco-mesa .resumo{border-left:0;border-top:1px solid var(--borda)}.bloco-mesa .resumo .alca,.bloco-mesa .resumo-corpo{display:none}
   .bloco-mesa .resumo-pe{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;border-top:0}.bloco-mesa .resumo-pe .btn{width:auto;padding:0 30px}
   .bloco-mesa .grade2,.bloco-mesa .linha3{grid-template-columns:1fr 1fr}}
-@container (max-width:560px){.bloco-mesa .lin{grid-template-columns:52px minmax(0,1fr) auto;gap:10px}.bloco-mesa .lin>:nth-child(3),.bloco-mesa .lin>:nth-child(5),.bloco-mesa .lin>:nth-child(6),.bloco-mesa .lin>:nth-child(7){display:none}}
+@container (max-width:560px){.bloco-mesa .lin{grid-template-columns:52px minmax(0,1fr) auto auto;gap:10px}.bloco-mesa .lin>:nth-child(3),.bloco-mesa .lin>:nth-child(5),.bloco-mesa .lin>:nth-child(6),.bloco-mesa .lin>:nth-child(7){display:none}}
 @container (max-width:480px){.bloco-mesa .pm-lin{flex-wrap:wrap;row-gap:2px}.bloco-mesa .pm-lin .pm-nome{flex-basis:100%}.bloco-mesa .cab{flex-wrap:wrap}}
 .pm-lin{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;cursor:pointer;border:1px solid transparent}
 .pm-lin:hover{background:var(--hover)}
@@ -372,8 +372,13 @@ body.arrastando-bloco,body.arrastando-bloco *{cursor:grabbing!important;user-sel
 .filtros .busca-local input:focus{border-color:var(--azul)}
 .filtros .busca-local i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--txt3)}
 .lista{flex:1;overflow-y:auto;padding:0 16px 24px}
-.lin{display:grid;grid-template-columns:64px minmax(0,1fr) 70px 104px 150px 60px 70px;align-items:center;gap:12px;padding:0 12px;min-height:56px;border-radius:12px;cursor:pointer;border:1px solid transparent;animation:surge .35s ease both}
+.lin{display:grid;grid-template-columns:64px minmax(0,1fr) 70px 104px 150px 60px 70px 64px;align-items:center;gap:12px;padding:0 12px;min-height:56px;border-radius:12px;cursor:pointer;border:1px solid transparent;animation:surge .35s ease both}
 .lin+.lin{margin-top:2px}
+.acoes-lin{display:flex;gap:4px;justify-content:flex-end}
+.ic-lin{width:28px;height:28px;display:grid;place-items:center;border-radius:8px;border:1px solid var(--borda);background:none;color:var(--txt3);cursor:pointer;transition:color .15s,border-color .15s,background .15s}
+.ic-lin i{font-size:15px}
+.ic-lin:hover{color:var(--azul);border-color:var(--azul-borda);background:var(--azul-fundo)}
+.ic-lin.perigo:hover{color:var(--marca);border-color:var(--marca);background:transparent}
 .lin:hover{background:var(--hover)}
 .lin.sel{background:var(--azul-fundo);border-color:var(--azul-borda)}
 .lin-cab .transp,.lin-cab .tempo{font-size:11px;color:var(--txt4)}
@@ -577,7 +582,7 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
   .painel{position:absolute;right:0;top:0;bottom:0;width:min(var(--w-painel,440px),100%);z-index:25}
   .painel-in{width:min(var(--w-painel,440px),100vw)}
   .painel.fechado{width:0}
-  .lin{grid-template-columns:56px minmax(0,1fr) 64px 92px 40px;min-height:64px}
+  .lin{grid-template-columns:56px minmax(0,1fr) 64px 92px 40px 64px;min-height:64px}
   .lin .transp,.lin .tempo{display:none}
   .grade2{grid-template-columns:1fr 1fr}
   .grade2 .auto{grid-column:1/-1}
@@ -1266,7 +1271,7 @@ function renderAwLista(){
   if(filtroTransp)l=l.filter(p=>p.empresa===filtroTransp);
   if(q)l=l.filter(p=>casaEnc(p,filtroTxt));
   $('aw-conta').textContent=ENC.length+' pendentes';
-  $('aw-lista').innerHTML=`<div class="lin lin-cab"><span>Nº</span><span>Morador</span><span>L / U</span><span>Local</span><span class="transp">Transportadora</span><span>Cores</span><span class="tempo">Há</span></div>`+
+  $('aw-lista').innerHTML=`<div class="lin lin-cab"><span>Nº</span><span>Morador</span><span>L / U</span><span>Local</span><span class="transp">Transportadora</span><span>Cores</span><span class="tempo">Há</span><span></span></div>`+
     (l.length?l.map((p,i)=>{const mk=marcaDe(p.nome);return`<div class="lin${p.numero===selNum?' sel':''}" style="animation-delay:${Math.min(i,12)*22}ms" onclick="abrirPainel(${p.numero})">
       <span class="num">${p.numero}${p.casada?'<i class="ti ti-link casada" title="Casada"></i>':''}${obsIc(p)}</span>
       <div style="min-width:0"><div class="nome${mk?' marcado':''}">${esc(p.nome)}</div>${mk?`<div class="motivo"><i class="ti ti-alert-triangle"></i>${esc(mk)}</div>`:''}</div>
@@ -1274,7 +1279,8 @@ function renderAwLista(){
       <span class="local">${esc(p.local)}${p.qtd>1?' · '+p.qtd:''}</span>
       <span class="transp"><span class="ponto" style="background:${TRANSP[p.empresa]||'#607D8B'}"></span>${esc(p.empresa)}</span>
       <span class="cores">${p.cores.map(c=>`<span class="ponto" style="background:${CORES[c]}" title="${c}"></span>`).join('')}</span>
-      <span class="tempo">${ha(p.em)}</span></div>`;}).join(''):`<div class="painel-vazio"><div><i class="ti ti-package-off"></i>Nada aguardando com esse filtro</div></div>`);
+      <span class="tempo">${ha(p.em)}</span>
+      <span class="acoes-lin"><button class="ic-lin" title="Detalhes da encomenda" aria-label="Detalhes da encomenda #${p.numero}" onclick="event.stopPropagation();abrirDetalhes(${p.numero})"><i class="ti ti-info-circle"></i></button><button class="ic-lin perigo" title="Excluir encomenda" aria-label="Excluir encomenda #${p.numero}" onclick="event.stopPropagation();excluirEnc(${p.numero})"><i class="ti ti-trash"></i></button></span></div>`;}).join(''):`<div class="painel-vazio"><div><i class="ti ti-package-off"></i>Nada aguardando com esse filtro</div></div>`);
 }
 // funcionários de mentira; "carla" é a Campeã do último mês fechado
 const FUNCS=["carla","rogerio","marcos"],NOMES_FUNC={carla:"Carla Andrade",rogerio:"Rogério Lima",marcos:"Marcos Paulo"},CAMPEAO="carla";
@@ -1304,17 +1310,6 @@ function abrirPainel(numero){
       <div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
       ${mk?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(mk)}</span></div>`:''}
       ${p.obs?`<div class="obs-enc">${obsIc(p)}<span>${esc(p.obs)}</span></div>`:''}
-      <details class="det-enc">
-        <summary><i class="ti ti-package"></i><span>Detalhes da encomenda</span><small><span class="mono">${esc(p.local)}</span> · ${esc(p.empresa)}</small><i class="ti ti-chevron-down seta-det"></i></summary>
-      <div class="dados">
-        <div><small>Local</small><span class="mono">${esc(p.local)}</span></div>
-        <div><small>Transportadora</small><span style="display:flex;gap:6px;align-items:center"><span class="ponto" style="background:${TRANSP[p.empresa]}"></span>${esc(p.empresa)}</span></div>
-        <div><small>Cores · tamanho</small><span style="display:flex;gap:6px;align-items:center">${p.cores.map(c=>`<span class="ponto" style="background:${CORES[c]};outline:1px solid var(--borda-campo)"></span>`).join('')} ${esc(p.tam)}</span></div>
-        <div><small>Volumes</small><span class="mono">${p.qtd}</span></div>
-        <div style="grid-column:1/-1"><small>Cadastrado por</small><span>${nomeFunc(FUNCS[p.numero%3])}</span></div>
-        <div style="grid-column:1/-1"><small>Rastreio</small><span class="mono">${esc(p.rastreio)}</span></div>
-      </div>
-      </details>
       ${outras.length?`<div class="rot">Outras encomendas de ${esc(p.nome.split(' ')[0])} — entregar junto?</div>
         <div class="juntas">${outras.map(o=>`<label><input type="checkbox" class="junta" value="${o.numero}" checked/><span class="mono">#${o.numero}${obsIc(o)}</span> ${esc(o.empresa)} <span class="local" style="margin-left:auto">${esc(o.local)}</span></label>`).join('')}</div>`:''}
       <div class="rot"><span>Quem está retirando</span><small class="rot-dir">moradores do lote ${esc(p.lote)}</small></div>
@@ -1358,6 +1353,37 @@ function listaRetira(p){
     <button type="button" class="ret-op ret-outra" role="radio" aria-checked="false" data-n="__outra"><i class="ti ti-user-plus"></i><span>Outra pessoa (não está na lista)</span></button>
     <input class="campo" id="p-retira-outra" placeholder="Nome de quem está retirando" hidden/>
   </div>`;
+}
+function abrirDetalhes(numero){
+  const p=ENC.find(x=>x.numero===numero);if(!p)return;selNum=numero;renderAwLista();const mk=marcaDe(p.nome);
+  $('painel-in').innerHTML=`
+    <div class="painel-cab"><i class="ti ti-info-circle" style="color:var(--txt3);font-size:18px"></i><span class="num mono">#${p.numero}${obsIc(p)}</span><span style="color:var(--txt3);font-size:13px">detalhes da encomenda</span><div class="espaco"></div><button class="btn-ic" onclick="fecharPainel()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-corpo">
+      <div class="p-nome${mk?' marcado':''}">${esc(p.nome)}</div>
+      <div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
+      ${mk?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(mk)}</span></div>`:''}
+      ${p.obs?`<div class="obs-enc">${obsIc(p)}<span>${esc(p.obs)}</span></div>`:''}
+      <div class="dados">
+        <div><small>Local</small><span class="mono">${esc(p.local)}</span></div>
+        <div><small>Transportadora</small><span style="display:flex;gap:6px;align-items:center"><span class="ponto" style="background:${TRANSP[p.empresa]}"></span>${esc(p.empresa)}</span></div>
+        <div><small>Cores · tamanho</small><span style="display:flex;gap:6px;align-items:center">${p.cores.map(c=>`<span class="ponto" style="background:${CORES[c]};outline:1px solid var(--borda-campo)"></span>`).join('')} ${esc(p.tam)}</span></div>
+        <div><small>Volumes</small><span class="mono">${p.qtd}</span></div>
+        <div style="grid-column:1/-1"><small>Cadastrado por</small><span>${nomeFunc(FUNCS[p.numero%3])}</span></div>
+        <div style="grid-column:1/-1"><small>Rastreio</small><span class="mono">${esc(p.rastreio)}</span></div>
+      </div>
+      <div class="dados" style="margin-top:-6px"><div><small>Chegou</small><span class="mono">${fmtData(p.em)}</span></div><div><small>Aguardando há</small><span class="mono">${ha(p.em)}</span></div></div>
+    </div>
+    <div class="painel-pe">
+      <button class="btn pri" onclick="abrirPainel(${p.numero})"><i class="ti ti-user-check"></i> Dar baixa</button>
+      <button class="btn" title="Editar encomenda" onclick="toast('Na versão real, abre a edição da encomenda.')"><i class="ti ti-pencil"></i></button>
+      <button class="btn" title="Reimprimir etiqueta" onclick="toast('Na versão real, reimprime a etiqueta.')"><i class="ti ti-printer"></i></button>
+    </div>`;
+  $('painel').classList.remove('fechado');
+}
+function excluirEnc(numero){
+  const p=ENC.find(x=>x.numero===numero);if(!p)return;
+  if(!confirm(`Excluir a encomenda #${numero} de ${p.nome}?\n\nIsso não pode ser desfeito.`))return;
+  ENC=ENC.filter(x=>x.numero!==numero);if(selNum===numero)fecharPainel();montarMenu();renderAw();toast(`Encomenda #${numero} excluída.`);
 }
 function fecharPainel(){$('painel').classList.add('fechado');selNum=null;renderAwLista();}
 
