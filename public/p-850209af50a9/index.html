@@ -20,7 +20,7 @@
   --txt:#FAFAFA;--txt2:#B4B4B4;--txt3:#898989;--txt4:#5E5E5E;
   --azul:#4A9EE8;--azul-txt:#0B1A2A;--azul-fundo:rgba(74,158,232,.10);--azul-borda:rgba(74,158,232,.45);
   --marca:#F87171;--marca-fundo:rgba(248,113,113,.08);--marca-borda:rgba(248,113,113,.35);
-  --hover:rgba(255,255,255,.035);--canvas-ass:#1C1C1C;--traco:#FAFAFA;
+  --hover:rgba(255,255,255,.035);
 }
 [data-tema="claro"]{
   --ambar:#B26A00;
@@ -28,7 +28,7 @@
   --txt:#141414;--txt2:#4A4A4A;--txt3:#7A7A7A;--txt4:#A8A8A8;
   --azul:#185FA5;--azul-txt:#FFFFFF;--azul-fundo:rgba(24,95,165,.07);--azul-borda:rgba(24,95,165,.40);
   --marca:#C62828;--marca-fundo:rgba(198,40,40,.06);--marca-borda:rgba(198,40,40,.30);
-  --hover:rgba(0,0,0,.03);--canvas-ass:#FFFFFF;--traco:#141414;
+  --hover:rgba(0,0,0,.03);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -411,7 +411,26 @@ body.arrastando-bloco,body.arrastando-bloco *{cursor:grabbing!important;user-sel
 .campo{width:100%;height:40px;padding:0 12px;background:var(--fundo);border:1px solid var(--borda-campo);border-radius:var(--r-campo);outline:none}
 .campo:focus{border-color:var(--azul)}
 textarea.campo{height:auto;padding:10px 12px;resize:vertical}
-.ass{width:100%;height:150px;border:1px dashed var(--borda-campo);border-radius:12px;background:var(--canvas-ass);touch-action:none;cursor:crosshair;display:block}
+.quem-ret{display:flex;gap:10px;align-items:flex-start;font-size:14px}
+.quem-ret>i{font-size:18px;color:var(--retirado);margin-top:1px}
+.quem-ret small{color:var(--txt3);font-size:12px}
+.retira{border:1px solid var(--borda);border-radius:12px;padding:4px;margin-top:6px;transition:border-color .2s}
+.retira.erro{border-color:var(--marca)}
+.ret-un{font-size:10px;color:var(--txt4);text-transform:uppercase;letter-spacing:.08em;padding:8px 10px 2px}
+.ret-op{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:8px;background:none;border:0;color:var(--txt);font-size:14px;cursor:pointer}
+.ret-op:hover{background:var(--hover)}
+.ret-op.on{background:var(--azul-fundo)}
+.ret-op .radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--borda-campo);flex-shrink:0;display:grid;place-items:center}
+.ret-op.on .radio{border-color:var(--azul)}
+.ret-op.on .radio::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--azul)}
+.ret-nome{display:flex;flex-direction:column;min-width:0}
+.ret-nome.marcado{color:var(--marca)}
+.ret-marca{font-size:11px;display:flex;gap:4px;align-items:center;opacity:.9}
+.ret-dono{margin-left:auto;font-size:11px;color:var(--txt3);white-space:nowrap}
+.ret-outra{color:var(--txt2);border-top:1px solid var(--linha);border-radius:0 0 8px 8px;margin-top:2px}
+.ret-outra i{font-size:16px;width:16px;text-align:center}
+#p-retira-outra{margin:4px 0 4px;width:calc(100% - 0px)}
+.rot-dir{margin-left:auto;font-size:11px;color:var(--txt4);text-transform:none;letter-spacing:0}
 .link-peq{font-size:12px;color:var(--txt3)}
 .link-peq:hover{color:var(--txt)}
 .juntas{border:1px solid var(--borda);border-radius:12px;padding:4px;margin-top:6px}
@@ -587,8 +606,7 @@ select.campo{appearance:none;background-image:linear-gradient(45deg,transparent 
 .tempo-l>div.ok::before{border-color:var(--retirado)}
 .tempo-l>div.az::before{border-color:var(--azul)}
 .tempo-l small{display:block;color:var(--txt3);font-size:12px;font-family:var(--mono)}
-.ass-img{width:100%;height:110px;border:1px solid var(--borda);border-radius:12px;background:var(--canvas-ass);display:block}
-.ass-img path{stroke:var(--traco);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* visão geral */
 .dash{flex:1;overflow-y:auto;padding:0 28px 40px;container-type:inline-size}
 .dash-cab{display:flex;align-items:flex-end;gap:14px;padding:28px 0 18px}
@@ -780,7 +798,7 @@ body.trancado{overflow:hidden}
     <header class="topo">
       <div class="busca">
         <i class="ti ti-search"></i>
-        <input id="busca" placeholder="Buscar morador, lote/unidade ou nº da encomenda" autocomplete="off"/>
+        <input id="busca" placeholder="Buscar nome, nº, lote ou lote e unidade (12 3)" autocomplete="off"/>
         <div class="busca-res" id="busca-res"></div>
       </div>
       <span class="chip-modo" id="chip-modo" title="Trocar modo" onclick="abrirModos()">Encomendas</span>
@@ -924,7 +942,7 @@ body.trancado{overflow:hidden}
       <section class="tela" id="t-procurar">
         <div class="lista-col">
           <div class="cab"><h1>Procurar morador</h1><span class="conta" id="pm-conta"></span></div>
-          <div class="filtros"><div class="busca-local"><i class="ti ti-search"></i><input id="pm-q" placeholder="Nome ou lote e unidade (12 3)" oninput="renderProcurar()" autocomplete="off"/></div></div>
+          <div class="filtros"><div class="busca-local"><i class="ti ti-search"></i><input id="pm-q" placeholder="Nome, lote ou lote e unidade (12 3)" oninput="renderProcurar()" autocomplete="off"/></div></div>
           <div class="lista" id="pm-lista"></div>
         </div>
       </section>
@@ -933,7 +951,7 @@ body.trancado{overflow:hidden}
       <section class="tela" id="t-casar">
         <div class="lista-col">
           <div class="cab"><h1>Casar encomendas</h1><span class="conta" id="cs-conta"></span></div>
-          <div class="filtros"><div class="busca-local"><i class="ti ti-filter"></i><input id="cs-q" placeholder="Morador, lote ou unidade" oninput="renderCasar()" autocomplete="off"/></div><div class="abas" id="cs-abas"></div></div>
+          <div class="filtros"><div class="busca-local"><i class="ti ti-filter"></i><input id="cs-q" placeholder="Nome, lote ou lote e unidade (12 3)" oninput="renderCasar()" autocomplete="off"/></div><div class="abas" id="cs-abas"></div></div>
           <div class="lista" id="cs-lista"></div>
         </div>
         <aside class="painel fechado" id="p-casar"><div class="painel-in" id="p-casar-in"></div></aside>
@@ -944,7 +962,7 @@ body.trancado{overflow:hidden}
         <div class="lista-col">
           <div class="cab"><h1>Histórico &amp; busca</h1><span class="conta" id="h-conta"></span></div>
           <div class="filtros">
-            <div class="busca-local"><i class="ti ti-search"></i><input id="h-q" placeholder="Nome, nº, lote e unidade, rastreio ou NF" oninput="hPag=1;renderHist()" autocomplete="off" style="width:300px"/></div>
+            <div class="busca-local"><i class="ti ti-search"></i><input id="h-q" placeholder="Nome, nº, lote e unidade (12 3) ou rastreio" oninput="hPag=1;renderHist()" autocomplete="off" style="width:300px"/></div>
             <div class="abas" id="h-status"></div><div class="abas" id="h-per"></div>
             <div class="dir"><button class="pilula" id="h-mais" onclick="$('h-extra').classList.toggle('on');this.classList.toggle('on')"><i class="ti ti-adjustments-horizontal"></i> Mais filtros</button></div>
           </div>
@@ -981,7 +999,7 @@ body.trancado{overflow:hidden}
         <div class="lista-col">
           <div class="cab"><h1>Moradores</h1><span class="conta" id="m-conta"></span></div>
           <div class="filtros">
-            <div class="busca-local"><i class="ti ti-search"></i><input id="m-q" placeholder="Nome ou lote e unidade (12 3)" oninput="renderMor()" autocomplete="off"/></div>
+            <div class="busca-local"><i class="ti ti-search"></i><input id="m-q" placeholder="Nome, lote ou lote e unidade (12 3)" oninput="renderMor()" autocomplete="off"/></div>
             <div class="abas" id="m-abas"></div>
             <div class="dir">
               <button class="pilula" onclick="toast('Na versão real, baixa a lista de moradores em Excel.')"><i class="ti ti-file-spreadsheet"></i> Excel</button>
@@ -1104,6 +1122,21 @@ let ENC=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+// Busca igual à do Aguardando baixa do site antigo, em todas as telas:
+//  "12 3" (ou 12/3, 12-3) = lote 12, unidade 3 · só um número = nº da encomenda ou lote
+//  texto = nome (e, em encomenda, transportadora, local e rastreio)
+const LU_RE=/^#?(\d+)(?:\s*[\s\/-]\s*(\d+))?$/;
+function casaEnc(p,bruto){
+  const q=norm(String(bruto||'').trim());if(!q)return true;const m=q.match(LU_RE);
+  if(m){if(m[2]!==undefined)return String(p.lote)===m[1]&&String(p.un)===m[2];
+    return String(p.numero)===m[1]||String(p.lote)===m[1]||(m[1].length>=5&&norm(p.rastreio).includes(m[1]));}
+  return norm([p.nome,p.empresa,p.local,p.rastreio].join(' ')).includes(q);
+}
+function casaMor(x,bruto){
+  const q=norm(String(bruto||'').trim());if(!q)return true;const m=q.match(LU_RE);
+  if(m)return m[2]!==undefined?String(x.lote)===m[1]&&String(x.un)===m[2]:String(x.lote)===m[1];
+  return norm(x.nome).includes(q);
+}
 const marcaDe=nome=>MORADORES.find(m=>m.nome===nome&&m.marca)?.marca||'';
 function ha(t){const d=(agora-t)/MIN;if(d<60)return Math.round(d)+' min';if(d<1440)return Math.round(d/60)+' h';return Math.round(d/1440)+' d';}
 function toast(msg){const t=$('toast');t.querySelector('span').textContent=msg;t.classList.add('on');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('on'),2600);}
@@ -1156,7 +1189,6 @@ function aplicarPref(){
   const dk=Math.min(56,Math.max(30,p.dock||44));document.documentElement.style.setProperty('--dock',dk+'px');if($('dock-tam'))$('dock-tam').value=dk;
   (p.blocosFechados||[]).forEach(id=>$(id)&&$(id).classList.add('fechado'));
   if(typeof montarMenu==='function'&&$('menu').innerHTML)montarMenu();
-  if(typeof ass!=='undefined'&&ass&&!ass.temTraco)ass.redimensionar();
 }
 function salvarPref(k,v){const p=JSON.parse(localStorage.getItem('previa_pref')||'{}');p[k]=v;localStorage.setItem('previa_pref',JSON.stringify(p));aplicarPref();}
 document.querySelectorAll('#seg-menu button').forEach(b=>b.onclick=()=>salvarPref('menu',b.dataset.v));
@@ -1180,8 +1212,7 @@ function ligarAlcas(){
       a.classList.add('arrastando');document.body.classList.add('arrastando');a.setPointerCapture(e.pointerId);
       const mover=ev=>{const w=Math.round(Math.min(max,Math.max(min,w0+(ev.clientX-x0)*sinal)));document.documentElement.style.setProperty('--w-'+k,w+'px');};
       const soltar=()=>{a.removeEventListener('pointermove',mover);a.classList.remove('arrastando');document.body.classList.remove('arrastando');
-        const p=lerPref();p.larguras=p.larguras||{};p.larguras[k]=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--w-'+k));gravarPref(p);
-        if(typeof ass!=='undefined'&&ass&&!ass.temTraco)ass.redimensionar();};
+        const p=lerPref();p.larguras=p.larguras||{};p.larguras[k]=parseInt(getComputedStyle(document.documentElement).getPropertyValue('--w-'+k));gravarPref(p);};
       a.addEventListener('pointermove',mover);a.addEventListener('pointerup',soltar,{once:true});
     });
     a.addEventListener('dblclick',()=>{const k=a.dataset.var,p=lerPref();if(p.larguras)delete p.larguras[k];gravarPref(p);document.documentElement.style.removeProperty('--w-'+k);toast('Tamanho padrão restaurado.');});
@@ -1199,7 +1230,7 @@ let filtroTransp='',filtroTxt='',selNum=null;
 function renderAw(){
   let l=ENC.slice().sort((a,b)=>b.numero-a.numero);
   const cont={};l.forEach(p=>cont[p.empresa]=(cont[p.empresa]||0)+1);
-  $('aw-filtros').innerHTML=`<div class="busca-local"><i class="ti ti-filter"></i><input id="aw-q" placeholder="Filtrar esta lista" value="${esc(filtroTxt)}" oninput="filtroTxt=this.value;renderAwLista()"/></div>`+
+  $('aw-filtros').innerHTML=`<div class="busca-local"><i class="ti ti-filter"></i><input id="aw-q" placeholder="Nome, nº ou lote e unidade (12 3)" value="${esc(filtroTxt)}" oninput="filtroTxt=this.value;renderAwLista()"/></div>`+
     `<div class="abas"><button class="aba${filtroTransp===''?' on':''}" onclick="filtroTransp='';renderAw()">Todas <span class="mono">${l.length}</span></button>`+
     Object.entries(cont).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([e,n])=>`<button class="aba${filtroTransp===e?' on':''}" onclick="filtroTransp='${esc(e)}';renderAw()"><span class="ponto" style="background:${TRANSP[e]||'#607D8B'}"></span>${esc(e)} <span class="mono">${n}</span></button>`).join('')+`</div>`;
   renderAwLista();
@@ -1208,7 +1239,7 @@ function renderAwLista(){
   const q=norm(filtroTxt);
   let l=ENC.slice().sort((a,b)=>b.numero-a.numero);
   if(filtroTransp)l=l.filter(p=>p.empresa===filtroTransp);
-  if(q)l=l.filter(p=>norm([p.numero,p.nome,p.lote+' '+p.un,p.local,p.empresa].join(' ')).includes(q));
+  if(q)l=l.filter(p=>casaEnc(p,filtroTxt));
   $('aw-conta').textContent=ENC.length+' pendentes';
   $('aw-lista').innerHTML=`<div class="lin lin-cab"><span>Nº</span><span>Morador</span><span>L / U</span><span>Local</span><span class="transp">Transportadora</span><span>Cores</span><span class="tempo">Há</span></div>`+
     (l.length?l.map((p,i)=>{const mk=marcaDe(p.nome);return`<div class="lin${p.numero===selNum?' sel':''}" style="animation-delay:${Math.min(i,12)*22}ms" onclick="abrirPainel(${p.numero})">
@@ -1258,41 +1289,51 @@ function abrirPainel(numero){
       </div>
       ${outras.length?`<div class="rot">Outras encomendas de ${esc(p.nome.split(' ')[0])} — entregar junto?</div>
         <div class="juntas">${outras.map(o=>`<label><input type="checkbox" class="junta" value="${o.numero}" checked/><span class="mono">#${o.numero}</span> ${esc(o.empresa)} <span class="local" style="margin-left:auto">${esc(o.local)}</span></label>`).join('')}</div>`:''}
+      <div class="rot"><span>Quem está retirando</span><small class="rot-dir">moradores do lote ${esc(p.lote)}</small></div>
+      ${listaRetira(p)}
       <div class="rot">CPF de quem está retirando</div>
       <input class="campo mono" id="p-cpf" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)"/>
-      <div class="rot"><span>Assinatura</span><button class="link-peq" onclick="ass.limpar()"><i class="ti ti-eraser"></i> limpar</button></div>
-      <canvas class="ass" id="p-ass"></canvas>
     </div>
     <div class="painel-pe">
-      <button class="btn pri" onclick="darBaixa(${p.numero})"><i class="ti ti-writing-sign"></i> <span>Dar baixa${outras.length?` (<span id="qtd-baixa">${outras.length+1}</span>)`:''}</span></button>
+      <button class="btn pri" onclick="darBaixa(${p.numero})"><i class="ti ti-user-check"></i> <span>Dar baixa${outras.length?` (<span id="qtd-baixa">${outras.length+1}</span>)`:''}</span></button>
       ${m&&m.tel?`<button class="btn" title="Avisar no WhatsApp" onclick="toast('Abriria o WhatsApp de ${esc(p.nome.split(' ')[0])} com a mensagem pronta.')"><i class="ti ti-brand-whatsapp"></i></button>`:''}
       <div class="mais"><button class="btn" onclick="event.stopPropagation();this.nextElementSibling.classList.toggle('on')" title="Mais ações"><i class="ti ti-dots"></i></button>
         <div class="mais-pop"><button><i class="ti ti-pencil"></i> Editar encomenda</button><button><i class="ti ti-printer"></i> Reimprimir etiqueta</button><button><i class="ti ti-history"></i> Histórico do morador</button><button class="perigo"><i class="ti ti-trash"></i> Excluir</button></div></div>
     </div>`;
   $('painel').classList.remove('fechado');
   document.querySelectorAll('.junta').forEach(c=>c.onchange=()=>{const q=$('qtd-baixa');if(q)q.textContent=1+document.querySelectorAll('.junta:checked').length;});
-  setTimeout(()=>{ass=novoCanvas($('p-ass'));$('p-cpf').focus();},230);
+  retira=null;
+  $('p-retira').onclick=e=>{const b=e.target.closest('.ret-op');if(!b)return;
+    retira=b.dataset.n;$('p-retira').classList.remove('erro');
+    $('p-retira').querySelectorAll('.ret-op').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-checked',on);});
+    const outra=retira==='__outra',inp=$('p-retira-outra');inp.hidden=!outra;
+    setTimeout(()=>(outra?inp:$('p-cpf')).focus(),30);};
+}
+// Lista de quem pode retirar: todo mundo do mesmo lote, a unidade da encomenda primeiro,
+// o dono da encomenda no topo. "Outra pessoa" abre um campo pro nome.
+let retira=null;
+function listaRetira(p){
+  const doLote=MORADORES.filter(m=>m.lote===p.lote);
+  const uns=[...new Set(doLote.map(m=>m.un))].sort((a,b)=>(a===p.un?-1:b===p.un?1:a-b));
+  const op=m=>`<button type="button" class="ret-op" role="radio" aria-checked="false" data-n="${esc(m.nome)}"><span class="radio"></span><span class="ret-nome${m.marca?' marcado':''}">${esc(m.nome)}${m.marca?`<small class="ret-marca"><i class="ti ti-alert-triangle"></i>${esc(m.marca)}</small>`:''}</span>${m.nome===p.nome?'<small class="ret-dono">dono da encomenda</small>':''}</button>`;
+  return `<div class="retira" id="p-retira" role="radiogroup" aria-label="Quem está retirando">${uns.map(u=>{
+      const ms=doLote.filter(m=>m.un===u).sort((a,b)=>(a.nome===p.nome?-1:b.nome===p.nome?1:a.nome.localeCompare(b.nome,'pt-BR')));
+      return (uns.length>1?`<div class="ret-un">Unidade ${esc(u)}${u===p.un?' · da encomenda':''}</div>`:'')+ms.map(op).join('');}).join('')}
+    <button type="button" class="ret-op ret-outra" role="radio" aria-checked="false" data-n="__outra"><i class="ti ti-user-plus"></i><span>Outra pessoa (não está na lista)</span></button>
+    <input class="campo" id="p-retira-outra" placeholder="Nome de quem está retirando" hidden/>
+  </div>`;
 }
 function fecharPainel(){$('painel').classList.add('fechado');selNum=null;renderAwLista();}
 function mascaraCPF(el){let v=el.value.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
 function darBaixa(numero){
+  if(!retira){$('p-retira').classList.add('erro');$('p-retira').scrollIntoView({block:'nearest',behavior:'smooth'});toast('Escolha quem está retirando.');return;}
+  const nomeRet=retira==='__outra'?$('p-retira-outra').value.trim():retira;
+  if(!nomeRet){$('p-retira-outra').style.borderColor='var(--marca)';$('p-retira-outra').focus();toast('Escreva o nome de quem está retirando.');return;}
+  const mRet=MORADORES.find(m=>m.nome===nomeRet);
   if($('p-cpf').value.replace(/\D/g,'').length<11){$('p-cpf').style.borderColor='var(--marca)';$('p-cpf').focus();toast('Falta o CPF de quem está retirando.');return;}
-  if(!ass.temTraco){toast('Falta a assinatura.');return;}
   const juntas=[...document.querySelectorAll('.junta:checked')].map(c=>+c.value);
-  const todas=[numero,...juntas];const cpf=$('p-cpf').value.replace(/\D/g,'').slice(3,9).replace(/(\d{3})(\d{3})/,'$1.$2');ENC.filter(p=>todas.includes(p.numero)).forEach(p=>HIST.unshift({...p,saiu:Date.now(),entregou:EU,cpf}));ENC=ENC.filter(p=>!todas.includes(p.numero));montarMenu();
+  const todas=[numero,...juntas];const cpf=$('p-cpf').value.replace(/\D/g,'').slice(3,9).replace(/(\d{3})(\d{3})/,'$1.$2');ENC.filter(p=>todas.includes(p.numero)).forEach(p=>HIST.unshift({...p,saiu:Date.now(),entregou:EU,cpf,retirou:nomeRet,retirouUn:mRet?mRet.un:''}));ENC=ENC.filter(p=>!todas.includes(p.numero));montarMenu();
   fecharPainel();renderAw();toast(todas.length>1?`${todas.length} encomendas entregues.`:`Encomenda #${numero} entregue.`);
-}
-// assinatura (traço suave, funciona com dedo e mouse)
-let ass=null;
-function novoCanvas(cv){
-  const ctx=cv.getContext('2d');let des=false,ult=null;const o={temTraco:false};
-  o.redimensionar=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;ctx.scale(d,d);ctx.lineWidth=2.2;ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=getComputedStyle(document.body).getPropertyValue('--traco').trim();o.temTraco=false;};
-  o.limpar=()=>o.redimensionar();
-  const pt=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
-  cv.onpointerdown=e=>{des=true;ult=pt(e);cv.setPointerCapture(e.pointerId);};
-  cv.onpointermove=e=>{if(!des)return;const p=pt(e);ctx.beginPath();ctx.moveTo(ult.x,ult.y);ctx.lineTo(p.x,p.y);ctx.stroke();ult=p;o.temTraco=true;};
-  cv.onpointerup=()=>des=false;
-  o.redimensionar();return o;
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('painel').classList.contains('fechado'))fecharPainel();});
 
@@ -1310,9 +1351,9 @@ function renderBusca(soMarcar){
   const q=norm($('busca').value.trim()),box=$('busca-res');
   if(!q){box.classList.remove('on');return;}
   const m=q.match(/^(\d+)\s+(\d+)$/);
-  const res=ENC.filter(p=>m?(p.lote===m[1]&&p.un===m[2]):(String(p.numero).startsWith(q)||norm(p.nome).includes(q))).slice(0,6)
-    .map(p=>`<div class="r" onclick="irPara('aguardando');abrirPainel(${p.numero});$('busca').value='';$('busca-res').classList.remove('on')"><i class="ti ti-package" style="color:var(--txt3)"></i><span class="mono" style="color:var(--txt2)">#${p.numero}</span><span class="${marcaDe(p.nome)?'nome marcado':''}">${esc(p.nome)}</span><small>${esc(p.local)} · aguardando</small></div>`);
-  const mor=MORADORES.filter(x=>m?(x.lote===m[1]&&x.un===m[2]):norm(x.nome).includes(q)).slice(0,4)
+  const res=ENC.filter(p=>casaEnc(p,q)||(/^\d{3,}$/.test(q)&&String(p.numero).startsWith(q))).slice(0,6)
+    .map(p=>`<div class="r" onclick="irPara('aguardando');abrirPainel(${p.numero});$('busca').value='';$('busca-res').classList.remove('on')"><i class="ti ti-package" style="color:var(--txt3)"></i><span class="mono" style="color:var(--txt2)">#${p.numero}</span><span class="${marcaDe(p.nome)?'nome marcado':''}">${esc(p.nome)}</span><small><span class="mono">${esc(p.lote)} / ${esc(p.un)}</span> · ${esc(p.local)}</small></div>`);
+  const mor=MORADORES.filter(x=>casaMor(x,q)).slice(0,4)
     .map(x=>`<div class="r" onclick="irPara('moradores');abrirMorador('${esc(x.nome)}');$('busca').value='';$('busca-res').classList.remove('on')"><i class="ti ti-user" style="color:var(--txt3)"></i><span class="${x.marca?'nome marcado':''}">${esc(x.nome)}</span><small class="mono">${esc(x.lote)} / ${esc(x.un)}</small></div>`);
   const tudo=[...res,...mor];
   box.innerHTML=tudo.length?tudo.join(''):'<div class="vazio">Nada encontrado.</div>';
@@ -1337,7 +1378,7 @@ function montarCadastro(){
     C.morador=null;$('c-lote').value='';$('c-un').value='';$('c-sug-local').innerHTML='';atualizarResumo();
     const q=norm(nome.value.trim()),box=$('c-auto');if(!q){box.classList.remove('on');return;}
     const m=q.match(/^(\d+)\s+(\d+)$/);
-    const r=MORADORES.filter(x=>m?(x.lote===m[1]&&x.un===m[2]):norm(x.nome).includes(q)).slice(0,8);
+    const r=MORADORES.filter(x=>casaMor(x,q)).slice(0,8);
     box.innerHTML=r.length?r.map(x=>`<div class="r" data-n="${esc(x.nome)}"><span><span class="${x.marca?'nome marcado':''}">${esc(x.nome)}</span>${x.marca?`<div class="motivo"><i class="ti ti-alert-triangle"></i>${esc(x.marca)}</div>`:''}</span><small>${esc(x.lote)} / ${esc(x.un)}</small></div>`).join(''):'<div class="r" style="color:var(--txt3)">Nenhum morador — cadastrar novo?</div>';
     box.classList.add('on');
   };
@@ -1645,7 +1686,7 @@ function soltarBloco(id,alvoId,zona){
 let pmSel='';
 function renderProcurar(){
   const q=norm($('pm-q').value.trim()),m=q.match(/^(\d+)\s+(\d+)$/);
-  const lista=MORADORES.filter(x=>!q||(m?(x.lote===m[1]&&x.un===m[2]):norm(x.nome).includes(q)||x.lote===q));
+  const lista=MORADORES.filter(x=>casaMor(x,q));
   $('pm-conta').textContent=lista.length+' moradores';
   $('pm-lista').innerHTML=lista.map(x=>{const n=ENC.filter(p=>p.nome===x.nome).length;return`<div class="pm-lin${x.nome===pmSel?' sel':''}" data-n="${esc(x.nome)}">
     <div class="pm-nome"><div class="nome${x.marca?' marcado':''}">${esc(x.nome)}</div>${x.marca?`<div class="motivo"><i class="ti ti-alert-triangle"></i>${esc(x.marca)}</div>`:''}</div>
@@ -1696,7 +1737,7 @@ const ROT_MES={'2026-09':'Setembro','2026-10':'Outubro','2026-11':'Novembro'};
 const CATEG=[
   {chave:'campeao',nome:'Campeão do Mês',ic:'ti-crown',desc:'1º lugar em pontos',campo:'pts'},
   {chave:'cadastrador',nome:'Melhor Cadastrador',ic:'ti-package-import',desc:'mais encomendas cadastradas',campo:'cad'},
-  {chave:'baixa',nome:'Melhor na Baixa',ic:'ti-writing-sign',desc:'mais retiradas confirmadas',campo:'baixa'},
+  {chave:'baixa',nome:'Melhor na Baixa',ic:'ti-user-check',desc:'mais retiradas confirmadas',campo:'baixa'},
   {chave:'casamento',nome:'Mestre do Casamento',ic:'ti-link',desc:'mais encomendas unidas',campo:'casadas'}
 ];
 const ordenar=(c,campo='pts')=>Object.entries(c).sort((a,b)=>b[1][campo]-a[1][campo]);
@@ -1824,6 +1865,11 @@ const LOGINS_EQ=EQUIPE.map(e=>e[0]);
 // mais moradores (o condomínio de mentira fica com 30)
 [['Roberto Carvalho','5','1','22999990013'],['Simone Araújo','5','2',''],['Thiago Nascimento','8','1','22999990015'],['Vanessa Cristina Dias','8','3','22999990016'],['Eduardo Ramos','10','2',''],['Camila Barros','13','1','22999990018'],['Leandro Freitas','14','4','22999990019'],['Beatriz Moura','16','2','22999990020'],['Hélio Santana','17','1','',"Mudou-se — confirmar com a administração antes de receber"],['Renata Pires','19','5','22999990022'],['Sérgio Duarte','20','2','22999990023'],['Tatiane Gomes','22','1',''],['Vitor Hugo Campos','23','3','22999990025'],['Adriana Lopes','24','2','22999990026'],['Bruno Cezar Reis','27','1','22999990027'],['Cláudia Menezes','28','4',''],['Daniel Fonseca','29','2','22999990029'],['Elaine Cardoso','31','1','22999990030']]
   .forEach(([nome,lote,un,tel,marca])=>MORADORES.push(marca?{nome,lote,un,tel,marca}:{nome,lote,un,tel}));
+// familiares e vizinhos de lote (pra lista "quem está retirando" ter gente)
+[['Antônio Souza','15','1'],['Clara Souza','15','1'],['Renata Melo','15','2'],['Otávio Brandão','15','3'],['Helena Pereira','4','1'],['Sérgio Matos','4','2'],['Débora Lins','4','3'],
+ ['Márcia da Silva','12','3'],['Paulo Henrique Reis','12','1'],['Lucas Costa','3','4'],['Tânia Rezende','3','1'],['Bruna Monteiro','21','1'],['Igor Teles','21','2'],['Ricardo Rocha','18','3'],
+ ['Mateus Martins','26','2'],['Sílvia Prado','26','1'],['Jorge Nogueira','2','2'],['Fábio Ferreira','9','2'],['Larissa Lima','30','5'],['Cecília Albuquerque','7','2'],['Rita Teixeira','11','6']]
+  .forEach(([nome,lote,un])=>MORADORES.push({nome,lote,un,tel:''}));
 MORADORES.forEach((m,i)=>{m.por=m.por||LOGINS_EQ[(i*3)%LOGINS_EQ.length];m.obs=m.obs||'';});
 
 // mais encomendas esperando (assim aparecem moradores pra casar)
@@ -1841,6 +1887,7 @@ for(let n=1214;n>=1075;n--){
   const emp=pega(PESO_T);
   HIST.push({numero:n,nome:m.nome,lote:m.lote,un:m.un,local:pega(LOC_T),empresa:emp,cores:[pega(['Pardo','Pardo','Amarelo','Laranja','Cinza','Branco','Azul','Preto'])],tam:pega(['Pequeno','Pequeno','Médio','Grande']),qtd:rng()<.12?2:1,
     rastreio:emp==='Mercado Livre'?'MLB'+(4000000000+n*104729%999999999):emp==='Shopee'?'SPXBR0'+(400000000+n*7919%99999999):emp==='Correios'?'Q'+String.fromCharCode(65+n%26)+(100000000+n*31337%899999999)+'BR':'BR'+(900000000+n*7919%99999999),
+    ...(()=>{const outros=MORADORES.filter(x=>x.lote===m.lote&&x.nome!==m.nome);const o=n%4===0&&outros.length?outros[n%outros.length]:m;return{retirou:o.nome,retirouUn:o.un};})(),
     em,saiu,por:pega(LOGINS_EQ),entregou:pega(LOGINS_EQ),cpf:String(100+n*37%900)+'.'+String(100+n*53%900),casada:rng()<.08,obs:''});
 }
 HIST.sort((a,b)=>b.saiu-a.saiu);
@@ -1862,11 +1909,11 @@ function renderCasar(){
   $('cs-conta').textContent=gs.length+' moradores pra casar';
   $('cs-abas').innerHTML=abasHtml([['casar','Para casar',gs.length],['feitas','Já casadas',CASADAS.length]],csAba,'setCsAba');
   if(csAba==='casar'){
-    const l=gs.filter(([n,ps])=>!q||norm(n+' '+ps[0].lote+' '+ps[0].un).includes(q));
+    const l=gs.filter(([n,ps])=>casaMor({nome:n,lote:ps[0].lote,un:ps[0].un},q));
     $('cs-lista').innerHTML=`<div class="lg cab-l"><span class="flex">Morador</span><span style="--w:70px" class="opc">L / U</span><span style="--w:300px" class="opc2">Onde estão</span><span style="--w:110px">Encomendas</span></div>`+
       (l.length?l.map(([n,ps],i)=>`<div class="lg${n===csSel?' sel':''}" style="animation-delay:${i*22}ms" onclick="abrirCasar('${esc(n)}')"><span class="flex"><span class="nome">${esc(n)}</span></span><span style="--w:70px" class="lu opc">${esc(ps[0].lote)} / ${esc(ps[0].un)}</span><span style="--w:300px" class="opc2 dim">${ps.map(p=>`<span class="mono">#${p.numero}</span> ${esc(p.local)}`).join(' · ')}</span><span style="--w:110px;color:var(--ambar)">${ps.length} encomendas</span></div>`).join(''):`<div class="vazio-lista"><i class="ti ti-checks"></i>Ninguém com mais de uma encomenda pra casar.</div>`);
   }else{
-    const l=CASADAS.filter(c=>!q||norm(c.nome).includes(q));
+    const l=CASADAS.filter(c=>casaMor(MORADORES.find(x=>x.nome===c.nome)||{nome:c.nome},q));
     $('cs-lista').innerHTML=`<div class="lg cab-l"><span style="--w:110px">Quando</span><span class="flex">Morador</span><span style="--w:190px" class="opc">Encomendas</span><span style="--w:80px">Ficou em</span><span style="--w:150px" class="opc2">Casou</span></div>`+
       l.map((c,i)=>`<div class="lg" style="cursor:default;animation-delay:${i*22}ms"><span style="--w:110px" class="dim mono">${fmtData(c.em)}</span><span class="flex nome">${esc(c.nome)}</span><span style="--w:190px" class="opc mono dim">${c.nums.map(x=>'#'+x).join(' + ')}</span><span style="--w:80px"><span class="local">${esc(c.local)}</span></span><span style="--w:150px" class="opc2">${nomeFunc(c.quem)}</span></div>`).join('');
   }
@@ -1909,7 +1956,7 @@ function renderHist(){
   if(hPer){const lim=hPer==='1'?inicioHoje:agora-(+hPer)*DIA;l=l.filter(p=>p.em>=lim);}
   if(de)l=l.filter(p=>p.em>=new Date(de+'T00:00').getTime());if(ate)l=l.filter(p=>p.em<=new Date(ate+'T23:59').getTime());
   if(tr)l=l.filter(p=>p.empresa===tr);if(qm)l=l.filter(p=>p.entregou===qm);
-  if(q)l=l.filter(p=>mm?(p.lote===mm[1]&&p.un===mm[2]):norm([p.numero,p.nome,p.lote+' '+p.un,p.rastreio,p.local].join(' ')).includes(q));
+  if(q)l=l.filter(p=>casaEnc(p,q));
   const cont={'':l.length,pendente:l.filter(p=>p.status==='pendente').length,retirado:l.filter(p=>p.status==='retirado').length};
   if(hStatus)l=l.filter(p=>p.status===hStatus);
   $('h-conta').textContent=l.length+' encomendas';
@@ -1922,7 +1969,6 @@ function renderHist(){
       +(l.length>vis.length?`<div class="mais-lin"><button class="pilula" onclick="hPag++;renderHist()">Mostrar mais ${Math.min(40,l.length-vis.length)} <span class="mono" style="color:var(--txt4)">de ${l.length-vis.length}</span></button></div>`:'')
     :`<div class="vazio-lista"><i class="ti ti-search-off"></i>Nada encontrado com esses filtros.</div>`);
 }
-function assinaturaSVG(n){let s=n*9301%233280,r=()=>(s=(s*9301+49297)%233280)/233280;let x=24,y=60+r()*20,d=`M${x} ${y}`;for(let i=0;i<7;i++){const nx=x+26+r()*30,ny=40+r()*50;d+=` C${x+10} ${y-30*r()},${nx-12} ${ny+30*r()},${nx} ${ny}`;x=nx;y=ny;}d+=` M${30+r()*40} ${88+r()*8} L${x-20} ${84+r()*8}`;return`<svg class="ass-img" viewBox="0 0 320 110" preserveAspectRatio="xMidYMid meet"><path d="${d}"/></svg>`;}
 function abrirHist(numero){
   hSel=numero;renderHist();const p=todasEnc().find(x=>x.numero===numero);if(!p)return;const ret=p.status==='retirado',mk=marcaDe(p.nome);
   const casada=CASADAS.find(c=>c.nums.includes(numero));
@@ -1943,9 +1989,9 @@ function abrirHist(numero){
         ${casada||p.casada?`<div class="az">Casada com ${casada?casada.nums.filter(x=>x!==numero).map(x=>'#'+x).join(', '):'outra encomenda'}${casada?` por ${nomeFunc(casada.quem)}`:''}<small>${casada?fmtData(casada.em):''}</small></div>`:''}
         ${ret?`<div class="ok">Entregue por ${nomeFunc(p.entregou)}<small>${fmtData(p.saiu)} · ficou ${ha(agora-(p.saiu-p.em))} na portaria</small></div>`:`<div>Aguardando há ${ha(p.em)}<small>na portaria, em ${esc(p.local)}</small></div>`}
       </div>
-      ${ret?`<div class="rot">Quem retirou</div><div class="mono" style="font-size:13px">CPF ***.${p.cpf}-**</div><div class="rot">Assinatura</div>${assinaturaSVG(p.numero)}`:''}
+      ${ret?`<div class="rot">Quem retirou</div><div class="quem-ret"><i class="ti ti-user-check"></i><div><div>${esc(p.retirou||p.nome)}${(p.retirou||p.nome)===p.nome?' <small>(o próprio morador)</small>':p.retirouUn?` <small>· Unidade ${esc(p.retirouUn)}</small>`:' <small>· não mora no lote</small>'}</div><div class="mono" style="font-size:12px;color:var(--txt3)">CPF ***.${p.cpf}-**</div></div></div>`:''}
     </div>
-    <div class="painel-pe">${ret?`<button class="btn" style="flex:1" onclick="toast('Na versão real, gera o comprovante de retirada em PDF.')"><i class="ti ti-file-certificate"></i> Comprovante</button>`:`<button class="btn pri" onclick="irPara('aguardando');abrirPainel(${p.numero})"><i class="ti ti-writing-sign"></i> Ir pra baixa</button>`}
+    <div class="painel-pe">${ret?`<button class="btn" style="flex:1" onclick="toast('Na versão real, gera o comprovante de retirada em PDF.')"><i class="ti ti-file-certificate"></i> Comprovante</button>`:`<button class="btn pri" onclick="irPara('aguardando');abrirPainel(${p.numero})"><i class="ti ti-user-check"></i> Ir pra baixa</button>`}
       <button class="btn" title="Ver todas desse morador" onclick="$('h-q').value='${esc(p.nome)}';hPer='';hPag=1;renderHist()"><i class="ti ti-user-search"></i></button>
       <button class="btn" title="Reimprimir etiqueta" onclick="toast('Reimprimiria a etiqueta da #${p.numero}.')"><i class="ti ti-printer"></i></button></div>`);
 }
@@ -1965,7 +2011,7 @@ function renderDash(){
     <div class="metr">
       <div class="met" onclick="irPara('aguardando')"><small><i class="ti ti-clock-hour-4"></i>Aguardando baixa</small><b>${ENC.length}</b><div class="var">a mais antiga espera há ${ha(Math.min(...ENC.map(p=>p.em)))}</div></div>
       <div class="met" onclick="irPara('historico');setHPer('1')"><small><i class="ti ti-package-import"></i>Chegaram hoje</small><b>${fmt(hoje)}</b><div class="var sobe">até ${hhmm(agora)}</div></div>
-      <div class="met" onclick="irPara('historico');hStatus='retirado';setHPer('1')"><small><i class="ti ti-writing-sign"></i>Entregues hoje</small><b>${fmt(saiuHoje)}</b><div class="var">${Math.round(saiuHoje/hoje*100)}% do que chegou</div></div>
+      <div class="met" onclick="irPara('historico');hStatus='retirado';setHPer('1')"><small><i class="ti ti-user-check"></i>Entregues hoje</small><b>${fmt(saiuHoje)}</b><div class="var">${Math.round(saiuHoje/hoje*100)}% do que chegou</div></div>
       <div class="met" onclick="entrarModo('scanner')"><small><i class="ti ti-scan"></i>Bipadas no Scanner</small><b>${bip}</b><div class="var">hoje · ${new Set(BIPADOS.map(b=>b.empresa)).size} transportadoras</div></div>
     </div>
     <div class="card-d velhas" style="margin-top:12px"><h3><i class="ti ti-hourglass"></i>Esperando há mais tempo<button class="link-peq" onclick="irPara('aguardando')">ver todas</button></h3>
@@ -2032,7 +2078,7 @@ const fmtTel=t=>{t=String(t||'').replace(/^55(?=\d{11}$)/,'');return t.length===
 function renderMor(){
   const q=norm($('m-q').value.trim()),mm=q.match(/^(\d+)\s+(\d+)$/),pend=n=>ENC.filter(p=>p.nome===n).length;
   const F={todos:()=>true,esperando:m=>pend(m.nome)>0,aviso:m=>!!m.marca,semzap:m=>!m.tel};
-  let l=MORADORES.filter(m=>!q||(mm?(m.lote===mm[1]&&m.un===mm[2]):norm(m.nome).includes(q)||m.lote===q));
+  let l=MORADORES.filter(m=>casaMor(m,q));
   $('m-abas').innerHTML=abasHtml([['todos','Todos',l.length],['esperando','Com encomenda',l.filter(F.esperando).length],['aviso','Com aviso',l.filter(F.aviso).length],['semzap','Sem WhatsApp',l.filter(F.semzap).length]],mAba,'setMAba');
   l=l.filter(F[mAba]).sort((a,b)=>a.nome.localeCompare(b.nome));
   $('m-conta').textContent=MORADORES.length+' cadastrados';
@@ -2087,7 +2133,7 @@ function gerarLog(){
   [[2,'rogerio','editou o WhatsApp de Camila Barros'],[7,'carla','trocou o local da <span class="mono">#1150</span> de E3 pra E2'],[30,'rogerio','excluiu a <span class="mono">#1101</span> (cadastrada em dobro)'],[52,'carla','adicionou o local A8 em Seção A'],[80,'rogerio','cadastrou a funcionária Sabrina Costa']].forEach(([h,q,x])=>L.push({t:agora-h*60*MIN,q,a:'edit',x}));
   return L.filter(e=>e.t<=agora).sort((a,b)=>b.t-a.t);
 }
-const LOG_IC={cad:'ti-package-import',baixa:'ti-writing-sign',casar:'ti-link',edit:'ti-pencil'};
+const LOG_IC={cad:'ti-package-import',baixa:'ti-user-check',casar:'ti-link',edit:'ti-pencil'};
 function setFAba(v){fAba=v;fPag=1;painelFechar('funcionarios');renderFunc();}
 function setFSub(v){fSub=v;fPag=1;renderFunc();}
 function renderFunc(){
