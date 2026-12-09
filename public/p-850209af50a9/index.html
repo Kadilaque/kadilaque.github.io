@@ -747,16 +747,16 @@ select.campo{appearance:none;background-image:linear-gradient(45deg,transparent 
 .notif .n-it span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .sino{position:relative}
 .sino .bolinha{position:absolute;top:6px;right:6px;min-width:16px;height:16px;border-radius:9px;background:var(--marca);color:#fff;font-size:10px;display:grid;place-items:center;padding:0 4px;font-family:var(--mono)}
-/* Encomenda do Aguardando baixa: janela no meio da tela */
-#painel{position:fixed;inset:0;z-index:80;width:auto;border:0;background:rgba(0,0,0,.68);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;transform:none;transition:none;overflow:visible}
-[data-tema="claro"] #painel{background:rgba(20,20,20,.35)}
-#painel.fechado{display:none}
-#painel>.alca{display:none}
-#painel .painel-in{width:min(540px,100%);height:auto;max-height:min(90vh,860px);background:var(--sup);border:1px solid var(--borda);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:janela .2s ease both}
-#painel .painel-corpo{min-height:0}
-#painel .painel-pe{padding-bottom:14px}
+/* Detalhes abrem numa janela no meio da tela (todas as telas — pedido 2026-12-09) */
+aside.painel{position:fixed;inset:0;z-index:80;width:auto;border:0;background:rgba(0,0,0,.68);backdrop-filter:blur(2px);display:grid;place-items:center;padding:16px;transform:none;transition:none;overflow:visible}
+[data-tema="claro"] aside.painel{background:rgba(20,20,20,.35)}
+aside.painel.fechado{display:none}
+aside.painel>.alca{display:none}
+aside.painel .painel-in{width:min(540px,100%);height:auto;max-height:min(90vh,860px);background:var(--sup);border:1px solid var(--borda);border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.45);animation:janela .2s ease both}
+aside.painel .painel-corpo{min-height:0}
+aside.painel .painel-pe{padding-bottom:14px}
 @keyframes janela{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#painel .painel-in{animation:none}}
+@media (prefers-reduced-motion:reduce){aside.painel .painel-in{animation:none}}
 .modal{position:fixed;inset:0;z-index:88;background:rgba(0,0,0,.5);display:none;place-items:center}
 .modal.on{display:grid}
 .modal-in{width:min(460px,92vw);max-height:88vh;overflow:auto;background:var(--sup);border:1px solid var(--borda);border-radius:20px;animation:surge .25s ease both}
@@ -931,7 +931,7 @@ body.trancado{overflow:hidden}
           <div class="filtros"><div class="abas" id="eq-abas"></div><div class="abas" id="eq-mes"></div></div>
           <div class="lista" id="eq-corpo"></div>
         </div>
-        <aside class="painel" id="eq-painel"><div class="painel-in" id="eq-painel-in"></div></aside>
+        <aside class="painel fechado" id="eq-painel"><div class="painel-in" id="eq-painel-in"></div></aside>
       </section>
 
       <!-- MINHA MESA -->
@@ -1176,6 +1176,7 @@ function abrirGrupo(gi,e){
   document.querySelector(`.grupo[data-g="${gi}"]`).classList.toggle('aberto');
 }
 function irPara(id){
+  document.querySelectorAll('aside.painel:not(.fechado)').forEach(a=>a.classList.add('fechado'));
   devolverBlocos();
   telaAtual=id;document.querySelectorAll('.tela').forEach(t=>t.classList.remove('on'));
   const alvo=$('t-'+id);
@@ -1334,8 +1335,7 @@ function listaRetira(p){
   </div>`;
 }
 function fecharPainel(){$('painel').classList.add('fechado');selNum=null;renderAwLista();}
-document.body.appendChild($('painel'));
-$('painel').addEventListener('mousedown',e=>{if(e.target.id==='painel')fecharPainel();});
+
 function mascaraCPF(el){let v=el.value.replace(/\D/g,'').slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');el.value=v;}
 function darBaixa(numero){
   if(!retira){$('p-retira').classList.add('erro');$('p-retira').scrollIntoView({block:'nearest',behavior:'smooth'});toast('Escolha quem está retirando.');return;}
@@ -2316,6 +2316,11 @@ $('modal-perfil').addEventListener('click',e=>{if(e.target.id==='modal-perfil')e
 document.addEventListener('click',e=>{$('notif').classList.remove('on');if(!e.target.closest('#mesa-modelos'))$('mesa-modelos').classList.remove('on');});
 RENDER.procurar=renderProcurar;
 
+function fecharJanela(a){
+  if(a.id==='painel')fecharPainel();else if(a.id==='eq-painel')fecharPainelEq();
+  else{const id=a.id.slice(2);painelFechar(id);(RENDER[id]||(()=>{}))();}
+}
+document.querySelectorAll('aside.painel').forEach(a=>{document.body.appendChild(a);a.addEventListener('mousedown',e=>{if(e.target===a)fecharJanela(a);});});
 aplicarPref();atualizarEu();montarMenu();renderAw();montarCadastro();atualizarSino();
 (()=>{const m=sessionStorage.getItem('previa_modo');if(m)entrarModo(m);else abrirModos();})();
 </script>
