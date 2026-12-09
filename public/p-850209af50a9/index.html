@@ -415,7 +415,8 @@ body.arrastando-bloco,body.arrastando-bloco *{cursor:grabbing!important;user-sel
 .det-enc[open]>summary{border-bottom:1px solid var(--borda);border-radius:12px 12px 0 0}
 .det-enc .dados{margin:0;border:0;border-radius:0 0 12px 12px}
 .obs-enc{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--azul-fundo);font-size:13px;color:var(--txt2)}
-.obs-enc i{color:var(--azul);font-size:16px;margin-top:1px}
+.obs-enc .obs-ic{font-size:16px;margin:1px 0 0}
+.obs-ic{font-size:13px;color:var(--azul);margin-left:5px;vertical-align:-1px;cursor:help}
 .dados{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--borda);border:1px solid var(--borda);border-radius:12px;overflow:hidden;margin:16px 0}
 .dados div{background:var(--sup);padding:10px 12px}
 .dados small{display:block;font-size:11px;color:var(--txt3);margin-bottom:2px}
@@ -1140,7 +1141,7 @@ let ENC=[
   [1224,'Marcos Vinícius Teixeira','BANCADA','Total Express',['Pardo','Branco'],1440,'Grande',1],
   [1223,'Patrícia Nogueira','G1','Temu',['Laranja'],2880,'Pequeno',1],
   [1222,'Pedro Albuquerque','H2','Correios',['Pardo'],4320,'Médio',1]
-].map(([numero,nome,local,empresa,cores,min,tam,qtd,casada])=>{const m=MORADORES.find(x=>x.nome===nome);return{numero,nome,lote:m.lote,un:m.un,local,empresa,cores,em:agora-min*MIN,tam,qtd,casada:!!casada,rastreio:'BR'+(900000000+numero*7919%99999999),obs:numero===1232?'Caixa amassada na lateral':''};});
+].map(([numero,nome,local,empresa,cores,min,tam,qtd,casada])=>{const m=MORADORES.find(x=>x.nome===nome);return{numero,nome,lote:m.lote,un:m.un,local,empresa,cores,em:agora-min*MIN,tam,qtd,casada:!!casada,rastreio:'BR'+(900000000+numero*7919%99999999),obs:({1232:'Caixa amassada na lateral',1229:'Frágil — tem vidro',1225:'Entregar só ao titular'})[numero]||''};});
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1267,7 +1268,7 @@ function renderAwLista(){
   $('aw-conta').textContent=ENC.length+' pendentes';
   $('aw-lista').innerHTML=`<div class="lin lin-cab"><span>Nº</span><span>Morador</span><span>L / U</span><span>Local</span><span class="transp">Transportadora</span><span>Cores</span><span class="tempo">Há</span></div>`+
     (l.length?l.map((p,i)=>{const mk=marcaDe(p.nome);return`<div class="lin${p.numero===selNum?' sel':''}" style="animation-delay:${Math.min(i,12)*22}ms" onclick="abrirPainel(${p.numero})">
-      <span class="num">${p.numero}${p.casada?'<i class="ti ti-link casada" title="Casada"></i>':''}</span>
+      <span class="num">${p.numero}${p.casada?'<i class="ti ti-link casada" title="Casada"></i>':''}${obsIc(p)}</span>
       <div style="min-width:0"><div class="nome${mk?' marcado':''}">${esc(p.nome)}</div>${mk?`<div class="motivo"><i class="ti ti-alert-triangle"></i>${esc(mk)}</div>`:''}</div>
       <span class="lu">${esc(p.lote)} / ${esc(p.un)}</span>
       <span class="local">${esc(p.local)}${p.qtd>1?' · '+p.qtd:''}</span>
@@ -1297,12 +1298,12 @@ function abrirPainel(numero){
   const mk=marcaDe(p.nome);const m=MORADORES.find(x=>x.nome===p.nome);
   const outras=ENC.filter(x=>x.nome===p.nome&&x.numero!==numero);
   $('painel-in').innerHTML=`
-    <div class="painel-cab"><span class="num mono">#${p.numero}</span><span style="color:var(--txt3);font-size:13px">aguardando há ${ha(p.em)}</span><div class="espaco"></div><button class="btn-ic" onclick="fecharPainel()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-cab"><span class="num mono">#${p.numero}${obsIc(p)}</span><span style="color:var(--txt3);font-size:13px">aguardando há ${ha(p.em)}</span><div class="espaco"></div><button class="btn-ic" onclick="fecharPainel()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo">
       <div class="p-nome${mk?' marcado':''}">${esc(p.nome)}</div>
       <div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
       ${mk?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(mk)}</span></div>`:''}
-      ${p.obs?`<div class="obs-enc"><i class="ti ti-note"></i><span>${esc(p.obs)}</span></div>`:''}
+      ${p.obs?`<div class="obs-enc">${obsIc(p)}<span>${esc(p.obs)}</span></div>`:''}
       <details class="det-enc">
         <summary><i class="ti ti-package"></i><span>Detalhes da encomenda</span><small><span class="mono">${esc(p.local)}</span> · ${esc(p.empresa)}</small><i class="ti ti-chevron-down seta-det"></i></summary>
       <div class="dados">
@@ -1315,7 +1316,7 @@ function abrirPainel(numero){
       </div>
       </details>
       ${outras.length?`<div class="rot">Outras encomendas de ${esc(p.nome.split(' ')[0])} — entregar junto?</div>
-        <div class="juntas">${outras.map(o=>`<label><input type="checkbox" class="junta" value="${o.numero}" checked/><span class="mono">#${o.numero}</span> ${esc(o.empresa)} <span class="local" style="margin-left:auto">${esc(o.local)}</span></label>`).join('')}</div>`:''}
+        <div class="juntas">${outras.map(o=>`<label><input type="checkbox" class="junta" value="${o.numero}" checked/><span class="mono">#${o.numero}${obsIc(o)}</span> ${esc(o.empresa)} <span class="local" style="margin-left:auto">${esc(o.local)}</span></label>`).join('')}</div>`:''}
       <div class="rot"><span>Quem está retirando</span><small class="rot-dir">moradores do lote ${esc(p.lote)}</small></div>
       ${listaRetira(p)}
       <div class="rot">CPF de quem está retirando</div>
@@ -1339,6 +1340,14 @@ function abrirPainel(numero){
 // Lista de quem pode retirar: todo mundo do mesmo lote, a unidade da encomenda primeiro,
 // o dono da encomenda no topo. "Outra pessoa" abre um campo pro nome.
 let retira=null;
+// Observação da encomenda → símbolo pequeno ao lado do nº (passar o mouse mostra o texto)
+const OBS_IC=[[/fr[aá]gil|vidro|quebr/i,'ti-glass-full','Frágil'],[/amass|danific|rasgad|molhad|aberta|avaria/i,'ti-package-off','Avariada'],
+  [/titular|s[oó] (pra|para|ao)|pessoalmente|documento/i,'ti-id-badge-2','Só pro titular'],[/geladeira|perec|refriger|congel|comida/i,'ti-snowflake','Perecível'],
+  [/urgente|hoje|r[aá]pido/i,'ti-clock-exclamation','Urgente']];
+function obsIc(p,cls=''){
+  if(!p.obs)return'';const t=OBS_IC.find(([re])=>re.test(p.obs));const [ic,tipo]=t?[t[1],t[2]]:['ti-note','Observação'];
+  return `<i class="ti ${ic} obs-ic ${cls}" title="${esc(tipo)}: ${esc(p.obs)}" aria-label="${esc(tipo)}: ${esc(p.obs)}"></i>`;
+}
 function listaRetira(p){
   const doLote=MORADORES.filter(m=>m.lote===p.lote);
   const uns=[...new Set(doLote.map(m=>m.un))].sort((a,b)=>(a===p.un?-1:b===p.un?1:a-b));
