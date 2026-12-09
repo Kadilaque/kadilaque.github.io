@@ -403,6 +403,19 @@ body.arrastando-bloco,body.arrastando-bloco *{cursor:grabbing!important;user-sel
 .p-nome{font-size:20px;font-weight:400;letter-spacing:-.02em;line-height:1.2}
 .p-nome.marcado{color:var(--marca)}
 .aviso-marca{margin-top:10px;border:1px solid var(--marca-borda);background:var(--marca-fundo);color:var(--marca);border-radius:10px;padding:9px 12px;font-size:13px;display:flex;gap:8px}
+/* Janela da baixa: dados da encomenda só se pedir (pedido 2026-12-09) */
+.det-enc{margin:16px 0 4px;border:1px solid var(--borda);border-radius:12px}
+.det-enc>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:11px 12px;cursor:pointer;font-size:13px;color:var(--txt2);border-radius:12px;user-select:none}
+.det-enc>summary::-webkit-details-marker{display:none}
+.det-enc>summary:hover{background:var(--hover);color:var(--txt)}
+.det-enc>summary>i:first-child{font-size:16px;color:var(--txt3)}
+.det-enc>summary small{margin-left:auto;color:var(--txt3);font-size:12px;white-space:nowrap}
+.det-enc .seta-det{font-size:15px;color:var(--txt3);transition:transform .15s}
+.det-enc[open] .seta-det{transform:rotate(180deg)}
+.det-enc[open]>summary{border-bottom:1px solid var(--borda);border-radius:12px 12px 0 0}
+.det-enc .dados{margin:0;border:0;border-radius:0 0 12px 12px}
+.obs-enc{display:flex;gap:8px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:10px;background:var(--azul-fundo);font-size:13px;color:var(--txt2)}
+.obs-enc i{color:var(--azul);font-size:16px;margin-top:1px}
 .dados{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--borda);border:1px solid var(--borda);border-radius:12px;overflow:hidden;margin:16px 0}
 .dados div{background:var(--sup);padding:10px 12px}
 .dados small{display:block;font-size:11px;color:var(--txt3);margin-bottom:2px}
@@ -1289,6 +1302,9 @@ function abrirPainel(numero){
       <div class="p-nome${mk?' marcado':''}">${esc(p.nome)}</div>
       <div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
       ${mk?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(mk)}</span></div>`:''}
+      ${p.obs?`<div class="obs-enc"><i class="ti ti-note"></i><span>${esc(p.obs)}</span></div>`:''}
+      <details class="det-enc">
+        <summary><i class="ti ti-package"></i><span>Detalhes da encomenda</span><small><span class="mono">${esc(p.local)}</span> · ${esc(p.empresa)}</small><i class="ti ti-chevron-down seta-det"></i></summary>
       <div class="dados">
         <div><small>Local</small><span class="mono">${esc(p.local)}</span></div>
         <div><small>Transportadora</small><span style="display:flex;gap:6px;align-items:center"><span class="ponto" style="background:${TRANSP[p.empresa]}"></span>${esc(p.empresa)}</span></div>
@@ -1296,8 +1312,8 @@ function abrirPainel(numero){
         <div><small>Volumes</small><span class="mono">${p.qtd}</span></div>
         <div style="grid-column:1/-1"><small>Cadastrado por</small><span>${nomeFunc(FUNCS[p.numero%3])}</span></div>
         <div style="grid-column:1/-1"><small>Rastreio</small><span class="mono">${esc(p.rastreio)}</span></div>
-        ${p.obs?`<div style="grid-column:1/-1"><small>Observação</small><span>${esc(p.obs)}</span></div>`:''}
       </div>
+      </details>
       ${outras.length?`<div class="rot">Outras encomendas de ${esc(p.nome.split(' ')[0])} — entregar junto?</div>
         <div class="juntas">${outras.map(o=>`<label><input type="checkbox" class="junta" value="${o.numero}" checked/><span class="mono">#${o.numero}</span> ${esc(o.empresa)} <span class="local" style="margin-left:auto">${esc(o.local)}</span></label>`).join('')}</div>`:''}
       <div class="rot"><span>Quem está retirando</span><small class="rot-dir">moradores do lote ${esc(p.lote)}</small></div>
