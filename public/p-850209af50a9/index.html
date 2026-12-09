@@ -257,7 +257,16 @@ body.arrastando *{pointer-events:none}
 .mesa-barra{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:22px 24px 14px}
 .mesa-barra h1{font-weight:400;font-size:24px;letter-spacing:-.02em;margin-right:6px}
 .mesa-barra .aba i{font-size:15px}
-.mesa-mod{font-size:12px;color:var(--txt4)}
+.mesa-modelos{position:relative}
+.mesa-modelos .pilula i:last-child{font-size:13px;transition:transform .15s}
+.mesa-modelos.on .pilula i:last-child{transform:rotate(180deg)}
+.mesa-menu{display:none;position:absolute;right:0;top:calc(100% + 6px);width:280px;background:var(--elev);border:1px solid var(--borda);border-radius:12px;padding:4px;z-index:30;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.mesa-modelos.on .mesa-menu{display:block}
+.mesa-menu button{display:block;width:100%;text-align:left;padding:8px 10px;border-radius:8px;background:none;border:0;color:var(--txt);cursor:pointer}
+.mesa-menu button:hover{background:var(--hover)}
+.mesa-menu b{font-weight:500;font-size:13px;display:block}
+.mesa-menu small{font-size:12px;color:var(--txt3)}
+.mesa-menu-dica{font-size:12px;color:var(--txt4);padding:8px 10px 6px;border-top:1px solid var(--linha);margin-top:4px;display:flex;gap:6px;align-items:center}
 .mesa{flex:1;display:flex;min-height:0;min-width:0;border-top:1px solid var(--borda)}
 .col-mesa{display:flex;flex-direction:column;min-width:0;min-height:0}
 .bloco-mesa{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative;container-type:inline-size;transition:opacity .15s}
@@ -448,6 +457,15 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
 /* Nome com título do campeão ao lado e insígnias (só o símbolo) embaixo */
 .sug-tit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .sug-tit .pilula{font-size:12px}
+.ver-mais{margin-top:14px}
+.ver-mais>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);padding:6px 12px;border:1px solid var(--borda);border-radius:var(--r-pill);user-select:none}
+.ver-mais>summary::-webkit-details-marker{display:none}
+.ver-mais>summary:hover{color:var(--txt);border-color:var(--borda-campo)}
+.ver-mais>summary small{color:var(--txt4);font-size:12px}
+.ver-mais>summary i{font-size:14px;transition:transform .15s}
+.ver-mais[open]>summary i{transform:rotate(180deg)}
+.ver-mais[open]>summary{margin-bottom:12px}
+.dash-mais{margin-top:16px}
 .nome-rico{display:inline-flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;vertical-align:middle;line-height:1.25}
 .nr-lin{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
 .nr-lin>:first-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
@@ -467,8 +485,8 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
 .auto-res .r{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
 .auto-res .r:hover{background:var(--hover)}
 .auto-res .r small{font-family:var(--mono);color:var(--txt3);font-size:12px}
-.secoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.secao{border:1px solid var(--linha);border-radius:12px;padding:8px}
+.secoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px 18px}
+.secao{padding:0 2px}
 .secao small{display:block;font-size:10px;color:var(--txt4);text-transform:uppercase;letter-spacing:.08em;margin:0 2px 6px}
 .secao .ops{display:flex;flex-wrap:wrap;gap:4px}
 .op{height:28px;min-width:34px;padding:0 9px;border:1px solid var(--borda);border-radius:var(--r-pill);font-family:var(--mono);font-size:12px;color:var(--txt2)}
@@ -501,6 +519,9 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
 .etiqueta .quem.marcado{color:var(--marca)}
 .etiqueta .lu{margin-top:2px}
 .etiqueta hr{border:none;border-top:1px dashed var(--borda-campo);margin:14px 0}
+.etq-lin:has(>.vazio){display:none}
+.c-lu{font-size:12px;color:var(--txt3);margin-top:6px;font-family:var(--mono)}
+.c-lu:empty{display:none}
 .etq-lin{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;color:var(--txt2)}
 .etq-lin span:last-child{color:var(--txt);text-align:right}
 .etq-lin .vazio{color:var(--txt4)!important}
@@ -811,15 +832,12 @@ body.trancado{overflow:hidden}
 
             <div class="bloco" id="b-morador">
               <div class="bloco-tit"><span class="n">1</span> Morador <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i></div>
-              <div class="grade2">
-                <div class="auto">
-                  <label class="lbl">Nome, ou lote e unidade (ex.: 12 3)</label>
-                  <input class="campo" id="c-nome" autocomplete="off" placeholder="Comece a digitar…"/>
-                  <div class="auto-res" id="c-auto"></div>
-                </div>
-                <div><label class="lbl">Lote</label><input class="campo mono" id="c-lote" readonly placeholder="auto"/></div>
-                <div><label class="lbl">Unidade</label><input class="campo mono" id="c-un" readonly placeholder="auto"/></div>
+              <div class="auto">
+                <input class="campo" id="c-nome" autocomplete="off" placeholder="Nome do morador, ou lote e unidade (ex.: 12 3)"/>
+                <div class="auto-res" id="c-auto"></div>
+                <input type="hidden" id="c-lote"/><input type="hidden" id="c-un"/>
               </div>
+              <div class="c-lu" id="c-lu"></div>
               <div id="c-marca"></div>
             </div>
 
@@ -891,8 +909,14 @@ body.trancado{overflow:hidden}
       <!-- MINHA MESA -->
       <section class="tela mesa-tela" id="t-mesa">
         <div class="mesa-barra"><h1>Minha mesa</h1><div class="abas" id="mesa-blocos"></div><div class="espaco"></div>
-          <span class="mesa-mod">Modelos</span><button class="pilula" data-modelo="leva">Chegada de leva</button><button class="pilula" data-modelo="empilhada">Leva empilhada</button><button class="pilula" data-modelo="balcao">Balcão</button><button class="pilula" data-modelo="tudo">Os três</button>
-          <div class="mesa-dica">Arraste um bloco pelo título e solte do lado de outro (lado a lado) ou em cima/embaixo dele (empilhado).</div></div>
+          <div class="mesa-modelos" id="mesa-modelos"><button class="pilula" type="button" onclick="event.stopPropagation();$('mesa-modelos').classList.toggle('on')"><i class="ti ti-layout-dashboard"></i> Modelos <i class="ti ti-chevron-down"></i></button>
+            <div class="mesa-menu">
+              <button data-modelo="leva"><b>Chegada de leva</b><small>Cadastrar + Procurar morador</small></button>
+              <button data-modelo="empilhada"><b>Leva empilhada</b><small>Cadastrar ao lado de Procurar e Aguardando</small></button>
+              <button data-modelo="balcao"><b>Balcão</b><small>Aguardando baixa + Procurar morador</small></button>
+              <button data-modelo="tudo"><b>Os três</b><small>Cadastrar, Procurar e Aguardando</small></button>
+              <div class="mesa-menu-dica"><i class="ti ti-hand-move"></i> Dá pra arrastar cada bloco pelo título.</div>
+            </div></div></div>
         <div class="mesa" id="mesa"></div>
       </section>
 
@@ -1343,14 +1367,14 @@ function atualizarResumo(){
   const m=C.morador;
   $('r-local').textContent=C.local||'—';$('r-local').classList.toggle('vazio',!C.local);
   $('r-quem').textContent=m?m.nome:'Escolha o morador';$('r-quem').className='quem'+(m?(m.marca?' marcado':''):' vazio');
-  $('r-lu').textContent=m?`Lote ${m.lote} · Unidade ${m.un}`:'';
+  $('r-lu').textContent=m?`Lote ${m.lote} · Unidade ${m.un}`:'';$('c-lu').textContent=m?`Lote ${m.lote} · Unidade ${m.un}`:'';
   $('r-marca').innerHTML=m&&m.marca?`<div class="aviso-marca" style="font-size:12px"><i class="ti ti-alert-triangle"></i><span>${esc(m.marca)}</span></div>`:'';
   $('c-marca').innerHTML=m&&m.marca?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(m.marca)}</span></div>`:'';
   $('r-num').textContent='#'+NUM;
   const set=(id,v,html)=>{const el=$(id);if(html)el.innerHTML=v||'—';else el.textContent=v||'—';el.classList.toggle('vazio',!v);};
   set('r-transp',C.transp?`<span style="display:inline-flex;gap:6px;align-items:center"><span class="ponto" style="background:${TRANSP[C.transp]}"></span>${esc(C.transp)}</span>`:'',true);
   set('r-cores',C.cores.length?C.cores.map(c=>`<span class="ponto" style="background:${CORES[c]};outline:1px solid var(--borda-campo);margin-left:3px"></span>`).join(''):'',true);
-  set('r-tam',C.tam);set('r-rastreio',$('c-rastreio').value.trim());$('r-qtd').textContent=C.qtd;
+  set('r-tam',C.tam);set('r-rastreio',$('c-rastreio').value.trim());$('r-qtd').textContent=C.qtd;$('r-qtd').classList.toggle('vazio',C.qtd<2);
   const falta=[!m&&'morador',!C.local&&'local',!C.transp&&'transportadora'].filter(Boolean);
   $('btn-cad').disabled=falta.length>0;
   $('falta').textContent=falta.length?'Falta: '+falta.join(', '):'Tudo certo — Enter também cadastra';
@@ -1545,7 +1569,7 @@ $('t-mesa').addEventListener('click',e=>{
     else if(ms.cols.length<3){ms.cols.push({b:[id],h:[1]});ms.fr.push(1);}
     else{const c=ms.cols.find(c=>c.b.length<2);if(!c)return toast('A mesa está cheia.');c.b.push(id);c.h.push(1);}
   }
-  else if(mod)Object.assign(ms,copia(MODELOS[mod.dataset.modelo]));
+  else if(mod){Object.assign(ms,copia(MODELOS[mod.dataset.modelo]));$('mesa-modelos').classList.remove('on');}
   else return;
   gravarMesa(ms);montarMesa();
 });
@@ -1716,9 +1740,9 @@ let eqAba='ranking',eqMes='atual',eqSel=EU;
 
 function fecharPainelEq(){$('eq-painel').classList.add('fechado');}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('t-equipe').classList.contains('on')&&!$('eq-painel').classList.contains('fechado'))fecharPainelEq();});
-let eqPainelVisto=false;
+let eqPainelVisto=false,eqVerMais=false;
 function renderEquipe(){
-  if(!eqPainelVisto){eqPainelVisto=true;if(innerWidth<1280)$('eq-painel').classList.add('fechado');}
+  if(!eqPainelVisto){eqPainelVisto=true;$('eq-painel').classList.add('fechado');}
   $('eq-sub').textContent='10 funcionários';
   $('eq-abas').innerHTML=[['ranking','Ranking'],['titulos','Títulos e histórico']].map(([v,n])=>`<button class="aba${eqAba===v?' on':''}" data-aba="${v}">${n}</button>`).join('');
   $('eq-mes').innerHTML=eqAba==='ranking'?[['atual','Dezembro · até dia 8'],['anterior','Novembro']].map(([v,n])=>`<button class="aba${eqMes===v?' on':''}" data-mes="${v}">${n}</button>`).join(''):'';
@@ -1731,8 +1755,7 @@ function htmlRanking(){
   const podio=`<div class="eq-podio">${l.slice(0,3).map(([u,v],i)=>`<div class="pod p${i+1}${u===eqSel?' sel':''}" data-u="${u}">
       <div class="pos"><span class="medalha ${md[i]}"></span>${rot[i]}</div>
       <div class="pod-quem">${avatar(u)}<span class="pod-nome">${nomeFunc(u,true)}</span></div>
-      <div class="pts">${fmt(v.pts)}<small> pts</small></div>
-      <div class="pod-det">${fmt(v.cad)} cadastros · ${fmt(v.baixa)} baixas · ${fmt(v.casadas)} casadas</div></div>`).join('')}</div>`;
+      <div class="pts">${fmt(v.pts)}<small> pts</small></div></div>`).join('')}</div>`;
   const tabela=`<div class="rk rk-cab"><span>#</span><span>Funcionário</span><span>Cadastros</span><span>Baixas</span><span>Casadas</span><span>Pontos</span></div>`+
     l.map(([u,v],i)=>`<div class="rk${u===eqSel?' sel':''}" data-u="${u}" style="animation-delay:${i*25}ms">
       <span class="mono rk-pos">${i+1}</span>
@@ -1775,9 +1798,11 @@ function renderPainelEq(){
       <div class="chips">${tits.length?tits.map(k=>`<span class="chip tit"><i class="ti ${k.ic}"></i>${k.nome}</span>`).join(''):'<span class="nada">Nenhum título em novembro.</span>'}</div>
       <div class="rot">Insígnias</div>
       <div class="chips">${ins.length?ins.map(i=>`<span class="chip"><i class="ti ${i.ic}"${i.cor?` style="color:${i.cor}"`:''}></i>${i.t}</span>`).join(''):'<span class="nada">Ainda nenhuma.</span>'}</div>
-      <div class="rot">Próximos marcos</div>${barras}
-      <div class="rot">Mês a mês</div>${mam}
-      <div class="nota">* dezembro ainda está aberto: fecha na virada do mês.</div>
+      <details class="ver-mais"${eqVerMais?' open':''} ontoggle="eqVerMais=this.open"><summary>Ver mais <i class="ti ti-chevron-down"></i></summary>
+        <div class="rot">Próximos marcos</div>${barras}
+        <div class="rot">Mês a mês</div>${mam}
+        <div class="nota">* dezembro ainda está aberto: fecha na virada do mês.</div>
+      </details>
     </div>`;
 }
 $('t-equipe').addEventListener('click',e=>{
@@ -1927,6 +1952,7 @@ function abrirHist(numero){
 RENDER.historico=renderHist;
 
 // ── VISÃO GERAL ──────────────────────────────────────────────────────────
+let dashDet=false;
 function renderDash(){
   const tot=c=>Object.values(c).reduce((s,v)=>s+v.cad,0),dez=tot(MES_ATUAL),nov=tot(MESES_FECHADOS['2026-11']),novAte=Math.round(nov/30*8);
   const hoje=Math.round(dez/8*1.07),saiuHoje=Math.round(hoje*.84),bip=BIPADOS.length,velhas=ENC.slice().sort((a,b)=>a.em-b.em).slice(0,5);
@@ -1942,6 +1968,10 @@ function renderDash(){
       <div class="met" onclick="irPara('historico');hStatus='retirado';setHPer('1')"><small><i class="ti ti-writing-sign"></i>Entregues hoje</small><b>${fmt(saiuHoje)}</b><div class="var">${Math.round(saiuHoje/hoje*100)}% do que chegou</div></div>
       <div class="met" onclick="entrarModo('scanner')"><small><i class="ti ti-scan"></i>Bipadas no Scanner</small><b>${bip}</b><div class="var">hoje · ${new Set(BIPADOS.map(b=>b.empresa)).size} transportadoras</div></div>
     </div>
+    <div class="card-d velhas" style="margin-top:12px"><h3><i class="ti ti-hourglass"></i>Esperando há mais tempo<button class="link-peq" onclick="irPara('aguardando')">ver todas</button></h3>
+      ${velhas.map(p=>`<div class="lg" onclick="irPara('aguardando');abrirPainel(${p.numero})"><span style="--w:60px" class="num">${p.numero}</span><span class="flex nome${marcaDe(p.nome)?' marcado':''}">${esc(p.nome)}</span><span style="--w:100px"><span class="local">${esc(p.local)}</span></span><span style="--w:150px" class="opc transp">${pontoT(p.empresa)}${esc(p.empresa)}</span><span style="--w:70px;color:var(--ambar)" class="mono dir-t">${ha(p.em)}</span></div>`).join('')}
+    </div>
+    <details class="ver-mais dash-mais"${dashDet?' open':''} ontoggle="dashDet=this.open"><summary>Ver detalhes <small>mês, chegadas por hora, transportadoras, quem lidera</small> <i class="ti ti-chevron-down"></i></summary>
     <div class="dash-g">
       <div class="card-d"><h3><i class="ti ti-calendar-month"></i>Encomendas em dezembro</h3>
         <div class="mes-big"><b>${fmt(dez)}</b><span>recebidas até dia 8 · ${var_>=0?'+':''}${var_}% que novembro no mesmo dia (${fmt(novAte)})</span></div>
@@ -1956,9 +1986,7 @@ function renderDash(){
         <div class="card-d"><h3><i class="ti ti-truck-delivery"></i>Transportadoras hoje</h3>${topT.map(([e,n])=>`<div class="tr-lin"><span class="tr-nome">${pontoT(e)}${esc(e)}</span><span class="barra"><i style="width:${Math.round(n/maxT*100)}%"></i></span><span class="mono">${n}</span></div>`).join('')}</div>
       </div>
     </div>
-    <div class="card-d velhas" style="margin-top:12px"><h3><i class="ti ti-hourglass"></i>Esperando há mais tempo<button class="link-peq" onclick="irPara('aguardando')">ver todas</button></h3>
-      ${velhas.map(p=>`<div class="lg" onclick="irPara('aguardando');abrirPainel(${p.numero})"><span style="--w:60px" class="num">${p.numero}</span><span class="flex nome${marcaDe(p.nome)?' marcado':''}">${esc(p.nome)}</span><span style="--w:100px"><span class="local">${esc(p.local)}</span></span><span style="--w:150px" class="opc transp">${pontoT(p.empresa)}${esc(p.empresa)}</span><span style="--w:70px;color:var(--ambar)" class="mono dir-t">${ha(p.em)}</span></div>`).join('')}
-    </div>`;
+    </details>`;
 }
 RENDER.dashboard=renderDash;
 
@@ -2227,7 +2255,7 @@ function salvarPerfil(){
   toast('Na versão real, a senha nova vale no próximo acesso.');
 }
 $('modal-perfil').addEventListener('click',e=>{if(e.target.id==='modal-perfil')e.target.classList.remove('on');});
-document.addEventListener('click',()=>$('notif').classList.remove('on'));
+document.addEventListener('click',e=>{$('notif').classList.remove('on');if(!e.target.closest('#mesa-modelos'))$('mesa-modelos').classList.remove('on');});
 RENDER.procurar=renderProcurar;
 
 aplicarPref();atualizarEu();montarMenu();renderAw();montarCadastro();atualizarSino();
