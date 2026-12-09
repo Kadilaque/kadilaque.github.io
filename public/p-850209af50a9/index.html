@@ -429,6 +429,39 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
 .bloco.feito .bloco-tit .ok{display:inline}
 .grade2{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
 .auto{position:relative}
+/* Transportadora em caixa com pesquisa (como o select do site antigo, mas dá pra digitar) */
+.combo{position:relative;max-width:420px}
+.combo .campo{padding:0 36px 0 32px;cursor:text}
+.combo-ponto{position:absolute;left:13px;top:15px;background:var(--borda-campo);pointer-events:none}
+.combo-seta{position:absolute;right:12px;top:12px;color:var(--txt3);pointer-events:none;transition:transform .15s}
+.combo.on .combo-seta{transform:rotate(180deg)}
+.combo-lista{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:272px;overflow:auto;background:var(--elev);border:1px solid var(--borda);border-radius:12px;padding:4px;z-index:25;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.combo.on .combo-lista{display:block}
+.combo-lista .g{font-size:10px;color:var(--txt4);text-transform:uppercase;letter-spacing:.08em;padding:8px 10px 4px}
+.combo-lista .o{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:14px}
+.combo-lista .o:hover,.combo-lista .o.sel{background:var(--hover)}
+.combo-lista .o.atual{color:var(--azul)}
+.combo-lista .o .ti-check{margin-left:auto;font-size:15px}
+.combo-lista .o mark{background:none;color:var(--azul);font-weight:500}
+.combo-lista .o small{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--txt4)}
+.combo-lista .vazio{padding:10px;color:var(--txt3);font-size:13px}
+/* Nome com título do campeão ao lado e insígnias (só o símbolo) embaixo */
+.sug-tit{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sug-tit .pilula{font-size:12px}
+.nome-rico{display:inline-flex;flex-direction:column;gap:2px;min-width:0;max-width:100%;vertical-align:middle;line-height:1.25}
+.nr-lin{display:flex;align-items:baseline;gap:8px;min-width:0;white-space:nowrap}
+.nr-lin>:first-child{overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.tit-camp{font-size:12px;font-weight:400;color:rgba(255,209,102,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1000 auto;min-width:0;font-style:italic;letter-spacing:.01em}
+[data-tema="claro"] .tit-camp{color:#8A5D00}
+.p-nome .tit-camp{font-size:13px}
+.p-nome .nr-lin,.pod-nome .nr-lin{flex-wrap:wrap;row-gap:0;white-space:normal}
+.p-nome .nr-lin>*,.pod-nome .nr-lin>*{white-space:nowrap}
+.pod-nome{white-space:normal}
+.insig{display:flex;gap:5px;align-items:center;font-size:13px;color:var(--txt3);height:15px}
+.insig i{cursor:default;transition:transform .15s}
+.insig i:hover{transform:scale(1.25)}
+.p-nome .insig{font-size:16px;gap:7px;height:20px;margin-top:4px}
+.eu .nome-rico{flex-direction:row;align-items:baseline}
 .auto-res{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--elev);border:1px solid var(--borda);border-radius:12px;padding:4px;z-index:20}
 .auto-res.on{display:block}
 .auto-res .r{padding:9px 10px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:10px}
@@ -733,10 +766,10 @@ body.trancado{overflow:hidden}
       <div class="espaco"></div>
       <div class="sino"><button class="btn-ic" title="Observações em aberto" onclick="toggleSino(event)"><i class="ti ti-bell"></i><span class="bolinha" id="sino-n"></span></button><div class="notif" id="notif" onclick="event.stopPropagation()"></div></div>
       <div class="usuario">
-        <span class="eu" title="Campeã de novembro"><span class="campeao"><i class="ti ti-crown"></i>Carla Andrade</span></span><div class="avatar" id="avatar" onclick="togglePop(event)">CA</div>
+        <span class="eu" id="eu-nome"></span><div class="avatar" id="avatar" onclick="togglePop(event)">CA</div>
         <div class="pop" id="pop" onclick="event.stopPropagation()">
-          <h4><span class="campeao"><i class="ti ti-crown"></i>Carla Andrade</span></h4>
-          <div class="sub">Funcionária · Campeã de novembro</div>
+          <h4 id="pop-nome"></h4>
+          <div class="sub">Funcionária · campeã de novembro</div>
           <div class="pop-rotulo">Onde fica o menu</div>
           <div class="seg" id="seg-menu">
             <button data-v="esquerda"><i class="ti ti-layout-sidebar"></i>Esquerda</button>
@@ -797,7 +830,12 @@ body.trancado{overflow:hidden}
 
             <div class="bloco" id="b-transp">
               <div class="bloco-tit"><span class="n">3</span> Transportadora <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i><span style="margin-left:auto;font-size:12px;color:var(--txt3)" class="fixar" onclick="event.stopPropagation()"><label class="chk" style="margin:0"><input type="checkbox"/> fixar pra próximas</label></span></div>
-              <div class="ops-livres" id="c-transp"></div>
+              <div class="combo" id="c-transp">
+                <span class="ponto combo-ponto" id="c-transp-ponto"></span>
+                <input class="campo" id="c-transp-q" placeholder="Digite pra procurar — ex.: shopee" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="c-transp-lista"/>
+                <i class="ti ti-chevron-down combo-seta"></i>
+                <div class="combo-lista" id="c-transp-lista" role="listbox"></div>
+              </div>
             </div>
 
             <div class="bloco" id="b-det">
@@ -1160,7 +1198,21 @@ function renderAwLista(){
 }
 // funcionários de mentira; "carla" é a Campeã do último mês fechado
 const FUNCS=["carla","rogerio","marcos"],NOMES_FUNC={carla:"Carla Andrade",rogerio:"Rogério Lima",marcos:"Marcos Paulo"},CAMPEAO="carla";
-function nomeFunc(login){const n=esc(NOMES_FUNC[login]||login);return login===CAMPEAO?`<span class="campeao" title="Campeã do Mês"><i class="ti ti-crown"></i>${n}</span>`:n;}
+// Título do campeão: quem ganhou escolhe o texto (até 28 letras); aparece ao lado do nome, como subtítulo
+const TITULO_PADRAO='Campeã do Mês',SUG_TITULOS=['Rainha da Portaria','Dona do Pódio','Mão Mais Rápida','Lenda do Balcão','Imbatível'];
+const tituloCamp=()=>String(lerPref().tituloCamp||'').trim()||TITULO_PADRAO;
+const insigCache={};
+function insigHtml(u){
+  if(!MES_ATUAL[u]||!Object.values(MESES_FECHADOS).every(c=>c[u]))return'';
+  const ins=insigCache[u]||(insigCache[u]=insignias(u));
+  return ins.length?`<span class="insig">${ins.map(i=>`<i class="ti ${i.ic}" title="${esc(i.t)}" aria-label="${esc(i.t)}"${i.cor?` style="color:${i.cor}"`:''}></i>`).join('')}</span>`:'';
+}
+function nomeFunc(login,rico=false,extra=''){
+  const n=esc(NOMES_FUNC[login]||login),camp=login===CAMPEAO;
+  const base=camp?`<span class="campeao" title="${esc(tituloCamp())}"><i class="ti ti-crown"></i>${n}</span>`:n;
+  if(!rico)return base+extra;
+  return `<span class="nome-rico"><span class="nr-lin"><span>${base}</span>${camp?`<span class="tit-camp">${esc(tituloCamp())}</span>`:''}${extra}</span>${insigHtml(login)}</span>`;
+}
 function abrirPainel(numero){
   const p=ENC.find(x=>x.numero===numero);if(!p)return;selNum=numero;renderAwLista();
   const mk=marcaDe(p.nome);const m=MORADORES.find(x=>x.nome===p.nome);
@@ -1250,8 +1302,7 @@ function montarCadastro(){
   $('prox-num').innerHTML=`<span class="mono">#${NUM}</span>`;
   $('c-locais').innerHTML=LOCAIS.map(([s,ops])=>`<div class="secao"><small>${s}</small><div class="ops">${ops.map(o=>`<button class="op${o.length>3?' txt':''}" data-v="${o}">${o}</button>`).join('')}</div></div>`).join('');
   $('c-locais').onclick=e=>{const b=e.target.closest('.op');if(!b)return;C.local=b.dataset.v;document.querySelectorAll('#c-locais .op').forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();avancar('b-local');};
-  $('c-transp').innerHTML=Object.keys(TRANSP).map(t=>`<button class="cor-op" data-v="${t}"><span class="ponto" style="background:${TRANSP[t]}"></span>${t}</button>`).join('');
-  $('c-transp').onclick=e=>{const b=e.target.closest('.cor-op');if(!b)return;C.transp=b.dataset.v;document.querySelectorAll('#c-transp .cor-op').forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();avancar('b-transp');};
+  montarComboTransp();
   $('c-cores').innerHTML=Object.entries(CORES).map(([n,c])=>`<button class="cor-op" data-v="${n}"><span class="ponto" style="background:${c}"></span>${n}</button>`).join('');
   $('c-cores').onclick=e=>{const b=e.target.closest('.cor-op');if(!b)return;b.classList.toggle('on');C.cores=[...document.querySelectorAll('#c-cores .cor-op.on')].map(x=>x.dataset.v);atualizarResumo();};
   $('c-tam').onclick=e=>{const b=e.target.closest('button');if(!b)return;C.tam=b.textContent;[...$('c-tam').children].forEach(x=>x.classList.toggle('on',x===b));atualizarResumo();};
@@ -1313,7 +1364,7 @@ function cadastrar(){
   toast(`Encomenda #${NUM} cadastrada pra ${m.nome.split(' ')[0]} — ${C.local}.`);NUM++;
   C.morador=null;C.local='';C.cores=[];C.tam='';C.qtd=1;$('c-nome').value='';$('c-lote').value='';$('c-un').value='';$('c-rastreio').value='';$('c-obs').value='';$('c-qtd').value=1;
   document.querySelectorAll('#c-locais .op.on,#c-cores .cor-op.on,#c-tam .on').forEach(x=>x.classList.remove('on'));
-  if(!document.querySelector('.fixar input').checked){C.transp='';document.querySelectorAll('#c-transp .cor-op.on').forEach(x=>x.classList.remove('on'));}
+  if(!document.querySelector('.fixar input').checked)limparTransp();
   $('prox-num').innerHTML=`<span class="mono">#${NUM}</span>`;atualizarResumo();renderAw();$('c-nome').focus();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(telaAtual==='receber'||(telaAtual==='mesa'&&e.target.closest&&e.target.closest('#t-receber')))&&!$('btn-cad').disabled&&e.target.tagName!=='TEXTAREA'&&!$('c-auto').classList.contains('on'))cadastrar();});
@@ -1345,9 +1396,65 @@ function usarLocal(v){
   if(b)b.click();else{C.local=v;atualizarResumo();}
   $('c-sug-local').innerHTML='';toast('Local '+v+' escolhido.');
 }
-function escolherTransp(t){
-  const b=[...document.querySelectorAll('#c-transp .cor-op')].find(x=>x.dataset.v===t);
-  if(b&&!b.classList.contains('on'))b.click();
+function escolherTransp(t){if(t&&C.transp!==t)pegarTransp(t);}
+
+// ── Transportadora: caixa com pesquisa ───────────────────────────────────
+// Clica e abre a lista inteira (as mais usadas no topo, depois A–Z); digitando, filtra.
+// Setas ↑↓ andam, Enter escolhe, Esc fecha. Nome que não está na lista vira "outra".
+let ctSel=0,ctOps=[];
+const nomeTransp=t=>t.replace(/^Outra: /,'');
+function maisUsadas(){
+  const c={};[...ENC,...HIST].forEach(p=>{if(p.empresa&&TRANSP[p.empresa]&&p.empresa!=='Outra')c[p.empresa]=(c[p.empresa]||0)+1;});
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,5).map(x=>x[0]);
+}
+function marcarTrecho(t,q){if(!q)return esc(t);const i=norm(t).indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));}
+function listarTransp(){
+  const inp=$('c-transp-q'),bruto=inp.value.trim(),q=norm(bruto),todas=Object.keys(TRANSP).filter(t=>t!=='Outra').sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const op=(t,extra='')=>{ctOps.push(t);const i=ctOps.length-1;return`<div class="o${i===ctSel?' sel':''}${t===C.transp?' atual':''}" data-i="${i}" role="option">${pontoT(t)}<span>${marcarTrecho(t,q)}</span>${extra}${t===C.transp?'<i class="ti ti-check"></i>':''}</div>`;};
+  ctOps=[];let h='';
+  if(!q||bruto===C.transp){
+    const mu=maisUsadas();
+    h+=`<div class="g">Mais usadas</div>`+mu.map(t=>op(t)).join('');
+    h+=`<div class="g">Todas · A–Z</div>`+todas.map(t=>op(t)).join('');
+  }else{
+    const ach=todas.filter(t=>norm(t).includes(q)).sort((a,b)=>(norm(b).startsWith(q)?1:0)-(norm(a).startsWith(q)?1:0));
+    h+=ach.map(t=>op(t)).join('');
+    if(!ach.length){ctOps.push('Outra: '+bruto);h+=`<div class="o${ctOps.length-1===ctSel?' sel':''}" data-i="${ctOps.length-1}" role="option">${pontoT('Outra')}<span>Usar “${esc(bruto)}”</span><small>outra</small></div>`;}
+  }
+  $('c-transp-lista').innerHTML=h;
+  const L=$('c-transp-lista'),s=L.querySelector('.o.sel');if(s){if(s.offsetTop<L.scrollTop)L.scrollTop=s.offsetTop-30;else if(s.offsetTop+s.offsetHeight>L.scrollTop+L.clientHeight)L.scrollTop=s.offsetTop+s.offsetHeight-L.clientHeight+4;}
+}
+function abrirComboTransp(){
+  const cx=$('c-transp');if(cx.classList.contains('on'))return;
+  cx.classList.add('on');$('c-transp-q').setAttribute('aria-expanded','true');
+  ctSel=0;listarTransp();
+  if(C.transp){const i=ctOps.indexOf(C.transp);if(i>=0){ctSel=i;listarTransp();}}
+  // garante que a lista aberta cabe na tela do formulário
+  setTimeout(()=>{const l=$('c-transp-lista'),box=l.closest('.cad-form');if(!box)return;const rb=box.getBoundingClientRect(),rl=l.getBoundingClientRect(),folga=parseFloat(getComputedStyle(box).paddingBottom)||0,lim=rb.bottom-Math.min(folga,90);if(rl.bottom>lim)box.scrollBy({top:rl.bottom-lim+8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});},0);
+}
+function fecharComboTransp(){$('c-transp').classList.remove('on');$('c-transp-q').setAttribute('aria-expanded','false');}
+function pegarTransp(t){
+  if(t.startsWith('Outra: ')){t=t.slice(7).trim();if(!t)return;TRANSP[t]=TRANSP[t]||'#607D8B';}
+  C.transp=t;$('c-transp-q').value=t;$('c-transp-ponto').style.background=TRANSP[t]||'#607D8B';
+  fecharComboTransp();atualizarResumo();avancar('b-transp');
+}
+function limparTransp(){C.transp='';$('c-transp-q').value='';$('c-transp-ponto').style.background='';}
+function montarComboTransp(){
+  const inp=$('c-transp-q'),lista=$('c-transp-lista');
+  inp.addEventListener('click',e=>{e.stopPropagation();abrirComboTransp();});
+  inp.addEventListener('focus',()=>{inp.select();abrirComboTransp();});
+  inp.addEventListener('input',()=>{if(C.transp&&inp.value!==C.transp){C.transp='';$('c-transp-ponto').style.background='';atualizarResumo();}ctSel=0;$('c-transp').classList.contains('on')?listarTransp():abrirComboTransp();});
+  inp.addEventListener('keydown',e=>{
+    const aberto=$('c-transp').classList.contains('on');
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!aberto){abrirComboTransp();return;}ctSel=(ctSel+(e.key==='ArrowDown'?1:-1)+ctOps.length)%ctOps.length;listarTransp();}
+    else if(e.key==='Enter'&&aberto&&ctOps.length){e.preventDefault();e.stopPropagation();pegarTransp(ctOps[ctSel]);}
+    else if(e.key==='Escape'&&aberto){e.stopPropagation();fecharComboTransp();if(C.transp)inp.value=C.transp;}
+    else if(e.key==='Tab'&&aberto){if(inp.value.trim()&&!C.transp&&ctOps.length)pegarTransp(ctOps[ctSel]);else fecharComboTransp();}
+  });
+  lista.addEventListener('mousedown',e=>e.preventDefault());
+  lista.addEventListener('click',e=>{e.stopPropagation();const o=e.target.closest('.o[data-i]');if(o)pegarTransp(ctOps[+o.dataset.i]);});
+  lista.addEventListener('mousemove',e=>{const o=e.target.closest('.o[data-i]');if(o&&+o.dataset.i!==ctSel){ctSel=+o.dataset.i;lista.querySelectorAll('.o.sel').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}});
+  document.addEventListener('click',e=>{if(!e.target.closest('#c-transp')&&$('c-transp').classList.contains('on')){fecharComboTransp();if(C.transp)inp.value=C.transp;}});
 }
 function identificarCodigo(){
   const cod=$('c-rastreio').value.trim().toUpperCase(),box=$('c-sug-transp');
@@ -1623,13 +1730,13 @@ function htmlRanking(){
   const md=['ouro','prata','bronze'],rot=eqMes==='atual'?['Lidera dezembro','2º lugar','3º lugar']:['Campeão de novembro','2º lugar','3º lugar'];
   const podio=`<div class="eq-podio">${l.slice(0,3).map(([u,v],i)=>`<div class="pod p${i+1}${u===eqSel?' sel':''}" data-u="${u}">
       <div class="pos"><span class="medalha ${md[i]}"></span>${rot[i]}</div>
-      <div class="pod-quem">${avatar(u)}<span class="pod-nome">${nomeFunc(u)}</span></div>
+      <div class="pod-quem">${avatar(u)}<span class="pod-nome">${nomeFunc(u,true)}</span></div>
       <div class="pts">${fmt(v.pts)}<small> pts</small></div>
       <div class="pod-det">${fmt(v.cad)} cadastros · ${fmt(v.baixa)} baixas · ${fmt(v.casadas)} casadas</div></div>`).join('')}</div>`;
   const tabela=`<div class="rk rk-cab"><span>#</span><span>Funcionário</span><span>Cadastros</span><span>Baixas</span><span>Casadas</span><span>Pontos</span></div>`+
     l.map(([u,v],i)=>`<div class="rk${u===eqSel?' sel':''}" data-u="${u}" style="animation-delay:${i*25}ms">
       <span class="mono rk-pos">${i+1}</span>
-      <span class="rk-quem">${avatar(u)}<span class="rk-nome">${nomeFunc(u)}${u===EU?' <small class="voce">você</small>':''}</span></span>
+      <span class="rk-quem">${avatar(u)}<span class="rk-nome">${nomeFunc(u,true,u===EU?'<small class="voce">você</small>':'')}</span></span>
       <span class="mono">${fmt(v.cad)}</span><span class="mono">${fmt(v.baixa)}</span><span class="mono">${fmt(v.casadas)}</span>
       <span class="rk-pts"><span class="barra"><i style="width:${Math.round(v.pts/max*100)}%"></i></span><b class="mono">${fmt(v.pts)}</b></span></div>`).join('');
   const cats=`<div class="eq-cats">${CATEG.slice(1).map(k=>`<div class="cat"><div class="cat-tit"><i class="ti ${k.ic}"></i>Mais ${k.campo==='cad'?'cadastros':k.campo==='baixa'?'baixas':'casadas'}</div>
@@ -1640,7 +1747,7 @@ function htmlTitulos(){
   const ks=Object.keys(TITULOS).sort().reverse(),ult=TITULOS[ks[0]];
   const cards=`<div class="eq-sec">Títulos de ${ROT_MES[ks[0]].toLowerCase()} <small>valem durante dezembro inteiro</small></div><div class="eq-titulos">${CATEG.map(k=>`<div class="tit-card${k.chave==='campeao'?' ouro-borda':''}" data-u="${ult[k.chave].quem}">
       <i class="ti ${k.ic} tit-ic"></i><div class="tit-nome">${k.nome}</div><div class="tit-desc">${k.desc}</div>
-      <div class="tit-quem">${avatar(ult[k.chave].quem)}<span>${nomeFunc(ult[k.chave].quem)}</span></div><div class="tit-qto mono">${fmt(ult[k.chave].quanto)} ${k.campo==='pts'?'pts':k.campo==='cad'?'cadastros':k.campo==='baixa'?'baixas':'casadas'}</div></div>`).join('')}</div>`;
+      <div class="tit-quem">${avatar(ult[k.chave].quem)}<span>${nomeFunc(ult[k.chave].quem,true)}</span></div><div class="tit-qto mono">${fmt(ult[k.chave].quanto)} ${k.campo==='pts'?'pts':k.campo==='cad'?'cadastros':k.campo==='baixa'?'baixas':'casadas'}</div></div>`).join('')}</div>`;
   const hist=`<div class="eq-sec">Histórico de títulos</div><div class="ht ht-cab"><span>Mês</span>${CATEG.map(k=>`<span>${k.nome}</span>`).join('')}</div>`+
     ks.map(k=>`<div class="ht"><span>${ROT_MES[k]}</span>${CATEG.map(c=>`<span data-u="${TITULOS[k][c.chave].quem}">${esc(NOMES_FUNC[TITULOS[k][c.chave].quem])} <small class="mono">${fmt(TITULOS[k][c.chave].quanto)}</small></span>`).join('')}</div>`).join('');
   const tally={};ks.forEach(k=>{const q=TITULOS[k].campeao.quem;tally[q]=(tally[q]||0)+1;});
@@ -1658,7 +1765,7 @@ function renderPainelEq(){
   const maxM=Math.max(...meses.map(([,c])=>c[u].pts));
   const mam=meses.map(([n,c])=>{const p=ordenar(c).findIndex(x=>x[0]===u)+1;return`<div class="mm"><span>${n}</span><span class="barra"><i style="width:${Math.round(c[u].pts/maxM*100)}%"></i></span><span class="mono">${fmt(c[u].pts)}</span><span class="mm-pos">${p}º</span></div>`;}).join('');
   $('eq-painel-in').innerHTML=`
-    <div class="painel-cab eq-pcab">${avatar(u,'grande')}<div style="min-width:0"><div class="p-nome">${nomeFunc(u)}</div><small>${u===EU?'Você · ':''}${q.meses} meses fechados</small></div><div class="espaco"></div><button class="btn-ic" onclick="fecharPainelEq()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-cab eq-pcab">${avatar(u,'grande')}<div style="min-width:0"><div class="p-nome">${nomeFunc(u,true)}</div><small>${u===EU?'Você · ':''}${q.meses} meses fechados${u===EU&&u===CAMPEAO?' · <button class="link-peq" onclick="abrirPerfil(true)"><i class="ti ti-pencil"></i> editar meu título</button>':''}</small></div><div class="espaco"></div><button class="btn-ic" onclick="fecharPainelEq()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo">
       <div class="rot">${eqMes==='atual'?'Dezembro até agora':'Novembro (fechado)'}</div>
       <div class="dados"><div><small>Posição</small><span class="mono">${pos}º de 10</span></div><div><small>Pontos</small><span class="mono">${fmt(at.pts)}</span></div>
@@ -1845,7 +1952,7 @@ function renderDash(){
       </div>
       <div style="display:flex;flex-direction:column;gap:12px;min-width:0">
         <div class="card-d"><h3><i class="ti ti-trophy"></i>Lidera dezembro<button class="link-peq" onclick="irPara('equipe')">ver ranking</button></h3>
-          <div style="display:flex;align-items:center;gap:12px">${avatar(lider[0],'grande')}<div style="min-width:0"><div style="font-size:16px">${nomeFunc(lider[0])}</div><div class="dim" style="font-size:12px;color:var(--txt3)">${fmt(lider[1].pts)} pontos · campeã de novembro: ${nomeFunc(CAMPEAO)}</div></div></div></div>
+          <div style="display:flex;align-items:center;gap:12px">${avatar(lider[0],'grande')}<div style="min-width:0"><div style="font-size:16px">${nomeFunc(lider[0],true)}</div><div class="dim" style="font-size:12px;color:var(--txt3)">${fmt(lider[1].pts)} pontos · campeã de novembro: ${nomeFunc(CAMPEAO)}</div></div></div></div>
         <div class="card-d"><h3><i class="ti ti-truck-delivery"></i>Transportadoras hoje</h3>${topT.map(([e,n])=>`<div class="tr-lin"><span class="tr-nome">${pontoT(e)}${esc(e)}</span><span class="barra"><i style="width:${Math.round(n/maxT*100)}%"></i></span><span class="mono">${n}</span></div>`).join('')}</div>
       </div>
     </div>
@@ -1962,7 +2069,7 @@ function renderFunc(){
     $('f-sub').innerHTML='';$('f-dir').innerHTML=`<button class="btn pri peq" onclick="abrirFunc(null)"><i class="ti ti-user-plus"></i> Novo funcionário</button>`;
     const pts=l=>MES_ATUAL[l]?MES_ATUAL[l].pts:0,l=todos.slice().sort((a,b)=>pts(b)-pts(a));
     $('f-lista').innerHTML=`<div class="lg cab-l"><span class="flex">Nome</span><span style="--w:110px" class="opc">Login</span><span style="--w:150px">Cargo</span><span style="--w:130px" class="opc2">Último acesso</span><span style="--w:90px" class="dir-t">Pontos dez.</span></div>`+
-      l.map((u,i)=>{const fi=FUNC_INFO[u],[cn,cc]=CARGO[fi.cargo];return`<div class="lg${u===fSel?' sel':''}" style="animation-delay:${i*22}ms" onclick="abrirFunc('${u}')"><span class="flex" style="display:flex;align-items:center;gap:10px">${avatar(u)}<span style="overflow:hidden;text-overflow:ellipsis">${nomeFunc(u)}${u===EU?'<span class="voce">você</span>':''}</span></span><span style="--w:110px" class="opc mono dim">${u}</span><span style="--w:150px"><span class="cargo ${cc}">${cn}</span></span><span style="--w:130px" class="opc2 dim mono">${agora-fi.acesso<10*MIN?'<span style="color:var(--retirado)">agora</span>':fmtData(fi.acesso)}</span><span style="--w:90px" class="mono dir-t">${fmt(pts(u))}</span></div>`;}).join('');
+      l.map((u,i)=>{const fi=FUNC_INFO[u],[cn,cc]=CARGO[fi.cargo];return`<div class="lg${u===fSel?' sel':''}" style="animation-delay:${i*22}ms" onclick="abrirFunc('${u}')"><span class="flex" style="display:flex;align-items:center;gap:10px">${avatar(u)}<span style="overflow:hidden;min-width:0">${nomeFunc(u,true,u===EU?'<span class="voce">você</span>':'')}</span></span><span style="--w:110px" class="opc mono dim">${u}</span><span style="--w:150px"><span class="cargo ${cc}">${cn}</span></span><span style="--w:130px" class="opc2 dim mono">${agora-fi.acesso<10*MIN?'<span style="color:var(--retirado)">agora</span>':fmtData(fi.acesso)}</span><span style="--w:90px" class="mono dir-t">${fmt(pts(u))}</span></div>`;}).join('');
   }else{
     $('f-sub').innerHTML=abasHtml([['','Tudo'],['cad','Cadastros'],['baixa','Baixas'],['casar','Casamentos'],['edit','Edições e exclusões']],fSub,'setFSub');
     $('f-dir').innerHTML=`<select class="campo" style="height:32px;width:190px;font-size:13px" onchange="fQuem=this.value;fPag=1;renderFunc()"><option value="">Todo mundo</option>${todos.map(u=>`<option value="${u}"${fQuem===u?' selected':''}>${esc(NOMES_FUNC[u])}</option>`).join('')}</select>`;
@@ -1984,7 +2091,7 @@ function abrirFunc(u){
   const fi=FUNC_INFO[u],at=MES_ATUAL[u]||{pts:0,cad:0,baixa:0,casadas:0},adm=fi.cargo==='admin';
   painelAbrir('funcionarios',cabP('funcionarios',`<span class="mono" style="font-size:13px;color:var(--txt3)">${u}</span>`)+`
     <div class="painel-corpo">
-      <div style="display:flex;align-items:center;gap:14px">${avatar(u,'grande')}<div style="min-width:0"><div class="p-nome">${nomeFunc(u)}</div><span class="cargo ${CARGO[fi.cargo][1]}">${CARGO[fi.cargo][0]}</span></div></div>
+      <div style="display:flex;align-items:center;gap:14px">${avatar(u,'grande')}<div style="min-width:0"><div class="p-nome">${nomeFunc(u,true)}</div><span class="cargo ${CARGO[fi.cargo][1]}">${CARGO[fi.cargo][0]}</span></div></div>
       <div class="dados"><div><small>Último acesso</small><span class="mono">${fmtData(fi.acesso)}</span></div><div><small>Pontos em dezembro</small><span class="mono">${fmt(at.pts)}</span></div><div><small>Cadastros</small><span class="mono">${fmt(at.cad)}</span></div><div><small>Baixas</small><span class="mono">${fmt(at.baixa)}</span></div></div>
       <div class="rot">Cargo</div><div class="segt" id="ff-cargo">${Object.entries(CARGO).map(([k,[n]])=>`<button class="${fi.cargo===k?'on':''}" onclick="${u===EU?`toast('Você não pode mudar o próprio cargo.')`:`FUNC_INFO['${u}'].cargo='${k}';abrirFunc('${u}');toast('Cargo de ${esc(NOMES_FUNC[u].split(' ')[0])} mudado.')`}">${n.split(' /')[0]}</button>`).join('')}</div>
       <div class="rot">Senha</div><button class="pilula" onclick="toast('Na versão real, gera uma senha provisória pra ${esc(NOMES_FUNC[u].split(' ')[0])} trocar no primeiro acesso.')"><i class="ti ti-key"></i> Gerar senha provisória</button>
@@ -2082,23 +2189,48 @@ function entrarModo(m){
 }
 
 // ── MEU PERFIL ───────────────────────────────────────────────────────────
-function abrirPerfil(){
-  $('pop').classList.remove('on');const ins=insignias(EU);
+function atualizarEu(){
+  if($('eu-nome'))$('eu-nome').innerHTML=EU===CAMPEAO?`<span class="nome-rico"><span class="nr-lin"><span>${nomeFunc(EU)}</span><span class="tit-camp">${esc(tituloCamp())}</span></span></span>`:nomeFunc(EU);
+  if($('pop-nome'))$('pop-nome').innerHTML=nomeFunc(EU,true);
+}
+function salvarTitulo(v){
+  v=String(v||'').replace(/\s+/g,' ').trim().slice(0,28);
+  salvarPref('tituloCamp',v);atualizarEu();
+  if(RENDER[telaAtual])RENDER[telaAtual]();else if(telaAtual==='equipe')renderEquipe();
+  if(telaAtual==='aguardando'||telaAtual==='mesa')renderAw();
+}
+function abrirPerfil(focarTitulo){
+  $('pop').classList.remove('on');const ins=insignias(EU),camp=EU===CAMPEAO;
   $('modal-perfil-in').innerHTML=`<div class="painel-cab"><span style="font-size:14px">Meu perfil</span><div class="espaco"></div><button class="btn-ic" onclick="$('modal-perfil').classList.remove('on')"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo">
-      <div class="perfil-topo">${avatar(EU)}<div style="min-width:0;flex:1"><div class="p-nome">${nomeFunc(EU)}</div><div style="font-size:12px;color:var(--txt3);margin-top:2px"><span class="mono">${EU}</span> · ${CARGO[FUNC_INFO[EU].cargo][0]}</div></div><button class="pilula" onclick="toast('Na versão real, escolhe uma foto do computador ou do celular.')"><i class="ti ti-camera"></i> Foto</button></div>
+      <div class="perfil-topo">${avatar(EU)}<div style="min-width:0;flex:1"><div class="p-nome" id="pf-nome">${nomeFunc(EU,true)}</div><div style="font-size:12px;color:var(--txt3);margin-top:2px"><span class="mono">${EU}</span> · ${CARGO[FUNC_INFO[EU].cargo][0]}</div></div><button class="pilula" onclick="toast('Na versão real, escolhe uma foto do computador ou do celular.')"><i class="ti ti-camera"></i> Foto</button></div>
+      ${camp?`<div class="rot">Meu título de campeã</div>
+      <div class="form-p"><input class="campo" id="pf-titulo" maxlength="28" value="${esc(lerPref().tituloCamp||'')}" placeholder="${TITULO_PADRAO}"/>
+      <div class="sug-tit">${SUG_TITULOS.map(t=>`<button class="pilula" type="button" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+      <div class="dica-p">Aparece ao lado do seu nome pra equipe toda até o fim de dezembro. Em janeiro, quem ganhar escolhe o dele. <span class="mono" id="pf-cont"></span></div></div>`:''}
       <div class="rot">Minhas insígnias</div><div class="chips">${ins.map(i=>`<span class="chip"><i class="ti ${i.ic}"${i.cor?` style="color:${i.cor}"`:''}></i>${i.t}</span>`).join('')}</div>
       <div class="rot">Trocar senha</div>
       <div class="form-p"><input class="campo" type="password" placeholder="Senha atual"/><input class="campo" type="password" placeholder="Nova senha (mínimo 6)" style="margin-top:8px"/><input class="campo" type="password" placeholder="Repita a nova senha" style="margin-top:8px"/></div>
     </div>
-    <div class="painel-pe"><button class="btn pri" onclick="$('modal-perfil').classList.remove('on');toast('Na versão real, a senha nova vale no próximo acesso.')"><i class="ti ti-device-floppy"></i> Salvar</button><button class="btn" onclick="$('modal-perfil').classList.remove('on');irPara('equipe')"><i class="ti ti-trophy"></i> Minhas conquistas</button></div>`;
+    <div class="painel-pe"><button class="btn pri" onclick="salvarPerfil()"><i class="ti ti-device-floppy"></i> Salvar</button><button class="btn" onclick="$('modal-perfil').classList.remove('on');irPara('equipe')"><i class="ti ti-trophy"></i> Minhas conquistas</button></div>`;
   $('modal-perfil').classList.add('on');
+  const t=$('pf-titulo');if(!t)return;
+  const prev=()=>{const v=t.value.trim()||TITULO_PADRAO;$('pf-nome').querySelector('.tit-camp').textContent=v;$('pf-cont').textContent=t.value.length+'/28';};
+  t.oninput=prev;prev();
+  t.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();salvarPerfil();}});
+  $('modal-perfil-in').querySelector('.sug-tit').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;t.value=b.dataset.t;prev();t.focus();};
+  if(focarTitulo)setTimeout(()=>{t.focus();t.select();},120);
+}
+function salvarPerfil(){
+  const t=$('pf-titulo');$('modal-perfil').classList.remove('on');
+  if(t&&t.value.trim()!==String(lerPref().tituloCamp||'').trim()){salvarTitulo(t.value);toast('Título salvo: '+tituloCamp()+'.');return;}
+  toast('Na versão real, a senha nova vale no próximo acesso.');
 }
 $('modal-perfil').addEventListener('click',e=>{if(e.target.id==='modal-perfil')e.target.classList.remove('on');});
 document.addEventListener('click',()=>$('notif').classList.remove('on'));
 RENDER.procurar=renderProcurar;
 
-aplicarPref();montarMenu();renderAw();montarCadastro();atualizarSino();
+aplicarPref();atualizarEu();montarMenu();renderAw();montarCadastro();atualizarSino();
 (()=>{const m=sessionStorage.getItem('previa_modo');if(m)entrarModo(m);else abrirModos();})();
 </script>
 </body>
