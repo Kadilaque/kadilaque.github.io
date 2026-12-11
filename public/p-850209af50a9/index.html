@@ -1111,6 +1111,35 @@ aside.painel .painel-pe{padding-bottom:14px}
 .combo-m .auto-res{background:var(--elev);border:1px solid var(--borda);border-radius:12px;padding:4px;z-index:40;max-height:300px;overflow:auto;box-shadow:0 12px 28px rgba(0,0,0,.25)}
 .combo-m .auto-res.on~.combo-seta,.combo-m:has(.auto-res.on) .combo-seta{transform:rotate(180deg)}
 .combo-m .auto-res .r{padding:8px 10px;font-size:14px;align-items:center}
+/* PERFIL: bonequinho no pódio */
+#modal-perfil .modal-in{width:min(520px,94vw)}
+.palco{position:relative;display:flex;flex-direction:column;align-items:center;padding:22px 16px 14px;margin:-4px -4px 6px;border:1px solid var(--borda);border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--cisne-azul2) 30%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--cisne-azul) 14%,var(--sup)),var(--sup))}
+.palco-luz{position:absolute;top:-40px;left:50%;width:240px;height:300px;transform:translateX(-50%);background:conic-gradient(from 160deg at 50% 0%,transparent 0deg,rgba(255,255,255,.10) 20deg,rgba(255,255,255,.10) 40deg,transparent 60deg);pointer-events:none}
+.boneco{--bq-camisa:#2A52C4;position:relative;width:170px;height:212px;animation:bq-entra .6s cubic-bezier(.2,.9,.3,1.2) both}
+.bq-cabeca{position:absolute;left:50%;top:0;width:74px;height:74px;transform:translateX(-50%);border-radius:50%;z-index:2;display:grid;place-items:center;font-size:24px;font-weight:600;color:#fff;letter-spacing:.02em;
+  background:linear-gradient(160deg,#4A86E8,#1F3F9E);border:3px solid #fff;box-shadow:0 4px 14px rgba(10,25,70,.35);background-size:cover;background-position:center}
+.bq-corpo{position:absolute;left:0;top:64px;width:170px;height:150px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.bq-broches{position:absolute;left:50%;top:84px;width:74px;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,22px);gap:4px;justify-content:center;z-index:3}
+.broche{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;color:#fff;cursor:help;position:relative;
+  background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--bc) 55%,#fff),var(--bc) 60%,color-mix(in srgb,var(--bc) 70%,#000));
+  border:1.5px solid rgba(255,255,255,.85);box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.2);animation:bq-pino .4s ease both}
+.broche i{filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
+.broche:hover{transform:scale(1.35);z-index:4}
+.bq-sem{grid-column:1/-1;font-size:9px;line-height:1.2;text-align:center;color:rgba(255,255,255,.75);border:1px dashed rgba(255,255,255,.5);border-radius:8px;padding:5px 2px}
+.podio-bq{position:relative;margin-top:-6px;width:190px;height:62px;border-radius:10px 10px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;
+  box-shadow:0 8px 18px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.35)}
+.podio-bq b{font-size:24px;line-height:1;font-weight:600}
+.podio-bq small{font-size:11px;opacity:.85;margin-top:3px}
+.podio-bq.ouro{background:linear-gradient(180deg,#F5CF5A,#C9971A);color:#3A2A00}
+.podio-bq.prata{background:linear-gradient(180deg,#E2E7EE,#9AA4B2);color:#25303D}
+.podio-bq.bronze{background:linear-gradient(180deg,#E2A06E,#A9683C);color:#3A1E08}
+.podio-bq.azul{background:linear-gradient(180deg,#4A86E8,#1F3F9E)}
+.palco-info{text-align:center;margin-top:14px}
+.palco-info .p-nome{font-size:19px}
+@keyframes bq-entra{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes bq-pino{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.boneco,.broche{animation:none}}
 /* tamanho da letra do funcionário */
 html[data-fonte="g"] .casca,html[data-fonte="g"] .modal-in,html[data-fonte="g"] aside.painel .painel-in,html[data-fonte="g"] .modos-in,html[data-fonte="g"] .toast{zoom:1.12}
 html[data-fonte="gg"] .casca,html[data-fonte="gg"] .modal-in,html[data-fonte="gg"] aside.painel .painel-in,html[data-fonte="gg"] .modos-in,html[data-fonte="gg"] .toast{zoom:1.25}
@@ -1241,7 +1270,7 @@ body.trancado{overflow:hidden}
               <div class="bloco-tit"><span class="n">3</span> Transportadora <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i><span style="margin-left:auto" class="fixar" onclick="event.stopPropagation()"><button type="button" class="fixar-bt" id="c-fixar" onclick="alternarFixarTransp()" title="Mantém esta transportadora preenchida nas próximas encomendas"><i class="ti ti-pin"></i> fixar pras próximas</button></span></div>
               <div class="combo" id="c-transp">
                 <span class="ponto combo-ponto" id="c-transp-ponto"></span>
-                <input class="campo" id="c-transp-q" placeholder="Digite pra procurar — ex.: shopee" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="c-transp-lista"/>
+                <input class="campo" id="c-transp-q" placeholder="Digite a 1ª letra — ex.: S já vira Shopee" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="c-transp-lista"/>
                 <i class="ti ti-chevron-down combo-seta"></i>
                 <div class="combo-lista" id="c-transp-lista" role="listbox"></div>
               </div>
@@ -1360,12 +1389,12 @@ body.trancado{overflow:hidden}
           <div class="cab"><h1>Moradores</h1><span class="conta" id="m-conta"></span></div>
           <div class="filtros">
             <div class="busca-local"><i class="ti ti-search"></i><input id="m-q" placeholder="Nome, lote ou lote e unidade (12 3)" oninput="mPag=1;renderMor()" autocomplete="off"/></div>
+            <button class="btn pri peq" onclick="abrirMorador(null)"><i class="ti ti-user-plus"></i> Novo morador</button>
             <div class="abas" id="m-abas"></div>
             <div class="dir">
               <button class="pilula" onclick="toast('Na versão real, baixa a lista de moradores em Excel.')"><i class="ti ti-file-spreadsheet"></i> Excel</button>
               <button class="pilula" onclick="toast('Na versão real, baixa a lista de moradores em PDF.')"><i class="ti ti-file-type-pdf"></i> PDF</button>
               <button class="pilula" onclick="toast('Na versão real, abre a importação (Excel, CSV ou PDF) com prévia antes de gravar.')"><i class="ti ti-upload"></i> Importar</button>
-              <button class="btn pri peq" onclick="abrirMorador(null)"><i class="ti ti-user-plus"></i> Novo morador</button>
             </div>
           </div>
           <div class="lista" id="m-lista"></div>
@@ -1454,7 +1483,7 @@ body.trancado{overflow:hidden}
 
 <script>
 // ── DADOS DE MENTIRA ─────────────────────────────────────────────────────
-const TRANSP={'Correios':'#F5C800','Mercado Livre':'#FFE600','Shopee':'#EE4D2D','Amazon':'#FF9900','Jadlog':'#E4002B','Loggi':'#00BAFF','J&T':'#D32F2F','Shein':'#9E9E9E','Total Express':'#0D47A1','Temu':'#FB7701','AliExpress':'#E62E04','DHL':'#FFCC00','FedEx':'#4D148C','Sedex 12':'#1565C0','TikTok':'#25F4EE','Outra':'#607D8B'};
+const TRANSP={'Correios':'#F5C800','Mercado Livre':'#FFE600','Shopee':'#EE4D2D','Amazon':'#FF9900','Jadlog':'#E4002B','Loggi':'#00BAFF','J&T':'#D32F2F','Shein':'#9E9E9E','Total Express':'#0D47A1','Temu':'#FB7701','AliExpress':'#E62E04','DHL':'#FFCC00','FedEx':'#4D148C','Sedex 12':'#1565C0','TikTok':'#25F4EE','Anjun':'#607D8B','Brasspress':'#607D8B','C&A':'#607D8B','Centauro':'#607D8B','Fut Fanatics':'#607D8B','Magalu':'#607D8B','MD Delivery':'#607D8B','Mille':'#607D8B','Natura':'#607D8B','Ntshoes':'#607D8B','O Boticário':'#607D8B','Renner':'#607D8B','Wepink':'#607D8B','Zara':'#607D8B','Outra':'#607D8B'}; // mesma lista do site original
 const CORES={'Cinza':'#A0A0A0','Amarelo':'#F5C800','Azul':'#4A90E2','Vermelho':'#E74C3C','Verde':'#27AE60','Branco':'#FFFFFF','Preto':'#1A1A1A','Laranja':'#F39C12','Roxo':'#9B59B6','Marrom':'#795548','Pardo':'#C8A165','Rosa':'#FF69B4'};
 const LOCAIS=[['Escaninho',['CARTÃO','NORMAL','DOCUMENTOS']],['Seção A',['A1','A2','A3','A4','A5','A6','A7']],['Seção B',['B1','B2','B3','B4','B5','B6']],['Seção C',['C1','C2','C3','C4']],['Seção D',['ACIMA D','D1','D2','D3','D4','D5','D6']],['Seção E',['E','E1','E2','E3','E4','E5','E6']],['Seção F',['ACIMA F','F1','F2','F3','F4','F5','F6']],['Seção G',['G1','G2','G3','G4']],['Seção H',['H1','H2','H3']],['Outros',['H','I','J','K','EMBAIXO K','BANCADA','CENTRAL']]];
 const MORADORES=[
@@ -1713,7 +1742,7 @@ function abrirPainel(numero){
   const mk=marcaDe(p.nome);const m=MORADORES.find(x=>x.nome===p.nome);
   const outras=ENC.filter(x=>x.nome===p.nome&&x.numero!==numero).sort((a,b)=>b.numero-a.numero);
   const todasDela=[p,...outras],doLU=ENC.filter(x=>x.nome!==p.nome&&x.lote===p.lote&&x.un===p.un).sort((a,b)=>b.numero-a.numero);
-  const linhaJ=(o,marc)=>`<label${o.errada?' class="errada"':''}><input type="checkbox" class="junta" value="${o.numero}"${marc?' checked':''}/><span class="mono j-num">#${o.numero}${obsIc(o)}</span><span class="j-info"><b>${esc(o.empresa)}</b><small>${marc?'':esc(o.nome)+' · '}chegou ${ha(o.em)} atrás${o.qtd>1?' · '+o.qtd+' vol.':''}</small></span><span class="local-g j-loc"><i class="ti ti-map-pin"></i>${esc(o.local)}</span></label>`;
+  const linhaJ=(o,marc)=>`<label${o.errada?' class="errada"':''}><input type="checkbox" class="junta" value="${o.numero}"/><span class="mono j-num">#${o.numero}${obsIc(o)}</span><span class="j-info"><b>${esc(o.empresa)}</b><small>${marc?'':esc(o.nome)+' · '}chegou ${ha(o.em)} atrás${o.qtd>1?' · '+o.qtd+' vol.':''}</small></span><span class="local-g j-loc"><i class="ti ti-map-pin"></i>${esc(o.local)}</span></label>`;
   $('painel-in').innerHTML=`
     <div class="painel-cab"><span class="num mono">${todasDela.length>1?todasDela.length+' encomendas':'#'+p.numero+obsIc(p)}</span><span style="color:var(--txt3);font-size:13px">${todasDela.length>1?'a mais antiga há '+ha(Math.min(...todasDela.map(x=>x.em))):'aguardando há '+ha(p.em)}</span><div class="espaco"></div><button class="btn-ic" onclick="fecharPainel()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo">
@@ -1721,7 +1750,7 @@ function abrirPainel(numero){
       <div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
       ${mk?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(mk)}</span></div>`:''}
       ${p.obs?`<div class="obs-enc">${obsIc(p)}<span>${esc(p.obs)}</span></div>`:''}
-      <div class="rot"><span>Encomendas de ${esc(p.nome.split(' ')[0])}</span><small class="rot-dir">${todasDela.length} aguardando · desmarque a que não vai agora</small></div>
+      <div class="rot"><span>Encomendas de ${esc(p.nome.split(' ')[0])}</span><small class="rot-dir">${todasDela.length} aguardando · marque as que vão sair agora</small></div>
       <div class="juntas todas">${todasDela.map(o=>linhaJ(o,true)).join('')}
         ${doLU.length?`<div class="j-grupo">Mesmo lote e unidade — entregar junto?</div>${doLU.map(o=>linhaJ(o,false)).join('')}`:''}</div>
       <div class="rot"><span>Quem está retirando</span><small class="rot-dir">moradores do lote ${esc(p.lote)}</small></div>
@@ -1730,13 +1759,13 @@ function abrirPainel(numero){
       <input class="campo mono" id="p-cpf" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)"/>
     </div>
     <div class="painel-pe">
-      <button class="btn verde" style="flex:1" onclick="darBaixa(${p.numero})"><i class="ti ti-user-check"></i> <span>Dar baixa (<span id="qtd-baixa">${todasDela.length}</span>)</span></button>
+      <button class="btn verde" id="btn-baixa" style="flex:1" disabled onclick="darBaixa(${p.numero})"><i class="ti ti-user-check"></i> <span>Dar baixa (<span id="qtd-baixa">0</span>)</span></button>
       ${m&&m.tel?`<button class="btn" title="Avisar no WhatsApp" onclick="toast('Abriria o WhatsApp de ${esc(p.nome.split(' ')[0])} com a mensagem pronta.')"><i class="ti ti-brand-whatsapp"></i></button>`:''}
       <div class="mais"><button class="btn" onclick="event.stopPropagation();this.nextElementSibling.classList.toggle('on')" title="Mais ações"><i class="ti ti-dots"></i></button>
         <div class="mais-pop"><button onclick="abrirEditar(${p.numero})"><i class="ti ti-pencil"></i> Editar encomenda</button><button onclick="abrirEtiqueta(${p.numero})"><i class="ti ti-printer"></i> Reimprimir etiqueta</button><button onclick="abrirDetalhes(${p.numero});pedirErrada(${p.numero})"><i class="ti ti-flag"></i> Marcar como errada</button><button onclick="fecharPainel();awVerPessoa('${esc(p.nome)}')"><i class="ti ti-history"></i> Todas do morador</button><button class="perigo" onclick="excluirEnc(${p.numero})"><i class="ti ti-trash"></i> Excluir</button></div></div>
     </div>`;
   $('painel').classList.remove('fechado');
-  document.querySelectorAll('.junta').forEach(c=>c.onchange=()=>{const q=$('qtd-baixa');if(q)q.textContent=document.querySelectorAll('.junta:checked').length;});
+  document.querySelectorAll('.junta').forEach(c=>c.onchange=()=>{const n=document.querySelectorAll('.junta:checked').length,q=$('qtd-baixa');if(q)q.textContent=n;$('btn-baixa').disabled=!n;});
   retira=null;
   $('p-retira').onclick=e=>{const b=e.target.closest('.ret-op');if(!b)return;
     retira=b.dataset.n;$('p-retira').classList.remove('erro');
@@ -1952,7 +1981,8 @@ const lerFixT=()=>JSON.parse(localStorage.getItem('previa_fix_transp')||'["Merca
 function alternarPinT(t){const f=lerFixT(),i=f.indexOf(t);i<0?f.push(t):f.splice(i,1);localStorage.setItem('previa_fix_transp',JSON.stringify(f));listarTransp();toast(i<0?t+' fixada — aparece primeiro.':t+' não está mais fixada.');}
 function marcarTrecho(t,q){if(!q)return esc(t);const i=norm(t).indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length));}
 function listarTransp(){
-  const inp=$('c-transp-q'),bruto=inp.value.trim(),q=norm(bruto),uso=USO_T(),fix=lerFixT();
+  // se o resto do nome está selecionado (autocompletar), filtra só pelo que a pessoa digitou
+  const inp=$('c-transp-q'),selRest=inp.selectionStart<inp.selectionEnd&&inp.selectionEnd===inp.value.length,bruto=(selRest?inp.value.slice(0,inp.selectionStart):inp.value).trim(),q=norm(bruto),uso=USO_T(),fix=lerFixT();
   const todas=Object.keys(TRANSP).filter(t=>t!=='Outra').sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const porUso=(a,b)=>(uso[b]||0)-(uso[a]||0)||a.localeCompare(b,'pt-BR');
   const op=t=>{ctOps.push(t);const i=ctOps.length-1,f=fix.includes(t);return`<div class="o${i===ctSel?' sel':''}${t===C.transp?' atual':''}${f?' fixa':''}" data-i="${i}" role="option">${pontoT(t)}<span>${marcarTrecho(t,q)}</span>${t===C.transp?'<i class="ti ti-check" style="margin-left:6px"></i>':''}<span class="uso">${uso[t]?uso[t]+'×':''}</span><button type="button" class="pin" data-pin="${esc(t)}" title="${f?'Desafixar':'Fixar'} ${esc(t)}"><i class="ti ti-pin${f?'ned-filled':''}"></i></button></div>`;};
@@ -1966,7 +1996,7 @@ function listarTransp(){
     // digitou "S" → só as que começam com S; a mais usada primeiro (fixadas na frente)
     let ach=todas.filter(t=>norm(t).startsWith(q)||norm(t).split(/[\s&]+/).some(w=>w.startsWith(q)));
     if(!ach.length)ach=todas.filter(t=>norm(t).includes(q));
-    ach.sort((a,b)=>(fix.includes(b)-fix.includes(a))||(norm(b).startsWith(q)-norm(a).startsWith(q))||porUso(a,b));
+    ach.sort((a,b)=>(norm(b).startsWith(q)-norm(a).startsWith(q))||(fix.includes(b)-fix.includes(a))||porUso(a,b));
     h+=ach.map(op).join('');
     if(!ach.length){ctOps.push('Outra: '+bruto);h+=`<div class="o${ctOps.length-1===ctSel?' sel':''}" data-i="${ctOps.length-1}" role="option">${pontoT('Outra')}<span>Usar “${esc(bruto)}”</span><small>outra</small></div>`;}
   }
@@ -1992,17 +2022,26 @@ function montarComboTransp(){
   const inp=$('c-transp-q'),lista=$('c-transp-lista');
   inp.addEventListener('click',e=>{e.stopPropagation();abrirComboTransp();});
   inp.addEventListener('focus',()=>{inp.select();abrirComboTransp();});
-  inp.addEventListener('input',()=>{if(C.transp&&inp.value!==C.transp){C.transp='';$('c-transp-ponto').style.background='';atualizarResumo();}ctSel=0;$('c-transp').classList.contains('on')?listarTransp():abrirComboTransp();});
+  inp.addEventListener('input',e=>{
+    if(C.transp&&inp.value!==C.transp){C.transp='';$('c-transp-ponto').style.background='';atualizarResumo();}
+    ctSel=0;$('c-transp').classList.contains('on')?listarTransp():abrirComboTransp();
+    // igual ao sistema antigo: digitou "S" e já fica Shopee (a primeira da lista: fixada / mais usada)
+    const dig=inp.value,apagando=(e.inputType||'').startsWith('delete');
+    if(apagando||!dig.trim()||!ctOps.length||ctOps[0].startsWith('Outra: '))return;
+    const top=ctOps.find(t=>!t.startsWith('Outra: ')&&norm(t).startsWith(norm(dig)));if(!top)return;ctSel=ctOps.indexOf(top);
+    inp.value=top;inp.setSelectionRange(dig.length,top.length);
+    C.transp=top;$('c-transp-ponto').style.background='var(--c-cad)';atualizarResumo();listarTransp();
+  });
   inp.addEventListener('keydown',e=>{
     const aberto=$('c-transp').classList.contains('on');
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!aberto){abrirComboTransp();return;}ctSel=(ctSel+(e.key==='ArrowDown'?1:-1)+ctOps.length)%ctOps.length;listarTransp();}
     else if(e.key==='Enter'&&aberto&&ctOps.length){e.preventDefault();e.stopPropagation();pegarTransp(ctOps[ctSel]);}
     else if(e.key==='Escape'&&aberto){e.stopPropagation();fecharComboTransp();if(C.transp)inp.value=C.transp;}
-    else if(e.key==='Tab'&&aberto){if(inp.value.trim()&&!C.transp&&ctOps.length)pegarTransp(ctOps[ctSel]);else fecharComboTransp();}
+    else if(e.key==='Tab'&&aberto){if(C.transp)pegarTransp(C.transp);else if(inp.value.trim()&&ctOps.length)pegarTransp(ctOps[ctSel]);else fecharComboTransp();}
   });
   lista.addEventListener('mousedown',e=>e.preventDefault());
   lista.addEventListener('click',e=>{e.stopPropagation();const pin=e.target.closest('[data-pin]');if(pin){alternarPinT(pin.dataset.pin);return;}const o=e.target.closest('.o[data-i]');if(o)pegarTransp(ctOps[+o.dataset.i]);});
-  lista.addEventListener('mousemove',e=>{const o=e.target.closest('.o[data-i]');if(o&&+o.dataset.i!==ctSel){ctSel=+o.dataset.i;lista.querySelectorAll('.o.sel').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}});
+  lista.addEventListener('mousemove',e=>{const o=e.target.closest('.o[data-i]');if(o&&+o.dataset.i!==ctSel&&!(inp.selectionStart<inp.selectionEnd)){ctSel=+o.dataset.i;lista.querySelectorAll('.o.sel').forEach(x=>x.classList.remove('sel'));o.classList.add('sel');}});
   document.addEventListener('click',e=>{if(!e.target.closest('#c-transp')&&$('c-transp').classList.contains('on')){fecharComboTransp();if(C.transp)inp.value=C.transp;}});
 }
 function identificarCodigo(){
@@ -2270,14 +2309,15 @@ function abrirCasar(nome){
   painelAbrir('casar',cabP('casar',`<i class="ti ti-link" style="color:var(--azul)"></i><span style="font-size:14px">Casar encomendas</span>`)+`
     <div class="painel-corpo">
       <div class="p-nome">${esc(nome)}</div><div class="lu" style="margin-top:4px">Lote ${esc(ps[0].lote)} · Unidade ${esc(ps[0].un)}</div>
-      <div class="rot">Quais vão ficar juntas</div>
-      <div class="juntas">${ps.map(p=>`<label><input type="checkbox" class="cs-chk" value="${p.numero}" checked onchange="contaCasar()"/><span class="mono">#${p.numero}</span> ${pontoT(p.empresa)} ${esc(p.empresa)} <span class="local" style="margin-left:auto">${esc(p.local)}</span></label>`).join('')}</div>
+      <div class="rot"><span>Quais vão ficar juntas</span><small class="rot-dir">marque pelo menos 2</small></div>
+      <div class="juntas">${ps.map(p=>`<label><input type="checkbox" class="cs-chk" value="${p.numero}" onchange="contaCasar()"/><span class="mono">#${p.numero}</span> ${pontoT(p.empresa)} ${esc(p.empresa)} <span class="local" style="margin-left:auto">${esc(p.local)}</span></label>`).join('')}</div>
       <div class="rot">Onde vão ficar</div>
       <div class="ops-livres" id="cs-locais">${locais.map((l,i)=>`<button class="op${i===0?' on':''}" onclick="document.querySelectorAll('#cs-locais .op').forEach(o=>o.classList.remove('on'));this.classList.add('on');$('cs-outro').value=''">${esc(l)}</button>`).join('')}</div>
       <select class="campo" id="cs-outro" style="margin-top:8px" onchange="if(this.value)document.querySelectorAll('#cs-locais .op').forEach(o=>o.classList.remove('on'))"><option value="">Outro lugar…</option>${LOCAIS.map(([g,ls])=>`<optgroup label="${g}">${ls.map(l=>`<option>${l}</option>`).join('')}</optgroup>`).join('')}</select>
       <div class="dica-p">${vol} volumes no total. Depois de casar, a portaria pega tudo num lugar só e a baixa sai de uma vez.</div>
     </div>
     <div class="painel-pe"><button class="btn pri" id="cs-btn" onclick="casar('${esc(nome)}')"><i class="ti ti-link"></i> <span>Casar ${ps.length} encomendas</span></button></div>`);
+  contaCasar(); // começa sem nenhuma marcada (pedido 2026-12-11)
 }
 function contaCasar(){const n=document.querySelectorAll('.cs-chk:checked').length;$('cs-btn').disabled=n<2;$('cs-btn').querySelector('span').textContent=n<2?'Escolha pelo menos 2':`Casar ${n} encomendas`;}
 function casar(nome){
@@ -2746,16 +2786,57 @@ function abrirPerfil(focarTitulo){
   $('pop').classList.remove('on');const ins=insignias(EU),camp=EU===CAMPEAO;titEd=null;titCor=CORES_TIT[0];
   $('modal-perfil-in').innerHTML=`<div class="painel-cab"><span style="font-size:14px">Meu perfil</span><div class="espaco"></div><button class="btn-ic" onclick="$('modal-perfil').classList.remove('on')"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo">
-      <div class="perfil-topo">${avatar(EU)}<div style="min-width:0;flex:1"><div class="p-nome" id="pf-nome">${nomeFunc(EU,true)}</div><div style="font-size:12px;color:var(--txt3);margin-top:2px"><span class="mono">${EU}</span> · ${CARGO[FUNC_INFO[EU].cargo][0]}</div></div><button class="pilula" onclick="toast('Na versão real, escolhe uma foto do computador ou do celular.')"><i class="ti ti-camera"></i> Foto</button></div>
+      ${bonequinho(EU)}
       <div class="rot">Tamanho da letra <small class="rot-dir">só pra você · fica salvo no seu perfil</small></div>${segFonte()}
       ${camp?`<div class="rot">Meus títulos de campeã <small class="rot-dir">aparece ao lado do seu nome</small></div><div id="pf-tits"></div>`:''}
-      <div class="rot">Minhas insígnias</div><div class="chips">${ins.map(i=>`<span class="chip"><i class="ti ${i.ic}"${i.cor?` style="color:${i.cor}"`:''}></i>${i.t}</span>`).join('')}</div>
+      <div class="rot">Meus broches <small class="rot-dir">passe o mouse no broche pra ver</small></div><div class="chips">${ins.map(i=>`<span class="chip"><i class="ti ${i.ic}"${i.cor?` style="color:${i.cor}"`:''}></i>${i.t}</span>`).join('')}</div>
       <div class="rot">Trocar senha</div>
       <div class="form-p"><input class="campo" type="password" placeholder="Senha atual"/><input class="campo" type="password" placeholder="Nova senha (mínimo 6)" style="margin-top:8px"/><input class="campo" type="password" placeholder="Repita a nova senha" style="margin-top:8px"/></div>
     </div>
     <div class="painel-pe"><button class="btn pri" onclick="salvarPerfil()"><i class="ti ti-device-floppy"></i> Salvar</button><button class="btn" onclick="$('modal-perfil').classList.remove('on');irPara('equipe')"><i class="ti ti-trophy"></i> Minhas conquistas</button></div>`;
   $('modal-perfil').classList.add('on');aplicarFonte();htmlTitulosPerfil();
   if(focarTitulo&&$('pf-titulo'))setTimeout(()=>{$('pf-titulo').focus();$('pf-tits').scrollIntoView({block:'center'});},120);
+}
+// ── PERFIL: bonequinho no pódio — o rosto é a foto (ou as iniciais) e as insígnias viram broches no peito ──
+const fotoDe=u=>localStorage.getItem('previa_foto_'+u)||'';
+function escolherFoto(){
+  const f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=()=>{const a=f.files[0];if(!a)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{
+    const c=document.createElement('canvas'),t=200,m=Math.min(img.width,img.height);c.width=c.height=t;
+    c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,t,t);
+    try{localStorage.setItem('previa_foto_'+EU,c.toDataURL('image/jpeg',.85));}catch(e){toast('Foto grande demais.');return;}
+    abrirPerfil();toast('Foto trocada (na prévia fica só neste navegador).');};img.src=r.result;};r.readAsDataURL(a);};
+  f.click();
+}
+function tirarFoto(){localStorage.removeItem('previa_foto_'+EU);abrirPerfil();}
+function bonequinho(u){
+  const l=ordenar(MES_ATUAL),pos=l.findIndex(([x])=>x===u)+1,pts=pos?l[pos-1][1].pts:0;
+  const nv=pos===1?'ouro':pos===2?'prata':pos===3?'bronze':'azul';
+  const ins=insignias(u).slice(0,6),foto=fotoDe(u);
+  const broches=ins.map((i,k)=>`<span class="broche" style="--bc:${i.cor||'#4A86E8'};animation-delay:${300+k*90}ms" title="${esc(i.t)}"><i class="ti ${i.ic}"></i></span>`).join('');
+  return `<div class="palco">
+    <div class="palco-luz"></div>
+    <div class="boneco">
+      <div class="bq-cabeca${foto?' com-foto':''}"${foto?` style="background-image:url(${foto})"`:''}>${foto?'':iniciaisDe(u)}</div>
+      <svg class="bq-corpo" viewBox="0 0 170 150" aria-hidden="true">
+        <rect x="77" y="0" width="16" height="12" rx="4" fill="#EBC4A0"/>
+        <rect x="21" y="40" width="15" height="52" rx="7.5" fill="var(--bq-camisa)" transform="rotate(8 28 40)"/>
+        <rect x="134" y="40" width="15" height="52" rx="7.5" fill="var(--bq-camisa)" transform="rotate(-8 141 40)"/>
+        <circle cx="35" cy="95" r="8" fill="#EBC4A0"/><circle cx="135" cy="95" r="8" fill="#EBC4A0"/>
+        <path d="M52 8 Q85 2 118 8 L146 26 Q150 34 144 46 L124 42 L124 100 L46 100 L46 42 L26 46 Q20 34 24 26 Z" fill="var(--bq-camisa)"/>
+        <path d="M71 8 L85 24 L99 8" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M85 24 L85 98" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>
+        <rect x="46" y="96" width="78" height="12" rx="3" fill="#56688E"/><rect x="80" y="98" width="10" height="7" rx="1.5" fill="#F2B33D"/>
+        <rect x="50" y="104" width="31" height="34" rx="6" fill="#6B7FA8"/><rect x="89" y="104" width="31" height="34" rx="6" fill="#6B7FA8"/>
+        <ellipse cx="63" cy="140" rx="17" ry="6.5" fill="#2B2F38" stroke="rgba(255,255,255,.35)"/><ellipse cx="107" cy="140" rx="17" ry="6.5" fill="#2B2F38" stroke="rgba(255,255,255,.35)"/>
+      </svg>
+      <div class="bq-broches">${broches||'<span class="bq-sem">ganhe broches<br/>no ranking</span>'}</div>
+    </div>
+    <div class="podio-bq ${nv}"><b>${pos?pos+'º':'—'}</b><small>${fmt(pts)} pts em dezembro</small></div>
+    <div class="palco-info"><div class="p-nome" id="pf-nome">${nomeFunc(u,true)}</div>
+      <div style="font-size:12px;color:var(--txt3);margin-top:3px"><span class="mono">${u}</span> · ${CARGO[FUNC_INFO[u].cargo][0]}</div>
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:10px"><button class="pilula" onclick="escolherFoto()"><i class="ti ti-camera"></i> ${foto?'Trocar foto':'Pôr minha foto'}</button>${foto?'<button class="pilula" onclick="tirarFoto()"><i class="ti ti-x"></i> Tirar</button>':''}</div></div>
+  </div>`;
 }
 function salvarPerfil(){$('modal-perfil').classList.remove('on');toast('Na versão real, a senha nova vale no próximo acesso.');}
 $('modal-perfil').addEventListener('click',e=>{if(e.target.id==='modal-perfil')e.target.classList.remove('on');});
