@@ -1140,6 +1140,64 @@ aside.painel .painel-pe{padding-bottom:14px}
 @keyframes bq-entra{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes bq-pino{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.boneco,.broche{animation:none}}
+/* bonequinho fofo (v2) */
+.boneco{width:170px;height:206px}
+.bq-cabeca{left:calc(50% - 46px);top:0;width:92px;height:92px;transform:none;overflow:hidden;border:3px solid #fff;animation:bq-cabeca 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.bq-cabeca .bq-cara{width:100%;height:100%;display:block}
+.bq-corpo{top:82px;height:122px}
+.bq-braco-acena{transform-box:view-box;transform-origin:50px 22px;animation:bq-tchau 2.4s ease-in-out infinite}
+.bq-broches{top:102px;width:70px;grid-template-columns:repeat(3,20px);gap:3px}
+.bq-broches .broche{width:20px;height:20px;font-size:11px}
+.bq-coroa{position:absolute;left:calc(50% - 20px);top:-26px;width:44px;z-index:4;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:bq-coroa 3.2s ease-in-out infinite}
+.palco .boneco{margin-top:18px}
+@keyframes bq-cabeca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes bq-tchau{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-22deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-18deg)}}
+@keyframes bq-coroa{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-3px)}}
+/* o 1º lugar dança */
+.boneco.danca{animation:bq-entra .6s cubic-bezier(.2,.9,.3,1.2) both,bq-danca 1.15s .6s ease-in-out infinite;transform-origin:50% 100%}
+.boneco.danca .bq-braco-acena{animation:bq-tchau-danca .575s ease-in-out infinite alternate}
+.boneco.danca .bq-braco-dir{transform-box:view-box;transform-origin:120px 26px;animation:bq-braco-dir .575s ease-in-out infinite alternate}
+.boneco.danca .bq-cabeca{animation:bq-cabeca-danca .575s ease-in-out infinite alternate}
+@keyframes bq-danca{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-7deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-10px) rotate(7deg)}100%{transform:translateY(0) rotate(0)}}
+@keyframes bq-tchau-danca{from{transform:rotate(-30deg)}to{transform:rotate(18deg)}}
+@keyframes bq-braco-dir{from{transform:rotate(0)}to{transform:rotate(-95deg)}}
+@keyframes bq-cabeca-danca{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+@media (prefers-reduced-motion:reduce){.bq-cabeca,.bq-braco-acena,.bq-coroa,.boneco.danca,.boneco.danca *{animation:none!important}}
+/* RANKING: pódio com os bonequinhos */
+.eq-podio.podio3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px 0 12px;padding:22px 10px 0;border:1px solid var(--borda);border-radius:16px;overflow:hidden;
+  background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--cisne-azul2) 22%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--cisne-azul) 10%,var(--sup)),var(--sup))}
+.pod.pod3{border:0;background:none;padding:0;gap:0;align-items:center;animation:none;cursor:pointer}
+.pod.pod3:hover .pod3-bloco{filter:brightness(1.08)}
+.pod.pod3.sel .pod3-bloco{outline:3px solid var(--azul);outline-offset:-3px}
+.pod3-fig{height:150px;width:100%;display:flex;justify-content:center;align-items:flex-end;position:relative;z-index:2}
+.pod3-esc{transform:scale(.7);transform-origin:bottom center;margin-bottom:-4px}
+.pod3.p1 .pod3-fig{height:162px}.pod3.p1 .pod3-esc{transform:scale(.78)}
+.pod3-bloco{width:100%;max-width:230px;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:10px 8px 12px;gap:3px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
+.pod3.p1 .pod3-bloco{min-height:132px;background:linear-gradient(180deg,#F5CF5A,#C9971A);color:#3A2A00}
+.pod3.p2 .pod3-bloco{min-height:108px;background:linear-gradient(180deg,#E2E7EE,#9AA4B2);color:#25303D}
+.pod3.p3 .pod3-bloco{min-height:92px;background:linear-gradient(180deg,#E2A06E,#A9683C);color:#3A1E08}
+.pod3-bloco .pos-n{font-size:26px;font-weight:600;line-height:1}
+.pod3-bloco .pod-nome{font-size:14px;font-weight:500;text-align:center;max-width:100%}
+.pod3-bloco .pod-nome .campeao,.pod3-bloco .pod-nome .campeao i{color:inherit;text-shadow:none;animation:none}
+.pod3-bloco .pts{font-family:var(--mono);font-size:20px;line-height:1;letter-spacing:-.02em}
+.pod3.p1 .pod3-bloco .pts{font-size:26px}
+.pod3-bloco .pts small{font-size:11px;opacity:.75;color:inherit}
+.pod3-bloco .rot-p{font-size:11px;opacity:.8}
+@container (max-width:560px){.eq-podio.podio3{grid-template-columns:repeat(3,minmax(0,1fr))}.pod3.p1{order:2}.pod3.p2{order:1}.pod3.p3{order:3}.pod3-esc{transform:scale(.5)}.pod3.p1 .pod3-esc{transform:scale(.56)}.pod3-fig{height:112px}.pod3.p1 .pod3-fig{height:122px}}
+/* etiqueta: casada, locais e quantidade */
+.etq-casada{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#fff;background:#1F3F9E;border-radius:4px;padding:3px 6px;margin-bottom:6px}
+.etq-mov{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-size:12px;color:#333;margin-top:4px}
+.etq-mov span{text-decoration:line-through;color:#777}
+.etq-locais{display:flex;align-items:center;justify-content:center;gap:14px;margin:14px auto 0;padding:10px 14px;max-width:300px;border:1px solid var(--borda);border-radius:12px;background:var(--sup)}
+.etq-locais>div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.etq-locais small{font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--txt3)}
+.etq-locais b{font-size:17px;font-weight:500}
+.etq-locais>i{color:var(--c-casar);font-size:18px}
+.etq-qtd{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px;font-size:13.5px}
+.etq-qtd .passo{width:132px;background:var(--sup)}
+.etq-qtd .passo input{font-size:16px;font-weight:500;color:var(--txt)}
+.aw .onde{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0}
+.loc-ant{font-size:11px;color:var(--c-casar);display:flex;align-items:center;gap:3px;font-family:var(--mono)}
 /* tamanho da letra do funcionário */
 html[data-fonte="g"] .casca,html[data-fonte="g"] .modal-in,html[data-fonte="g"] aside.painel .painel-in,html[data-fonte="g"] .modos-in,html[data-fonte="g"] .toast{zoom:1.12}
 html[data-fonte="gg"] .casca,html[data-fonte="gg"] .modal-in,html[data-fonte="gg"] aside.painel .painel-in,html[data-fonte="gg"] .modos-in,html[data-fonte="gg"] .toast{zoom:1.25}
@@ -1679,10 +1737,10 @@ const erradas=()=>ENC.filter(p=>p.errada);
 function linhaAw(p,i,dono){
   const mk=marcaDe(p.nome),m=MORADORES.find(x=>x.nome===p.nome);
   return`<div class="aw${p.errada?' errada':''}${p.numero===selNum?' sel':''}" style="animation-delay:${Math.min(i,12)*18}ms">
-    <span class="num">#${p.numero}${p.casada?'<i class="ti ti-link casada" title="Casada"></i>':''}${p.errada?`<i class="ti ti-flag-filled fl-erro" title="Marcada como errada: ${esc(p.errada.motivo)}"></i>`:''}${obsIc(p)}</span>
+    <span class="num">#${p.numero}${p.casada?`<i class="ti ti-link casada" title="Casada${p.localAnt?` · antes ${esc(p.localAnt)} → agora ${esc(p.local)}`:''}"></i>`:''}${p.errada?`<i class="ti ti-flag-filled fl-erro" title="Marcada como errada: ${esc(p.errada.motivo)}"></i>`:''}${obsIc(p)}</span>
     <div style="min-width:0"><span class="nome${mk?' marcado':''}" onclick="awVerPessoa('${esc(p.nome)}')" title="Ver todas as encomendas de ${esc(p.nome)}">${esc(p.nome)}</span>${dono&&p.nome!==dono?'<small class="outro-nome">mesmo lote e unidade</small>':''}${mk?`<div class="motivo"><i class="ti ti-alert-triangle"></i>${esc(mk)}</div>`:''}</div>
     <span class="lu">${esc(p.lote)} / ${esc(p.un)}</span>
-    <span><span class="local-g" title="Onde está guardada"><i class="ti ti-map-pin"></i>${esc(p.local)}${p.qtd>1?` <small>${p.qtd} vol.</small>`:''}</span></span>
+    <span class="onde"><span class="local-g" title="Onde está guardada"><i class="ti ti-map-pin"></i>${esc(p.local)}${p.qtd>1?` <small>${p.qtd} vol.</small>`:''}</span>${p.localAnt?`<small class="loc-ant" title="Casada: saiu de ${esc(p.localAnt)} e foi pra ${esc(p.local)}"><i class="ti ti-link"></i> antes ${esc(p.localAnt)}</small>`:''}</span>
     <span class="transp">${pontoT(p.empresa)}${esc(p.empresa)}</span>
     <span class="cores" title="${esc(p.cores.join(', '))}">${p.cores.map(c=>`<span class="ponto" style="background:${CORES[c]}"></span>`).join('')}</span>
     <span class="aw-acoes"><button class="b" title="Detalhes" onclick="abrirDetalhes(${p.numero})"><i class="ti ti-info-circle"></i></button><button class="b" title="Editar" onclick="abrirEditar(${p.numero})"><i class="ti ti-pencil"></i></button><button class="b baixa" onclick="abrirPainel(${p.numero})"><i class="ti ti-user-check"></i> Baixa</button>${m&&m.tel?`<button class="b zap" title="Avisar no WhatsApp" onclick="toast('Abriria o WhatsApp de ${esc(p.nome.split(' ')[0])} com a mensagem pronta.')"><i class="ti ti-brand-whatsapp"></i></button>`:''}<button class="b lixo" title="Excluir" onclick="excluirEnc(${p.numero})"><i class="ti ti-trash"></i></button></span></div>`;
@@ -2177,10 +2235,10 @@ function renderEquipe(){
 function htmlRanking(){
   const c=eqMes==='atual'?MES_ATUAL:MESES_FECHADOS['2026-11'],l=ordenar(c),max=l[0][1].pts;
   const md=['ouro','prata','bronze'],rot=eqMes==='atual'?['Lidera dezembro','2º lugar','3º lugar']:['Campeão de novembro','2º lugar','3º lugar'];
-  const podio=`<div class="eq-podio">${l.slice(0,3).map(([u,v],i)=>`<div class="pod p${i+1}${u===eqSel?' sel':''}" data-u="${u}">
-      <div class="pos"><span class="medalha ${md[i]}"></span>${rot[i]}</div>
-      <div class="pod-quem">${avatar(u)}<span class="pod-nome">${nomeFunc(u,true)}</span></div>
-      <div class="pts">${fmt(v.pts)}<small> pts</small></div></div>`).join('')}</div>`;
+  const podio=`<div class="eq-podio podio3">${l.slice(0,3).map(([u,v],i)=>`<div class="pod pod3 p${i+1}${u===eqSel?' sel':''}" data-u="${u}" style="order:${[2,1,3][i]}">
+      <div class="pod3-fig"><div class="pod3-esc">${bonecoFig(u,eqMes==='atual'?i+1:(i===0?1:0))}</div></div>
+      <div class="pod3-bloco"><span class="pos-n">${i+1}º</span><span class="pod-nome">${nomeFunc(u,true)}</span>
+        <span class="pts">${fmt(v.pts)}<small> pts</small></span><span class="rot-p">${rot[i]}</span></div></div>`).join('')}</div>`;
   const tabela=`<div class="rk rk-cab"><span>#</span><span>Funcionário</span><span>Cadastros</span><span>Baixas</span><span>Casadas</span><span>Pontos</span></div>`+
     l.map(([u,v],i)=>`<div class="rk${u===eqSel?' sel':''}" data-u="${u}" style="animation-delay:${i*25}ms">
       <span class="mono rk-pos">${i+1}</span>
@@ -2323,9 +2381,10 @@ function contaCasar(){const n=document.querySelectorAll('.cs-chk:checked').lengt
 function casar(nome){
   const nums=[...document.querySelectorAll('.cs-chk:checked')].map(c=>+c.value);if(nums.length<2)return;
   const local=$('cs-outro').value||document.querySelector('#cs-locais .op.on')?.textContent;
-  ENC.filter(p=>nums.includes(p.numero)).forEach(p=>{p.casada=true;p.local=local;});
+  ENC.filter(p=>nums.includes(p.numero)).forEach(p=>{if(p.local!==local)p.localAnt=p.local;p.casada=true;p.local=local;});
   CASADAS.unshift({em:Date.now(),quem:EU,nome,nums,local});
   painelFechar('casar');csSel=null;renderCasar();montarMenu();toast(`${nums.length} encomendas de ${nome.split(' ')[0]} casadas em ${local}.`);
+  abrirEtiqueta(nums,'casada'); // mesmo número de antes — não cria número novo
 }
 RENDER.casar=renderCasar;
 
@@ -2390,7 +2449,7 @@ function abrirHist(numero){
       <div class="rot">Caminho</div>
       <div class="tempo-l">
         <div class="az">Chegou e foi cadastrada por ${nomeFunc(p.por)}<small>${fmtData(p.em)}</small></div>
-        ${casada||p.casada?`<div class="az">Casada com ${casada?casada.nums.filter(x=>x!==numero).map(x=>'#'+x).join(', '):'outra encomenda'}${casada?` por ${nomeFunc(casada.quem)}`:''}<small>${casada?fmtData(casada.em):''}</small></div>`:''}
+        ${casada||p.casada?`<div class="az">Casada com ${casada?casada.nums.filter(x=>x!==numero).map(x=>'#'+x).join(', '):'outra encomenda'}${casada?` por ${nomeFunc(casada.quem)}`:''}${p.localAnt?` — <span class="mono">${esc(p.localAnt)}</span> <i class="ti ti-arrow-right" style="color:var(--c-casar)"></i> <b class="mono">${esc(p.local)}</b>`:''}<small>${casada?fmtData(casada.em):''}</small></div>`:''}
         ${ret?`<div class="ok">Entregue por ${nomeFunc(p.entregou)}<small>${fmtData(p.saiu)} · ficou ${ha(agora-(p.saiu-p.em))} na portaria</small></div>`:`<div>Aguardando há ${ha(p.em)}<small>na portaria, em ${esc(p.local)}</small></div>`}
       </div>
       ${ret?`<div class="rot">Quem retirou</div><div class="quem-ret"><i class="ti ti-user-check"></i><div><div>${esc(p.retirou||p.nome)}${(p.retirou||p.nome)===p.nome?' <small>(o próprio morador)</small>':p.retirouUn?` <small>· Unidade ${esc(p.retirouUn)}</small>`:' <small>· não mora no lote</small>'}</div><div class="mono" style="font-size:12px;color:var(--txt3)">CPF ***.${p.cpf}-**</div></div></div>`:''}
@@ -2809,29 +2868,49 @@ function escolherFoto(){
   f.click();
 }
 function tirarFoto(){localStorage.removeItem('previa_foto_'+EU);abrirPerfil();}
+// bonequinho fofo: cabeção (foto ou carinha desenhada), tchauzinho, gravata-borboleta e broches no peito
+const BQ_PELE=['#F6D2B0','#EBC09A','#D9A47C','#B97E57','#8D5A3B'],BQ_CABELO=['#3B2A20','#6B4423','#1E1E24','#A0522D','#D9A441','#5A3A2E'],BQ_CAMISA=['#2A52C4','#1F6FD1','#3B5FC0','#2563EB','#1E4FA8'];
+const hashU=u=>[...u].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
+function carinha(u){
+  const h=hashU(u),cab=BQ_CABELO[h%BQ_CABELO.length],franja=h%3;
+  const fr=franja===0?'M8 44 Q10 8 50 8 Q90 8 92 44 Q78 26 60 30 Q52 18 40 30 Q22 24 8 44Z':franja===1?'M8 46 Q8 6 50 6 Q92 6 92 46 Q86 30 70 28 L66 36 L58 26 L48 36 L40 26 Q20 26 8 46Z':'M6 50 Q4 4 50 4 Q96 4 94 50 Q90 24 50 22 Q10 24 6 50Z';
+  return `<svg viewBox="0 0 100 100" class="bq-cara" aria-hidden="true">
+    <path d="${fr}" fill="${cab}"/>
+    <ellipse cx="34" cy="56" rx="6" ry="8" fill="#1B1B22"/><ellipse cx="66" cy="56" rx="6" ry="8" fill="#1B1B22"/>
+    <circle cx="36.5" cy="52.5" r="2.4" fill="#fff"/><circle cx="68.5" cy="52.5" r="2.4" fill="#fff"/>
+    <path d="M40 72 Q50 84 60 72" fill="#7A2E2E" stroke="#5B2323" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M45 75.5 Q50 80 55 75.5" fill="#FF8FA3"/></svg>`;
+}
+function bonecoFig(u,pos){
+  const h=hashU(u),foto=fotoDe(u),pele=BQ_PELE[(h>>3)%BQ_PELE.length],camisa=BQ_CAMISA[(h>>5)%BQ_CAMISA.length];
+  const ins=insignias(u).slice(0,6);
+  const broches=ins.map((i,k)=>`<span class="broche" style="--bc:${i.cor||'#4A86E8'};animation-delay:${300+k*90}ms" title="${esc(i.t)}"><i class="ti ${i.ic}"></i></span>`).join('');
+  const coroa=pos===1?`<svg class="bq-coroa" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34 L8 8 L20 22 L30 4 L40 22 L52 8 L56 34 Z" fill="#F5C842" stroke="#B8860B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="25" r="4" fill="#E74C3C"/><circle cx="16" cy="28" r="2.6" fill="#3B82F6"/><circle cx="44" cy="28" r="2.6" fill="#3B82F6"/></svg>`:'';
+  return `<div class="boneco${pos===1?' danca':''}" style="--bq-camisa:${camisa};--bq-pele:${pele}">
+      ${coroa}
+      <div class="bq-cabeca${foto?' com-foto':''}" style="${foto?`background-image:url(${foto})`:`background:${pele}`}">${foto?'':carinha(u)}</div>
+      <svg class="bq-corpo" viewBox="0 0 170 122" aria-hidden="true">
+        <g class="bq-braco-acena"><rect x="18" y="0" width="34" height="15" rx="7.5" fill="var(--bq-camisa)" transform="rotate(-38 50 22)"/><circle cx="24" cy="2" r="9" fill="var(--bq-pele)"/></g>
+        <g class="bq-braco-dir"><rect x="116" y="20" width="32" height="15" rx="7.5" fill="var(--bq-camisa)" transform="rotate(52 118 26)"/><circle cx="133" cy="54" r="9" fill="var(--bq-pele)"/></g>
+        <path d="M54 12 Q85 0 116 12 Q130 40 125 68 Q120 84 85 84 Q50 84 45 68 Q40 40 54 12 Z" fill="var(--bq-camisa)"/>
+        <path d="M54 12 Q85 0 116 12 Q130 40 125 68 Q120 84 85 84 Q50 84 45 68 Q40 40 54 12 Z" fill="url(#bqBrilho)" opacity=".5"/>
+        <defs><linearGradient id="bqBrilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <path d="M72 9 L85 20 L98 9" fill="#fff" opacity=".9"/>
+        <path d="M74 18 L85 23 L74 28 Z M96 18 L85 23 L96 28 Z" fill="#F2B33D" stroke="#C98A12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="85" cy="23" r="3" fill="#C98A12"/>
+        <rect x="64" y="80" width="17" height="20" rx="8" fill="#56688E"/><rect x="89" y="80" width="17" height="20" rx="8" fill="#56688E"/>
+        <ellipse cx="70" cy="104" rx="16" ry="8.5" fill="#2B2F38"/><ellipse cx="100" cy="104" rx="16" ry="8.5" fill="#2B2F38"/>
+        <ellipse cx="65" cy="101" rx="5" ry="2.2" fill="#fff" opacity=".35"/><ellipse cx="95" cy="101" rx="5" ry="2.2" fill="#fff" opacity=".35"/>
+      </svg>
+      <div class="bq-broches">${broches}</div>
+    </div>`;
+}
 function bonequinho(u){
   const l=ordenar(MES_ATUAL),pos=l.findIndex(([x])=>x===u)+1,pts=pos?l[pos-1][1].pts:0;
   const nv=pos===1?'ouro':pos===2?'prata':pos===3?'bronze':'azul';
-  const ins=insignias(u).slice(0,6),foto=fotoDe(u);
-  const broches=ins.map((i,k)=>`<span class="broche" style="--bc:${i.cor||'#4A86E8'};animation-delay:${300+k*90}ms" title="${esc(i.t)}"><i class="ti ${i.ic}"></i></span>`).join('');
+  const foto=fotoDe(u);
   return `<div class="palco">
     <div class="palco-luz"></div>
-    <div class="boneco">
-      <div class="bq-cabeca${foto?' com-foto':''}"${foto?` style="background-image:url(${foto})"`:''}>${foto?'':iniciaisDe(u)}</div>
-      <svg class="bq-corpo" viewBox="0 0 170 150" aria-hidden="true">
-        <rect x="77" y="0" width="16" height="12" rx="4" fill="#EBC4A0"/>
-        <rect x="21" y="40" width="15" height="52" rx="7.5" fill="var(--bq-camisa)" transform="rotate(8 28 40)"/>
-        <rect x="134" y="40" width="15" height="52" rx="7.5" fill="var(--bq-camisa)" transform="rotate(-8 141 40)"/>
-        <circle cx="35" cy="95" r="8" fill="#EBC4A0"/><circle cx="135" cy="95" r="8" fill="#EBC4A0"/>
-        <path d="M52 8 Q85 2 118 8 L146 26 Q150 34 144 46 L124 42 L124 100 L46 100 L46 42 L26 46 Q20 34 24 26 Z" fill="var(--bq-camisa)"/>
-        <path d="M71 8 L85 24 L99 8" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M85 24 L85 98" stroke="rgba(0,0,0,.18)" stroke-width="1.5"/>
-        <rect x="46" y="96" width="78" height="12" rx="3" fill="#56688E"/><rect x="80" y="98" width="10" height="7" rx="1.5" fill="#F2B33D"/>
-        <rect x="50" y="104" width="31" height="34" rx="6" fill="#6B7FA8"/><rect x="89" y="104" width="31" height="34" rx="6" fill="#6B7FA8"/>
-        <ellipse cx="63" cy="140" rx="17" ry="6.5" fill="#2B2F38" stroke="rgba(255,255,255,.35)"/><ellipse cx="107" cy="140" rx="17" ry="6.5" fill="#2B2F38" stroke="rgba(255,255,255,.35)"/>
-      </svg>
-      <div class="bq-broches">${broches||'<span class="bq-sem">ganhe broches<br/>no ranking</span>'}</div>
-    </div>
+    ${bonecoFig(u,pos)}
     <div class="podio-bq ${nv}"><b>${pos?pos+'º':'—'}</b><small>${fmt(pts)} pts em dezembro</small></div>
     <div class="palco-info"><div class="p-nome" id="pf-nome">${nomeFunc(u,true)}</div>
       <div style="font-size:12px;color:var(--txt3);margin-top:3px"><span class="mono">${u}</span> · ${CARGO[FUNC_INFO[u].cargo][0]}</div>
@@ -3016,18 +3095,41 @@ function pintarLocalAnt(){return; // 2026-12-11: "Local anterior" retirado a ped
     <span class="la-info"><span><span class="mono">#${p.numero}</span> · ${esc(p.nome)}</span><small>${aqui?'última cadastrada neste computador':'última cadastrada no sistema'} · ${fmtData(p.em)}</small></span>
     <button class="pilula" onclick="usarLocal('${esc(p.local)}')">Usar ${esc(p.local)} de novo</button></div>`;
 }
-function abrirEtiqueta(numero){
-  const p=encDe(numero);if(!p)return;const vezes=ETIQ.filter(e=>e.numero===numero).length;
-  $('modal-etq-in').innerHTML=`<div class="painel-cab"><i class="ti ti-printer" style="color:var(--c-etq)"></i><span style="font-size:14px">Reimprimir etiqueta</span><div class="espaco"></div><button class="btn-ic" onclick="$('modal-etq').classList.remove('on')" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+// Etiqueta: 1 encomenda ou um grupo casado. Sempre o número ANTIGO (nunca gera número novo).
+// Escolhe quantas etiquetas imprimir. Casada mostra o selo, o local de antes e o de agora.
+let etqNums=[],etqTipo='reimpressão';
+function abrirEtiqueta(arg,tipo){
+  let nums=Array.isArray(arg)?arg:[arg];
+  if(!Array.isArray(arg)){const g=CASADAS.find(c=>c.nums.includes(arg));const p0=encDe(arg);if(g&&p0&&p0.casada)nums=g.nums.slice();}
+  const ps=nums.map(encDe).filter(Boolean);if(!ps.length)return;
+  etqNums=ps.map(p=>p.numero);etqTipo=tipo||'reimpressão';
+  const p=ps[0],casada=ps.length>1||ps.some(x=>x.casada),antes=[...new Set(ps.map(x=>x.localAnt).filter(Boolean))];
+  const vezes=ETIQ.filter(e=>etqNums.includes(e.numero)).length,vol=ps.reduce((a,x)=>a+(x.qtd||1),0);
+  const tit=tipo==='casada'?'Imprimir etiqueta da casada':casada?'Reimprimir etiqueta (casada)':'Reimprimir etiqueta';
+  $('modal-etq-in').innerHTML=`<div class="painel-cab"><i class="ti ti-printer" style="color:var(--c-etq)"></i><span style="font-size:14px">${tit}</span><div class="espaco"></div><button class="btn-ic" onclick="$('modal-etq').classList.remove('on')" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo" style="background:var(--elev)">
-      <div class="etq-prev"><div class="l">${esc(p.local)}</div><div class="n">${esc(p.nome)}</div><div class="s">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div><hr/>
-        <div class="r"><span>Nº</span><b>#${p.numero}</b></div><div class="r"><span>${esc(p.empresa)}</span><span>${esc(p.tam)}${p.qtd>1?' · '+p.qtd+' vol.':''}</span></div><div class="r"><span>Chegou</span><span>${new Date(p.em).toLocaleDateString('pt-BR')}</span></div></div>
-      <div style="text-align:center;font-size:12px;color:var(--txt3);margin-top:12px">Já impressa ${vezes} vez${vezes!==1?'es':''}.</div>
+      <div class="etq-prev">${casada?`<div class="etq-casada"><i class="ti ti-link"></i> CASADA · ${ps.length} encomenda${ps.length!==1?'s':''}</div>`:''}
+        <div class="l">${esc(p.local)}</div><div class="n">${esc(p.nome)}</div><div class="s">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
+        ${casada&&antes.length?`<div class="etq-mov"><span>${antes.map(esc).join(', ')}</span><i class="ti ti-arrow-right"></i><b>${esc(p.local)}</b></div>`:''}<hr/>
+        <div class="r"><span>Nº</span><b>${ps.map(x=>'#'+x.numero).join(' · ')}</b></div>
+        <div class="r"><span>${esc([...new Set(ps.map(x=>x.empresa))].join(', '))}</span><span>${vol>1?vol+' vol.':esc(p.tam)}</span></div>
+        <div class="r"><span>Chegou</span><span>${new Date(Math.min(...ps.map(x=>x.em))).toLocaleDateString('pt-BR')}</span></div></div>
+      ${casada?`<div class="etq-locais"><div><small>Local anterior</small><b class="mono">${antes.length?antes.map(esc).join(', '):'—'}</b></div><i class="ti ti-arrow-right"></i><div><small>Local atual</small><b class="mono">${esc(p.local)}</b></div></div>`:''}
+      <div class="etq-qtd"><span>Quantas etiquetas?</span><div class="passo"><button onclick="etqQtd(-1)"><i class="ti ti-minus"></i></button><input id="etq-qtd" value="${tipo==='casada'?Math.max(ps.length,vol):1}" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'').slice(0,2)"/><button onclick="etqQtd(1)"><i class="ti ti-plus"></i></button></div></div>
+      <div style="text-align:center;font-size:12px;color:var(--txt3);margin-top:10px">Número${ps.length>1?'s':''} de antes — nada de número novo.${vezes?` Já impressa${ps.length>1?'s':''} ${vezes} vez${vezes!==1?'es':''}.`:''}</div>
     </div>
-    <div class="painel-pe"><button class="btn pri" style="flex:1;background:var(--c-etq);border-color:var(--c-etq);color:#fff" onclick="reimprimir(${p.numero})"><i class="ti ti-printer"></i> Imprimir</button><button class="btn" onclick="$('modal-etq').classList.remove('on')">Cancelar</button></div>`;
+    <div class="painel-pe"><button class="btn pri" style="flex:1;background:var(--c-etq);border-color:var(--c-etq);color:#fff" onclick="reimprimir()"><i class="ti ti-printer"></i> <span>Imprimir</span></button><button class="btn" onclick="$('modal-etq').classList.remove('on')">${tipo==='casada'?'Agora não':'Cancelar'}</button></div>`;
   $('modal-etq').classList.add('on');
 }
-function reimprimir(numero){ETIQ.unshift({numero,em:Date.now(),quem:EU,tipo:'reimpressão'});$('modal-etq').classList.remove('on');toast(`Etiqueta da #${numero} enviada pra impressora (na prévia não imprime).`);if($('modal-etqh').classList.contains('on'))renderEtiquetas();}
+function etqQtd(d){const i=$('etq-qtd');i.value=Math.min(99,Math.max(1,(+i.value||1)+d));}
+function reimprimir(numero){
+  if(numero!=null&&!etqNums.includes(numero))etqNums=[numero];
+  const n=Math.min(99,Math.max(1,+($('etq-qtd')?.value)||1));
+  etqNums.forEach(x=>ETIQ.unshift({numero:x,em:Date.now(),quem:EU,tipo:etqTipo==='casada'?'casada':'reimpressão',qtd:n}));
+  $('modal-etq').classList.remove('on');
+  toast(`${n} etiqueta${n!==1?'s':''} ${etqNums.length>1?'da casada '+etqNums.map(x=>'#'+x).join(' · '):'da #'+etqNums[0]} enviada${n!==1?'s':''} pra impressora (na prévia não imprime).`);
+  if($('modal-etqh').classList.contains('on'))renderEtiquetas();
+}
 
 // janelas novas fecham no Esc e clicando fora
 $('modal-pessoa').addEventListener('mousedown',e=>{if(e.target.id==='modal-pessoa')fecharPessoa();});
