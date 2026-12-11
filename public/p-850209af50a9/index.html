@@ -1040,6 +1040,53 @@ aside.painel .painel-pe{padding-bottom:14px}
 .casca:is([data-menu="esquerda"],[data-menu="direita"]) .marca-cisne b{color:#fff}
 .casca:is([data-menu="esquerda"],[data-menu="direita"]) .marca-cisne small{color:rgba(255,255,255,.72)}
 .casca.recolhido .marca-cisne{padding:0;justify-content:center}
+/* ── MAIS MARCADO (pedido 2026-12-11: "menos soltas, mais marcadas") ───────────────────────
+   bordas que se enxergam, fundos azulados que separam as camadas, listas dentro de caixas
+   com linha entre cada item e cabeçalho com faixa. */
+[data-tema="escuro"]{--fundo:#0D1117;--sup:#151B24;--elev:#1D2531;--borda:#313B4A;--borda-campo:#435066;--linha:#252E3B;--hover:rgba(111,168,255,.07)}
+[data-tema="claro"]{--fundo:#EBEFF5;--sup:#FFFFFF;--elev:#F2F5FA;--borda:#CDD6E3;--borda-campo:#B3BFD1;--linha:#E2E8F0;--hover:rgba(29,78,216,.05)}
+.menu{border-right:1px solid var(--borda)}
+.cab{border-bottom-color:var(--borda)}
+/* listas = caixa com contorno */
+.lista-col>.lista,#modal-pessoa .painel-corpo{margin:0 28px 20px;padding:0 0 6px;border:1px solid var(--borda);border-radius:14px;background:var(--sup);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+#modal-pessoa .painel-corpo{margin:0;border:0;border-radius:0;box-shadow:none;padding:0 0 8px}
+.lista-col>.lista>.aw,.lista-col>.lista>.lin,.lista-col>.lista>.lg,#modal-pessoa .painel-corpo>.aw{border-radius:0;border:0;border-bottom:1px solid var(--linha);margin:0}
+.lista-col>.lista>.aw:nth-of-type(even):not(.aw-cab),.lista-col>.lista>.lin:nth-of-type(even):not(.lin-cab),#modal-pessoa .painel-corpo>.aw:nth-of-type(even):not(.aw-cab){background:color-mix(in srgb,var(--elev) 55%,transparent)}
+.lista-col>.lista>.aw:not(.aw-cab):hover,.lista-col>.lista>.lin:not(.lin-cab):hover,.lista-col>.lista>.lg:hover,#modal-pessoa .painel-corpo>.aw:not(.aw-cab):hover{background:var(--hover);box-shadow:inset 3px 0 0 var(--cor,var(--azul))}
+.lista-col>.lista>.aw-cab,.lista-col>.lista>.lin-cab,#modal-pessoa .painel-corpo>.aw-cab{position:sticky;top:0;z-index:2;background:var(--elev);border-bottom:1px solid var(--borda);color:var(--txt3);font-weight:500}
+.lista-col>.lista>.aw-cab:first-child,.lista-col>.lista>.lin-cab:first-child{border-radius:13px 13px 0 0}
+.lista-col>.lista>.sec-t{background:var(--elev);border-bottom:1px solid var(--borda);border-top:1px solid var(--borda);margin-top:-1px;padding:10px 14px;color:var(--txt2);font-weight:500}
+.lista-col>.lista>.sec-t:first-child{border-top:0;border-radius:13px 13px 0 0;margin-top:0}
+.lista-col>.lista>.pessoas{padding:12px}
+.lista-col>.lista>.pag{padding:12px 14px 6px}
+.lista-col>.lista>.aw.sel,.lista-col>.lista>.lin.sel,.lista-col>.lista>.lg.sel{background:var(--azul-fundo);box-shadow:inset 3px 0 0 var(--azul)}
+/* blocos do Cadastrar: título numa faixa + barrinha da cor da tela */
+.bloco{border-color:var(--borda);box-shadow:0 1px 3px rgba(0,0,0,.18);border-left:3px solid var(--cor,var(--azul));overflow:hidden}
+.bloco>.bloco-tit{margin:-18px -20px 16px;padding:12px 20px;background:var(--elev);border-bottom:1px solid var(--borda);color:var(--txt);font-weight:500}
+.bloco.fechado>.bloco-tit{margin-bottom:-18px;border-bottom:0}
+.bloco>.bloco-tit .n{background:var(--cor,var(--azul));color:#fff;border-color:transparent}
+/* cartões e campos com contorno firme */
+.pessoa,.obs-card,.card-d,.card-c,.ult-card,.met{box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.campo,.busca-g input,.busca-local input{border-color:var(--borda-campo)}
+.busca-g input{background:var(--sup)}
+.resumo{border-left:1px solid var(--borda)}
+/* Cadastrar: faixa da etiqueta (como no site original) e local anterior */
+.etq-faixa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;padding:9px 12px 9px 14px;border:1px solid var(--borda);border-left:3px solid var(--c-cad);border-radius:12px;background:var(--sup);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.etq-faixa>i{color:var(--c-cad);font-size:18px}
+.etq-faixa small{color:var(--txt3);font-size:12px}
+.etq-faixa .btn{height:32px}
+.local-ant{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;padding:10px 12px;border:1px dashed color-mix(in srgb,var(--c-cad) 55%,var(--borda));border-radius:12px;background:color-mix(in srgb,var(--c-cad) 6%,var(--sup))}
+.local-ant .la-rot{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--txt3);display:flex;align-items:center;gap:5px}
+.local-ant .la-info{display:flex;flex-direction:column;font-size:13px;min-width:0;flex:1}
+.local-ant .la-info small{font-size:11.5px;color:var(--txt3)}
+.local-ant .local-g{font-size:15px;padding:4px 10px}
+#c-locais .op.ant{outline:2px dashed color-mix(in srgb,var(--c-cad) 70%,transparent);outline-offset:2px}
+#c-locais .op.ant.on{outline-style:solid}
+#modal-etqh .modal-in{max-height:88vh;display:flex;flex-direction:column;overflow:hidden;padding:0}
+#modal-etqh .painel-corpo{overflow:auto;padding:0 0 8px;flex:1}
+#modal-etqh .painel-corpo>.lg{border-radius:0;border:0;border-bottom:1px solid var(--linha);margin:0}
+#modal-etqh .painel-corpo>.cab-l{position:sticky;top:0;z-index:2;background:var(--elev);border-bottom:1px solid var(--borda)}
+#modal-etqh .painel-corpo>.pag{padding:12px 16px 4px}
 /* tamanho da letra do funcionário */
 html[data-fonte="g"] .casca,html[data-fonte="g"] .modal-in,html[data-fonte="g"] aside.painel .painel-in,html[data-fonte="g"] .modos-in,html[data-fonte="g"] .toast{zoom:1.12}
 html[data-fonte="gg"] .casca,html[data-fonte="gg"] .modal-in,html[data-fonte="gg"] aside.painel .painel-in,html[data-fonte="gg"] .modos-in,html[data-fonte="gg"] .toast{zoom:1.25}
@@ -1146,6 +1193,8 @@ body.trancado{overflow:hidden}
         <div class="cad">
           <div class="cad-form">
             <div class="cab" style="padding-left:0"><h1>Cadastrar encomenda</h1><span class="conta">próxima <span id="prox-num"></span></span></div>
+            <div class="etq-faixa"><i class="ti ti-printer"></i><label class="chk" style="margin:0"><input type="checkbox" id="c-imprimir" onchange="localStorage.setItem('previa_imprimir',this.checked?'1':'0')"/> Imprimir etiqueta ao cadastrar</label><small>(neste computador)</small>
+              <button class="btn" style="margin-left:auto" onclick="abrirEtqHist()"><i class="ti ti-history"></i> Histórico de etiquetas</button></div>
 
             <div class="bloco" id="b-morador">
               <div class="bloco-tit"><span class="n">1</span> Morador <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i></div>
@@ -1160,6 +1209,7 @@ body.trancado{overflow:hidden}
 
             <div class="bloco" id="b-local">
               <div class="bloco-tit"><span class="n">2</span> Onde vai ficar <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i></div>
+              <div id="c-local-ant"></div>
               <div class="secoes" id="c-locais"></div>
             </div>
 
@@ -1189,7 +1239,6 @@ body.trancado{overflow:hidden}
             <div class="cad-fim">
               <div class="linha-f"><span>Encomenda <b class="mono" id="r-num" style="color:var(--c-cad);font-weight:500"></b></span><span id="falta">Falta: morador, local e transportadora</span></div>
               <button class="btn pri" id="btn-cad" disabled onclick="cadastrar()"><i class="ti ti-package-import"></i> Cadastrar</button>
-              <label class="chk" style="margin:0"><input type="checkbox" id="c-imprimir" checked/> Imprimir etiqueta ao cadastrar</label>
             </div>
           </div>
 
@@ -1260,16 +1309,6 @@ body.trancado{overflow:hidden}
           <div class="busca-g"><i class="ti ti-search"></i><input id="bx-q" placeholder="Morador, quem retirou, nº, lote e unidade (12 3)" autocomplete="off" oninput="bxPag=1;renderBaixas()"/></div>
           <div class="busca-dica" id="bx-dica"></div>
           <div class="lista" id="bx-lista"></div>
-        </div>
-      </section>
-
-      <!-- HISTÓRICO DE ETIQUETAS -->
-      <section class="tela" id="t-etiquetas">
-        <div class="lista-col">
-          <div class="cab"><h1>Etiquetas</h1><span class="conta" id="et-conta"></span></div>
-          <div class="busca-g"><i class="ti ti-search"></i><input id="et-q" placeholder="Nº, morador, lote e unidade (12 3) ou rastreio" autocomplete="off" oninput="etPag=1;renderEtiquetas()"/></div>
-          <div class="busca-dica">Toda etiqueta impressa fica aqui. Reimprimir não precisa cadastrar a encomenda de novo.</div>
-          <div class="lista" id="et-lista"></div>
         </div>
       </section>
 
@@ -1379,6 +1418,12 @@ body.trancado{overflow:hidden}
 <div class="modos" id="modos"><div class="modos-in" id="modos-in"></div></div>
 <div class="modal" id="modal-scan"><div class="modal-in" id="modal-scan-in"></div></div>
 <div class="modal" id="modal-perfil"><div class="modal-in" id="modal-perfil-in"></div></div>
+<div class="modal" id="modal-etqh"><div class="modal-in" style="width:min(980px,95vw)">
+  <div class="painel-cab"><i class="ti ti-history" style="color:var(--c-cad)"></i><span style="font-size:15px">Histórico de etiquetas</span><span class="conta mono" id="et-conta" style="font-size:12px;color:var(--txt3)"></span><div class="espaco"></div><button class="btn-ic" onclick="fecharEtqHist()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+  <div style="padding:14px 18px 10px;border-bottom:1px solid var(--borda)"><div class="busca-g" style="margin:0;max-width:none"><i class="ti ti-search"></i><input id="et-q" placeholder="Nº, morador, lote e unidade (12 3), local ou rastreio" autocomplete="off" oninput="etPag=1;renderEtiquetas()"/></div>
+    <div class="busca-dica" style="margin:8px 0 0">Toda etiqueta impressa fica aqui. Reimprimir não precisa cadastrar a encomenda de novo.</div></div>
+  <div class="painel-corpo" id="et-lista"></div>
+</div></div>
 <div class="modal" id="modal-pessoa"><div class="modal-in" id="modal-pessoa-in" style="width:min(1120px,95vw)"></div></div>
 <div class="modal" id="modal-edit"><div class="modal-in" id="modal-edit-in" style="width:min(600px,94vw)"></div></div>
 <div class="modal" id="modal-etq"><div class="modal-in" id="modal-etq-in" style="width:min(420px,94vw)"></div></div>
@@ -1444,7 +1489,7 @@ function toast(msg){const t=$('toast');t.querySelector('span').textContent=msg;t
 
 // ── MENU ─────────────────────────────────────────────────────────────────
 const GRUPOS=[
-  ['Portaria',[['receber','Cadastrar','ti-package-import'],['aguardando','Aguardando baixa','ti-clock-hour-4'],['casar','Casar encomendas','ti-link'],['baixas','Histórico de baixas','ti-checklist'],['etiquetas','Etiquetas','ti-printer']]],
+  ['Portaria',[['receber','Cadastrar','ti-package-import'],['aguardando','Aguardando baixa','ti-clock-hour-4'],['casar','Casar encomendas','ti-link'],['baixas','Histórico de baixas','ti-checklist']]],
   ['Consulta',[['historico','Histórico & busca','ti-history'],['dashboard','Visão geral','ti-layout-dashboard']]],
   ['Equipe',[['equipe','Ranking e conquistas','ti-trophy'],['observacoes','Observações','ti-notes']]],
   ['Cadastros',[['moradores','Moradores','ti-users'],['funcionarios','Funcionários','ti-id-badge-2'],['config','Configurações','ti-settings']]]
@@ -2719,6 +2764,7 @@ function pintarFixarTransp(){const b=$('c-fixar'),on=transpFixada();b.classList.
 // Na prévia os dados somem ao recarregar; a última cadastrada volta da cópia guardada neste computador.
 (()=>{try{const d=JSON.parse(localStorage.getItem('previa_ultima_dados')||'null');if(d&&!ENC.some(x=>x.numero===d.numero)&&!HIST.some(x=>x.numero===d.numero)){ENC.push(d);NUM=Math.max(NUM,d.numero+1);}}catch(e){}})();
 function renderUltima(){
+  pintarLocalAnt();
   const n=+localStorage.getItem('previa_ultima'),box=$('ult-box');
   const p=ENC.find(x=>x.numero===n),h=!p&&HIST.find(x=>x.numero===n);
   if(!p&&!h){box.innerHTML=`<div class="vazio-u"><i class="ti ti-package"></i>Nada cadastrado neste computador ainda.<br/><small>Assim que cadastrar, ela aparece aqui pra corrigir rápido.</small></div>`;return;}
@@ -2837,7 +2883,26 @@ function renderEtiquetas(){
     (l.length?fatia(l,etPag).map((e,i)=>`<div class="lg" style="animation-delay:${Math.min(i,14)*15}ms;cursor:default"><span style="--w:110px" class="mono dim">${fmtData(e.em)}</span><span style="--w:64px" class="num">${e.numero}</span><span class="flex"><span class="nome">${esc(e.p.nome)}</span><span class="sub2 mono">Lote ${esc(e.p.lote)} · Un. ${esc(e.p.un)}${ENC.includes(e.p)?'':' · já entregue'}</span></span><span style="--w:100px" class="opc"><span class="local">${esc(e.p.local)}</span></span><span style="--w:150px;font-size:12px" class="opc2 mono dim">${esc(e.p.rastreio)}</span><span style="--w:100px" class="opc"><span class="tipo-etq${e.tipo==='reimpressão'?' re':''}">${e.tipo}</span></span><span style="--w:120px;text-align:right"><button class="pilula" style="border-color:color-mix(in srgb,var(--c-etq) 50%,transparent);color:var(--c-etq)" onclick="abrirEtiqueta(${e.numero})"><i class="ti ti-printer"></i> Reimprimir</button></span></div>`).join('')+pagHtml(l.length,etPag,'etIrPag','etiquetas')
       :`<div class="vazio-lista"><i class="ti ti-search-off"></i>Nenhuma etiqueta com “${esc(bruto)}”.</div>`);
 }
-RENDER.etiquetas=()=>{renderEtiquetas();setTimeout(()=>$('et-q').focus(),50);};
+function abrirEtqHist(){$('et-q').value='';etPag=1;renderEtiquetas();$('modal-etqh').classList.add('on');setTimeout(()=>$('et-q').focus(),50);}
+function fecharEtqHist(){$('modal-etqh').classList.remove('on');}
+$('modal-etqh').addEventListener('mousedown',e=>{if(e.target.id==='modal-etqh')fecharEtqHist();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal-etqh').classList.contains('on')&&!$('modal-etq').classList.contains('on'))fecharEtqHist();},true);
+$('c-imprimir').checked=localStorage.getItem('previa_imprimir')!=='0';
+// LOCAL ANTERIOR: onde ficou a última encomenda cadastrada (neste computador; se não houver, a última do sistema)
+function localAnterior(){
+  const n=+localStorage.getItem('previa_ultima');
+  const p=(n&&(ENC.find(x=>x.numero===n)||HIST.find(x=>x.numero===n)))||ENC.slice().sort((a,b)=>b.numero-a.numero)[0];
+  return p||null;
+}
+function pintarLocalAnt(){
+  const box=$('c-local-ant');if(!box)return;const p=localAnterior();
+  document.querySelectorAll('#c-locais .op').forEach(b=>b.classList.toggle('ant',!!p&&b.dataset.v===p.local));
+  if(!p){box.innerHTML='';return;}
+  const aqui=+localStorage.getItem('previa_ultima')===p.numero;
+  box.innerHTML=`<div class="local-ant"><span class="la-rot"><i class="ti ti-arrow-back-up"></i> Local anterior</span><span class="local-g"><i class="ti ti-map-pin"></i>${esc(p.local)}</span>
+    <span class="la-info"><span><span class="mono">#${p.numero}</span> · ${esc(p.nome)}</span><small>${aqui?'última cadastrada neste computador':'última cadastrada no sistema'} · ${fmtData(p.em)}</small></span>
+    <button class="pilula" onclick="usarLocal('${esc(p.local)}')">Usar ${esc(p.local)} de novo</button></div>`;
+}
 function abrirEtiqueta(numero){
   const p=encDe(numero);if(!p)return;const vezes=ETIQ.filter(e=>e.numero===numero).length;
   $('modal-etq-in').innerHTML=`<div class="painel-cab"><i class="ti ti-printer" style="color:var(--c-etq)"></i><span style="font-size:14px">Reimprimir etiqueta</span><div class="espaco"></div><button class="btn-ic" onclick="$('modal-etq').classList.remove('on')" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
@@ -2849,7 +2914,7 @@ function abrirEtiqueta(numero){
     <div class="painel-pe"><button class="btn pri" style="flex:1;background:var(--c-etq);border-color:var(--c-etq);color:#fff" onclick="reimprimir(${p.numero})"><i class="ti ti-printer"></i> Imprimir</button><button class="btn" onclick="$('modal-etq').classList.remove('on')">Cancelar</button></div>`;
   $('modal-etq').classList.add('on');
 }
-function reimprimir(numero){ETIQ.unshift({numero,em:Date.now(),quem:EU,tipo:'reimpressão'});$('modal-etq').classList.remove('on');toast(`Etiqueta da #${numero} enviada pra impressora (na prévia não imprime).`);if(telaAtual==='etiquetas')renderEtiquetas();}
+function reimprimir(numero){ETIQ.unshift({numero,em:Date.now(),quem:EU,tipo:'reimpressão'});$('modal-etq').classList.remove('on');toast(`Etiqueta da #${numero} enviada pra impressora (na prévia não imprime).`);if($('modal-etqh').classList.contains('on'))renderEtiquetas();}
 
 // janelas novas fecham no Esc e clicando fora
 $('modal-pessoa').addEventListener('mousedown',e=>{if(e.target.id==='modal-pessoa')fecharPessoa();});
