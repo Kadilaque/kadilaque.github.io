@@ -13,7 +13,7 @@
   --font:'Inter',ui-sans-serif,system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
   --r-pill:9999px;--r-card:16px;--r-campo:8px;
-  --pendente:#E0A030;--retirado:#3FB97A;--ambar:#F5B544;
+  --pendente:#8DBBFF;--retirado:#2F6FE0;--ambar:#6FA8FF;
 }
 [data-tema="escuro"]{
   --fundo:#121212;--sup:#181818;--elev:#222222;--borda:#2E2E2E;--borda-campo:#393939;--linha:#262626;
@@ -23,7 +23,7 @@
   --hover:rgba(255,255,255,.035);
 }
 [data-tema="claro"]{
-  --ambar:#B26A00;
+  --ambar:#1D4ED8;--pendente:#6B9BE8;--retirado:#1F4FB8;
   --fundo:#F7F7F6;--sup:#FFFFFF;--elev:#F1F1EF;--borda:#E3E3E0;--borda-campo:#D4D4D0;--linha:#ECECE9;
   --txt:#141414;--txt2:#4A4A4A;--txt3:#7A7A7A;--txt4:#A8A8A8;
   --azul:#185FA5;--azul-txt:#FFFFFF;--azul-fundo:rgba(24,95,165,.07);--azul-borda:rgba(24,95,165,.40);
@@ -744,7 +744,7 @@ select.campo{appearance:none;background-image:linear-gradient(45deg,transparent 
 .chip-modo{cursor:pointer}
 .chip-modo:hover{border-color:var(--borda-campo);color:var(--txt)}
 .chip-modo.baixa::before{background:var(--azul)}
-.chip-modo.scanner::before{background:#B9A6F8}
+.chip-modo.scanner::before{background:#7FD1FF}
 /* scanner */
 .scan{flex:1;display:grid;grid-template-columns:minmax(340px,440px) minmax(0,1fr);min-height:0}
 .scan-esq{overflow-y:auto;padding:0 24px 32px 28px;border-right:1px solid var(--borda)}
@@ -800,14 +800,16 @@ aside.painel .painel-pe{padding-bottom:14px}
 /* ══ ATUALIZAÇÃO GERAL (pedido de 2026-12-11) ═════════════════════════════
    Cor com função: cada área tem a sua cor e ela aparece no menu, no título da tela,
    nas abas e no botão principal. Dourado = fixado. Vermelho = errada/perigo.        */
+/* 2026-12-11 (2ª rodada): tudo em TONS DE AZUL, como pediu o usuário ("não mistura muitas cores").
+   Cada área ainda tem o seu azul; o vermelho fica só pra errada/apagar. */
 [data-tema="escuro"]{
-  --c-cad:#4A9EE8;--c-aw:#F5B544;--c-baixa:#3FB97A;--c-casar:#A78BFA;--c-hist:#2DD4BF;--c-equipe:#F2C94C;
-  --c-obs:#F472B6;--c-scan:#38BDF8;--c-etq:#818CF8;--c-cfg:#94A3B8;--c-fixo:#F2B33D;--c-erro:#F87171;
+  --c-cad:#4A9EE8;--c-aw:#6FA8FF;--c-baixa:#2F6FE0;--c-casar:#8AB4F8;--c-hist:#5CC0F2;--c-equipe:#A9C8F5;
+  --c-obs:#7DA6E8;--c-scan:#4FB3E8;--c-etq:#7C9CF5;--c-cfg:#8FA3BF;--c-fixo:#38BDF8;--c-erro:#F87171;
   --marca-cisne:#7FB8E6;
 }
 [data-tema="claro"]{
-  --c-cad:#185FA5;--c-aw:#B26A00;--c-baixa:#1E8E5A;--c-casar:#6D4BC9;--c-hist:#0F8A7E;--c-equipe:#9A7400;
-  --c-obs:#B83280;--c-scan:#0B7AB8;--c-etq:#4F46E5;--c-cfg:#556070;--c-fixo:#B7791F;--c-erro:#C62828;
+  --c-cad:#185FA5;--c-aw:#1D4ED8;--c-baixa:#1F4FB8;--c-casar:#3B5FC0;--c-hist:#0E6BA8;--c-equipe:#2C4F8C;
+  --c-obs:#2A5DB0;--c-scan:#0B6FAE;--c-etq:#3949AB;--c-cfg:#556070;--c-fixo:#0284C7;--c-erro:#C62828;
   --marca-cisne:#1B4F80;
 }
 /* menu: ícone na cor da área; item ativo com fundo da cor; grupos separados por linha */
@@ -936,6 +938,10 @@ aside.painel .painel-pe{padding-bottom:14px}
 .combo-lista .g.gfixo{color:var(--c-fixo)}
 .combo-lista{max-height:300px;scrollbar-gutter:stable}
 
+#modal-pessoa{z-index:70;background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+#modal-pessoa .modal-in{max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+#modal-pessoa .painel-cab{flex-wrap:wrap;gap:12px;padding:16px 20px}
+#modal-pessoa .painel-corpo{overflow:auto;padding:8px 12px 16px}
 /* EDITAR ENCOMENDA (janela) */
 .form-e{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
 .form-e .inteiro{grid-column:1/-1}
@@ -1011,6 +1017,29 @@ aside.painel .painel-pe{padding-bottom:14px}
 .tit-novo{display:flex;gap:8px;margin-top:8px}
 .tit-novo .campo{flex:1}
 .tit-camp{color:var(--cor-tit,var(--c-equipe))!important}
+/* TOPO no azul do condomínio (o azul do cisne do logo) — pedido 2026-12-11 */
+:root{--cisne-azul:#1F3F9E;--cisne-azul2:#2A52C4;--cisne-azul-esc:#16307A}
+.topo{background:linear-gradient(100deg,var(--cisne-azul-esc) 0%,var(--cisne-azul) 45%,var(--cisne-azul2) 100%);border-bottom:0;box-shadow:0 2px 10px rgba(10,25,70,.25);position:relative;z-index:35}
+.topo .busca>i{color:rgba(255,255,255,.75)}
+.topo .busca input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff}
+.topo .busca input::placeholder{color:rgba(255,255,255,.7)}
+.topo .busca input:focus{background:rgba(255,255,255,.18);border-color:#fff}
+.topo>.chip-modo{color:#fff;border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.08)}
+.topo>.chip-modo:hover{border-color:#fff;color:#fff;background:rgba(255,255,255,.16)}
+.topo>.sino>.btn-ic{color:#fff}
+.topo>.sino>.btn-ic:hover{background:rgba(255,255,255,.14);color:#fff}
+.topo .sino .bolinha{background:#fff;color:var(--cisne-azul);font-weight:600}
+.topo .usuario>.eu{color:#fff}
+.topo .usuario>.eu .campeao,.topo .usuario>.eu .campeao i{color:#FFD86B}
+.topo .usuario>.avatar{background:#fff;color:var(--cisne-azul);border-color:#fff;font-weight:600}
+.topo .busca-res{color:var(--txt)}
+/* menu do lado: o cantinho do logo continua a faixa azul do topo */
+.casca:is([data-menu="esquerda"],[data-menu="direita"]) .menu{padding-top:0}
+.casca:is([data-menu="esquerda"],[data-menu="direita"]) .marca-cisne{margin:0 -12px 12px;padding:0 20px;height:60px;flex-shrink:0;border-bottom:0;background:linear-gradient(100deg,var(--cisne-azul-esc),var(--cisne-azul));box-shadow:0 2px 10px rgba(10,25,70,.25)}
+.casca[data-menu="direita"] .marca-cisne{background:linear-gradient(100deg,var(--cisne-azul2),var(--cisne-azul2))}
+.casca:is([data-menu="esquerda"],[data-menu="direita"]) .marca-cisne b{color:#fff}
+.casca:is([data-menu="esquerda"],[data-menu="direita"]) .marca-cisne small{color:rgba(255,255,255,.72)}
+.casca.recolhido .marca-cisne{padding:0;justify-content:center}
 /* tamanho da letra do funcionário */
 html[data-fonte="g"] .casca,html[data-fonte="g"] .modal-in,html[data-fonte="g"] aside.painel .painel-in,html[data-fonte="g"] .modos-in,html[data-fonte="g"] .toast{zoom:1.12}
 html[data-fonte="gg"] .casca,html[data-fonte="gg"] .modal-in,html[data-fonte="gg"] aside.painel .painel-in,html[data-fonte="gg"] .modos-in,html[data-fonte="gg"] .toast{zoom:1.25}
@@ -1350,6 +1379,7 @@ body.trancado{overflow:hidden}
 <div class="modos" id="modos"><div class="modos-in" id="modos-in"></div></div>
 <div class="modal" id="modal-scan"><div class="modal-in" id="modal-scan-in"></div></div>
 <div class="modal" id="modal-perfil"><div class="modal-in" id="modal-perfil-in"></div></div>
+<div class="modal" id="modal-pessoa"><div class="modal-in" id="modal-pessoa-in" style="width:min(1120px,95vw)"></div></div>
 <div class="modal" id="modal-edit"><div class="modal-in" id="modal-edit-in" style="width:min(600px,94vw)"></div></div>
 <div class="modal" id="modal-etq"><div class="modal-in" id="modal-etq-in" style="width:min(420px,94vw)"></div></div>
 
@@ -1521,9 +1551,25 @@ function pagHtml(total,pag,fn,nome='registros'){
 }
 const fatia=(l,pag)=>l.slice((pag-1)*POR_PAG,pag*POR_PAG);
 function awIrPag(n){awPag=n;renderAw();$('aw-lista').scrollTop=0;}
-function awLimpar(){$('aw-q').value='';awPessoa='';awPag=1;renderAw();$('aw-q').focus();}
-function awVerPessoa(nome){awPessoa=nome;awPag=1;if(!$('aw-q').value.trim())$('aw-q').value=nome;renderAw();$('aw-lista').scrollTop=0;}
-function awVoltar(){awPessoa='';awPag=1;renderAw();}
+function awLimpar(){$('aw-q').value='';awPag=1;renderAw();$('aw-q').focus();}
+// Clicou na pessoa → abre uma JANELA com tudo dela; a tela e a pesquisa continuam como estavam
+let awPagP=1;
+function awVerPessoa(nome){awPessoa=nome;awPagP=1;renderPessoa();$('modal-pessoa').classList.add('on');}
+function fecharPessoa(){$('modal-pessoa').classList.remove('on');awPessoa='';setTimeout(()=>$('aw-q').focus(),30);}
+function awIrPagP(n){awPagP=n;renderPessoa();}
+function renderPessoa(){
+  if(!awPessoa)return;
+  const m=MORADORES.find(x=>x.nome===awPessoa)||ENC.find(x=>x.nome===awPessoa)||{nome:awPessoa,lote:'',un:''};
+  const dela=ENC.filter(p=>p.nome===m.nome),lu=m.lote?ENC.filter(p=>p.nome!==m.nome&&p.lote===m.lote&&p.un===m.un):[];
+  const l=[...dela.sort((a,b)=>b.numero-a.numero),...lu.sort((a,b)=>b.numero-a.numero)];
+  if(awPagP>Math.ceil(l.length/POR_PAG))awPagP=1;
+  const ret=HIST.filter(p=>p.nome===m.nome).length,mk=marcaDe(m.nome);
+  $('modal-pessoa-in').innerHTML=`<div class="painel-cab">${avatarMor(m.nome)}<div style="min-width:0;flex:1"><div class="p-nome${mk?' marcado':''}" style="font-size:19px">${esc(m.nome)}</div>${mk?`<div class="motivo" style="font-size:12.5px"><i class="ti ti-alert-triangle"></i>${esc(mk)}</div>`:''}</div>
+      <div class="chips-m">${m.lote?`<span class="chip-m lu"><i class="ti ti-home"></i>Lote ${esc(m.lote)} · Un. ${esc(m.un)}</span>`:''}<span class="chip-m am"><i class="ti ti-clock"></i>${dela.length} aguardando</span><span class="chip-m vd"><i class="ti ti-check"></i>${ret} retirada${ret!==1?'s':''}</span></div>
+      ${dela.length?`<button class="btn verde" onclick="abrirPainel(${dela[0].numero})"><i class="ti ti-user-check"></i> Dar baixa${dela.length>1?` (${dela.length})`:''}</button>`:''}
+      <button class="btn-ic" onclick="fecharPessoa()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-corpo aw-wrap">${l.length?cabAw+fatia(l,awPagP).map((p,i)=>linhaAw(p,i,m.nome)).join('')+pagHtml(l.length,awPagP,'awIrPagP','encomendas'):`<div class="vazio-lista"><i class="ti ti-package-off"></i>Nada mais aguardando no nome de ${esc(m.nome.split(' ')[0])} nem no lote e unidade.</div>`}</div>`;
+}
 $('aw-q').addEventListener('input',()=>{awPessoa='';awPag=1;renderAw();});
 $('aw-q').addEventListener('keydown',e=>{if(e.key==='Enter'){const p=document.querySelector('#aw-lista .pessoa');if(p){e.preventDefault();p.click();}}else if(e.key==='Escape'&&$('aw-q').value){awLimpar();}});
 const erradas=()=>ENC.filter(p=>p.errada);
@@ -1542,32 +1588,21 @@ const cabAw=`<div class="aw aw-cab"><span>Nº</span><span>Morador</span><span cl
 function renderAw(){
   const bruto=$('aw-q').value.trim(),q=norm(bruto);
   $('aw-conta').textContent=ENC.length+' pendentes';
-  $('aw-limpa').style.display=bruto||awPessoa?'':'none';
+  $('aw-limpa').style.display=bruto?'':'none';
   const ne=erradas().length;
-  $('aw-dica').innerHTML=`<span>Digite e escolha a pessoa — aparecem todas as encomendas dela e do mesmo lote e unidade.</span>`+(ne||awSoErradas?`<button class="chip-erro${awSoErradas?' on':''}" onclick="awSoErradas=!awSoErradas;awPessoa='';awPag=1;renderAw()"><i class="ti ti-flag${awSoErradas?'-filled':''}"></i> Erradas <span class="mono">${ne}</span></button>`:'');
+  $('aw-dica').innerHTML=`<span>Digite o nome ou o lote e clique na pessoa — abre uma janela com as encomendas dela e do mesmo lote e unidade.</span>`+(ne||awSoErradas?`<button class="chip-erro${awSoErradas?' on':''}" onclick="awSoErradas=!awSoErradas;awPag=1;renderAw()"><i class="ti ti-flag${awSoErradas?'-filled':''}"></i> Erradas <span class="mono">${ne}</span></button>`:'');
   const L=$('aw-lista');
-  // 1) uma pessoa escolhida → tudo dela (nome) + mesmo lote e unidade
-  if(awPessoa){
-    const m=MORADORES.find(x=>x.nome===awPessoa)||ENC.find(x=>x.nome===awPessoa)||{nome:awPessoa,lote:'',un:''};
-    const dela=ENC.filter(p=>p.nome===m.nome),lu=m.lote?ENC.filter(p=>p.nome!==m.nome&&p.lote===m.lote&&p.un===m.un):[];
-    const l=[...dela.sort((a,b)=>b.numero-a.numero),...lu.sort((a,b)=>b.numero-a.numero)];
-    const ret=HIST.filter(p=>p.nome===m.nome).length,mk=marcaDe(m.nome);
-    L.innerHTML=`<button class="link-volta" onclick="awVoltar()"><i class="ti ti-arrow-left"></i> voltar ${bruto?'à pesquisa':'à lista'}</button>
-      <div class="mor-topo">${avatarMor(m.nome)}<div style="min-width:0;flex:1"><div class="p-nome${mk?' marcado':''}">${esc(m.nome)}</div>${mk?`<div class="motivo" style="font-size:12.5px"><i class="ti ti-alert-triangle"></i>${esc(mk)}</div>`:''}</div>
-        <div class="chips-m">${m.lote?`<span class="chip-m lu"><i class="ti ti-home"></i>Lote ${esc(m.lote)} · Un. ${esc(m.un)}</span>`:''}<span class="chip-m am"><i class="ti ti-clock"></i>${dela.length} aguardando</span><span class="chip-m vd"><i class="ti ti-check"></i>${ret} retirada${ret!==1?'s':''}</span></div>
-        ${dela.length?`<button class="btn verde" onclick="abrirPainel(${dela[0].numero})"><i class="ti ti-user-check"></i> Dar baixa${dela.length>1?` (${dela.length})`:''}</button>`:''}</div>`+
-      (l.length?cabAw+fatia(l,awPag).map((p,i)=>linhaAw(p,i,m.nome)).join('')+pagHtml(l.length,awPag,'awIrPag','encomendas'):`<div class="vazio-lista"><i class="ti ti-package-off"></i>Nada aguardando no nome de ${esc(m.nome.split(' ')[0])} nem no lote e unidade.</div>`);
-    return;
-  }
-  // 2) pesquisando → as pessoas que batem (quem tem encomenda primeiro) + encomenda pelo nº/rastreio
+  if($('modal-pessoa').classList.contains('on'))renderPessoa();
+  // 2) pesquisando → SÓ as pessoas que têm encomenda aguardando (nome ou lote) + encomenda pelo nº/rastreio
   if(q&&!awSoErradas){
     const pend=n=>ENC.filter(p=>p.nome===n).length;
-    const pes=MORADORES.filter(x=>casaMor(x,bruto)).sort((a,b)=>(pend(b.nome)>0)-(pend(a.nome)>0)||a.nome.localeCompare(b.nome,'pt-BR'));
+    const nomes=[...new Set(ENC.map(p=>p.nome))];
+    const pes=nomes.map(n=>MORADORES.find(x=>x.nome===n)||(({nome,lote,un})=>({nome,lote,un}))(ENC.find(p=>p.nome===n))).filter(x=>casaMor(x,bruto)).sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
     const mm=q.match(LU_RE),porNum=mm&&mm[2]===undefined?ENC.filter(p=>String(p.numero)===mm[1]||(mm[1].length>=5&&norm(p.rastreio).includes(mm[1]))):(q.length>=5?ENC.filter(p=>norm(p.rastreio).includes(q)):[]);
     L.innerHTML=(porNum.length?`<div class="sec-t"><i class="ti ti-package"></i> Encomenda com esse número</div>`+cabAw+porNum.map((p,i)=>linhaAw(p,i)).join(''):'')+
       `<div class="sec-t"><i class="ti ti-users"></i> Pessoas <span class="mono">${pes.length}</span></div>`+
-      (pes.length?`<div class="pessoas">${fatia(pes,awPag).map((x,i)=>{const n=pend(x.nome);return`<button class="pessoa" style="animation-delay:${Math.min(i,12)*18}ms" onclick="awVerPessoa('${esc(x.nome)}')">${avatarMor(x.nome)}<span class="pn"><b class="${x.marca?'marcado':''}">${esc(x.nome)}</b><small>Lote ${esc(x.lote)} · Un. ${esc(x.un)}</small></span><span class="qt-aw${n?'':' zero'}">${n?n+' aguardando':'nada'}</span></button>`;}).join('')}</div>`+pagHtml(pes.length,awPag,'awIrPag','pessoas')
-        :`<div class="vazio-lista"><i class="ti ti-user-off"></i>Ninguém com esse nome ou lote.</div>`);
+      (pes.length?`<div class="pessoas">${fatia(pes,awPag).map((x,i)=>{const n=pend(x.nome);return`<button class="pessoa" style="animation-delay:${Math.min(i,12)*18}ms" onclick="awVerPessoa('${esc(x.nome)}')">${avatarMor(x.nome)}<span class="pn"><b class="${x.marca?'marcado':''}">${esc(x.nome)}</b><small>Lote ${esc(x.lote)} · Un. ${esc(x.un)}</small></span><span class="qt-aw">${n} aguardando</span></button>`;}).join('')}</div>`+pagHtml(pes.length,awPag,'awIrPag','pessoas')
+        :`<div class="vazio-lista"><i class="ti ti-user-off"></i>Ninguém com encomenda aguardando com esse nome ou lote.</div>`);
     return;
   }
   // 3) sem busca → todas as pendentes (ou só as erradas), 20 por página
@@ -1667,7 +1702,7 @@ function abrirDetalhes(numero){
       <div style="margin-top:14px"><span class="local-g" style="font-size:19px;padding:9px 16px"><i class="ti ti-map-pin"></i>${esc(p.local)}${p.qtd>1?` <small>${p.qtd} volumes</small>`:''}</span></div>
       <div class="dados">
         <div><small>Local</small><span class="mono">${esc(p.local)}</span></div>
-        <div><small>Transportadora</small><span style="display:flex;gap:6px;align-items:center"><span class="ponto" style="background:${TRANSP[p.empresa]}"></span>${esc(p.empresa)}</span></div>
+        <div><small>Transportadora</small><span style="display:flex;gap:6px;align-items:center">${esc(p.empresa)}</span></div>
         <div><small>Cores · tamanho</small><span style="display:flex;gap:6px;align-items:center">${p.cores.map(c=>`<span class="ponto" style="background:${CORES[c]};outline:1px solid var(--borda-campo)"></span>`).join('')} ${esc(p.tam)}</span></div>
         <div><small>Volumes</small><span class="mono">${p.qtd}</span></div>
         <div style="grid-column:1/-1"><small>Cadastrado por</small><span>${nomeFunc(FUNCS[p.numero%3])}</span></div>
@@ -1872,7 +1907,7 @@ function abrirComboTransp(){
 function fecharComboTransp(){$('c-transp').classList.remove('on');$('c-transp-q').setAttribute('aria-expanded','false');}
 function pegarTransp(t){
   if(t.startsWith('Outra: ')){t=t.slice(7).trim();if(!t)return;TRANSP[t]=TRANSP[t]||'#607D8B';}
-  C.transp=t;$('c-transp-q').value=t;if(transpFixada())localStorage.setItem('previa_fix_cad_t',t);$('c-transp-ponto').style.background=TRANSP[t]||'#607D8B';
+  C.transp=t;$('c-transp-q').value=t;if(transpFixada())localStorage.setItem('previa_fix_cad_t',t);$('c-transp-ponto').style.background='var(--c-cad)';
   fecharComboTransp();atualizarResumo();avancar('b-transp');
 }
 function limparTransp(){C.transp='';$('c-transp-q').value='';$('c-transp-ponto').style.background='';}
@@ -2131,7 +2166,8 @@ function painelFechar(id){$('p-'+id).classList.add('fechado');}
 const cabP=(id,esq)=>`<div class="painel-cab">${esq}<div class="espaco"></div><button class="btn-ic" onclick="painelFechar('${id}');(RENDER['${id}']||(()=>{}))()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>`;
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('p-'+telaAtual);if(p&&!p.classList.contains('fechado')){painelFechar(telaAtual);(RENDER[telaAtual]||(()=>{}))();}if($('modal-perfil').classList.contains('on'))$('modal-perfil').classList.remove('on');});
 const abasHtml=(itens,atual,fn)=>itens.map(([v,n,c])=>`<button class="aba${atual===v?' on':''}" onclick="${fn}('${v}')">${n}${c!=null?` <span class="mono">${c}</span>`:''}</button>`).join('');
-const pontoT=e=>`<span class="ponto" style="background:${TRANSP[e]||'#607D8B'}"></span>`;
+// 2026-12-11: sem a bolinha colorida de cada transportadora (menos cores misturadas na tela)
+const pontoT=e=>'';
 
 // ── CASAR ENCOMENDAS ────────────────────────────────────────────────────
 let csAba='casar',csSel=null;
@@ -2285,7 +2321,7 @@ function renderDash(){
 RENDER.dashboard=renderDash;
 
 // ── OBSERVAÇÕES ──────────────────────────────────────────────────────────
-const TIPOS_OBS={resolver:['Resolver','ti-tool','var(--ambar)'],perdida:['Perdida','ti-package-off','#F87171'],urgente:['Urgente','ti-alert-triangle','#B9A6F8'],encomenda:['Encomenda','ti-package','#38BDF8'],info:['Informação','ti-info-circle','#4A9EE8']};
+const TIPOS_OBS={resolver:['Resolver','ti-tool','#6FA8FF'],perdida:['Perdida','ti-package-off','#3E7BE0'],urgente:['Urgente','ti-alert-triangle','var(--c-erro)'],encomenda:['Encomenda','ti-package','#5CC0F2'],info:['Informação','ti-info-circle','#8FA3BF']};
 let OBS=[
   {id:8,tipo:'urgente',txt:'Morador do lote 17 un. 1 (Hélio) se mudou. Não receber nada no nome dele até a administração confirmar o novo endereço.',quem:'rogerio',em:agora-50*MIN},
   {id:7,tipo:'perdida',txt:'#1209 da Shopee (Beatriz Moura) não está em E4. Alguém viu? Caixa pequena laranja.',quem:'juliana',em:agora-3*60*MIN,coment:[{quem:'marcos',txt:'Olhei E3 e E5, não está.',em:agora-2*60*MIN},{quem:'carla',txt:'Vou ver na bancada quando chegar.',em:agora-90*MIN}]},
@@ -2816,6 +2852,8 @@ function abrirEtiqueta(numero){
 function reimprimir(numero){ETIQ.unshift({numero,em:Date.now(),quem:EU,tipo:'reimpressão'});$('modal-etq').classList.remove('on');toast(`Etiqueta da #${numero} enviada pra impressora (na prévia não imprime).`);if(telaAtual==='etiquetas')renderEtiquetas();}
 
 // janelas novas fecham no Esc e clicando fora
+$('modal-pessoa').addEventListener('mousedown',e=>{if(e.target.id==='modal-pessoa')fecharPessoa();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal-pessoa').classList.contains('on')&&$('painel').classList.contains('fechado')&&!$('modal-edit').classList.contains('on')&&!$('modal-etq').classList.contains('on'))fecharPessoa();},true); // "true": confere antes da janela de baixa fechar — Esc fecha só a de cima
 ['modal-edit','modal-etq'].forEach(id=>$(id).addEventListener('mousedown',e=>{if(e.target.id===id)e.target.classList.remove('on');}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('modal-edit').classList.remove('on');$('modal-etq').classList.remove('on');}});
 
