@@ -1087,6 +1087,30 @@ aside.painel .painel-pe{padding-bottom:14px}
 #modal-etqh .painel-corpo>.lg{border-radius:0;border:0;border-bottom:1px solid var(--linha);margin:0}
 #modal-etqh .painel-corpo>.cab-l{position:sticky;top:0;z-index:2;background:var(--elev);border-bottom:1px solid var(--borda)}
 #modal-etqh .painel-corpo>.pag{padding:12px 16px 4px}
+/* 2026-12-11: baixa com todas as encomendas numa lista só */
+.juntas.todas{padding:4px;background:var(--sup)}
+.juntas.todas label{border-bottom:1px solid var(--linha);border-radius:0;padding:10px 8px}
+.juntas.todas label:last-child{border-bottom:0}
+.juntas.todas label:has(.junta:checked){background:var(--azul-fundo)}
+.juntas.todas label.errada .j-num{color:var(--c-erro)}
+.juntas .j-num{min-width:56px;color:var(--azul)}
+.juntas .j-info{display:flex;flex-direction:column;min-width:0;flex:1}
+.juntas .j-info b{font-weight:500;font-size:13.5px}
+.juntas .j-info small{font-size:11.5px;color:var(--txt3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.juntas .j-loc{font-size:13.5px;padding:4px 9px;flex-shrink:0}
+.juntas .j-grupo{font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--txt3);padding:12px 8px 4px;border-top:1px solid var(--borda)}
+/* lista de moradores não pode ser cortada pela caixa do bloco */
+.bloco{overflow:visible}
+.bloco>.bloco-tit{border-radius:13px 13px 0 0}
+.bloco.fechado>.bloco-tit{border-radius:13px}
+/* campo do morador com a mesma cara da transportadora */
+.combo-m{max-width:560px}
+.combo-m .campo{padding:0 36px 0 36px}
+.combo-m .combo-lupa{position:absolute;left:12px;top:12px;color:var(--txt3);font-size:16px;pointer-events:none}
+.combo-m .combo-seta{top:12px}
+.combo-m .auto-res{background:var(--elev);border:1px solid var(--borda);border-radius:12px;padding:4px;z-index:40;max-height:300px;overflow:auto;box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.combo-m .auto-res.on~.combo-seta,.combo-m:has(.auto-res.on) .combo-seta{transform:rotate(180deg)}
+.combo-m .auto-res .r{padding:8px 10px;font-size:14px;align-items:center}
 /* tamanho da letra do funcionário */
 html[data-fonte="g"] .casca,html[data-fonte="g"] .modal-in,html[data-fonte="g"] aside.painel .painel-in,html[data-fonte="g"] .modos-in,html[data-fonte="g"] .toast{zoom:1.12}
 html[data-fonte="gg"] .casca,html[data-fonte="gg"] .modal-in,html[data-fonte="gg"] aside.painel .painel-in,html[data-fonte="gg"] .modos-in,html[data-fonte="gg"] .toast{zoom:1.25}
@@ -1198,7 +1222,8 @@ body.trancado{overflow:hidden}
 
             <div class="bloco" id="b-morador">
               <div class="bloco-tit"><span class="n">1</span> Morador <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i></div>
-              <div class="auto">
+              <div class="auto combo-m">
+                <i class="ti ti-search combo-lupa"></i><i class="ti ti-chevron-down combo-seta"></i>
                 <input class="campo" id="c-nome" autocomplete="off" placeholder="Nome do morador, ou lote e unidade (ex.: 12 3)"/>
                 <div class="auto-res" id="c-auto"></div>
                 <input type="hidden" id="c-lote"/><input type="hidden" id="c-un"/>
@@ -1209,7 +1234,6 @@ body.trancado{overflow:hidden}
 
             <div class="bloco" id="b-local">
               <div class="bloco-tit"><span class="n">2</span> Onde vai ficar <span class="resumo-bloco"></span><i class="ti ti-circle-check ok"></i><i class="ti ti-chevron-down seta"></i></div>
-              <div id="c-local-ant"></div>
               <div class="secoes" id="c-locais"></div>
             </div>
 
@@ -1599,7 +1623,12 @@ function awIrPag(n){awPag=n;renderAw();$('aw-lista').scrollTop=0;}
 function awLimpar(){$('aw-q').value='';awPag=1;renderAw();$('aw-q').focus();}
 // Clicou na pessoa → abre uma JANELA com tudo dela; a tela e a pesquisa continuam como estavam
 let awPagP=1;
-function awVerPessoa(nome){awPessoa=nome;awPagP=1;renderPessoa();$('modal-pessoa').classList.add('on');}
+function awVerPessoa(nome){
+  // 2026-12-11: abre direto a janela de baixa, com TODAS as encomendas da pessoa juntas
+  const l=ENC.filter(p=>p.nome===nome).sort((a,b)=>b.numero-a.numero);
+  if(!l.length){toast('Nada aguardando no nome de '+nome.split(' ')[0]+'.');return;}
+  abrirPainel(l[0].numero);
+}
 function fecharPessoa(){$('modal-pessoa').classList.remove('on');awPessoa='';setTimeout(()=>$('aw-q').focus(),30);}
 function awIrPagP(n){awPagP=n;renderPessoa();}
 function renderPessoa(){
@@ -1682,29 +1711,32 @@ function nomeFunc(login,rico=false,extra=''){
 function abrirPainel(numero){
   const p=ENC.find(x=>x.numero===numero);if(!p)return;selNum=numero;renderAwLista();
   const mk=marcaDe(p.nome);const m=MORADORES.find(x=>x.nome===p.nome);
-  const outras=ENC.filter(x=>x.nome===p.nome&&x.numero!==numero);
+  const outras=ENC.filter(x=>x.nome===p.nome&&x.numero!==numero).sort((a,b)=>b.numero-a.numero);
+  const todasDela=[p,...outras],doLU=ENC.filter(x=>x.nome!==p.nome&&x.lote===p.lote&&x.un===p.un).sort((a,b)=>b.numero-a.numero);
+  const linhaJ=(o,marc)=>`<label${o.errada?' class="errada"':''}><input type="checkbox" class="junta" value="${o.numero}"${marc?' checked':''}/><span class="mono j-num">#${o.numero}${obsIc(o)}</span><span class="j-info"><b>${esc(o.empresa)}</b><small>${marc?'':esc(o.nome)+' · '}chegou ${ha(o.em)} atrás${o.qtd>1?' · '+o.qtd+' vol.':''}</small></span><span class="local-g j-loc"><i class="ti ti-map-pin"></i>${esc(o.local)}</span></label>`;
   $('painel-in').innerHTML=`
-    <div class="painel-cab"><span class="num mono">#${p.numero}${obsIc(p)}</span><span style="color:var(--txt3);font-size:13px">aguardando há ${ha(p.em)}</span><div class="espaco"></div><button class="btn-ic" onclick="fecharPainel()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-cab"><span class="num mono">${todasDela.length>1?todasDela.length+' encomendas':'#'+p.numero+obsIc(p)}</span><span style="color:var(--txt3);font-size:13px">${todasDela.length>1?'a mais antiga há '+ha(Math.min(...todasDela.map(x=>x.em))):'aguardando há '+ha(p.em)}</span><div class="espaco"></div><button class="btn-ic" onclick="fecharPainel()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
     <div class="painel-corpo">
       <div class="p-nome${mk?' marcado':''}">${esc(p.nome)}</div>
       <div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div>
       ${mk?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(mk)}</span></div>`:''}
       ${p.obs?`<div class="obs-enc">${obsIc(p)}<span>${esc(p.obs)}</span></div>`:''}
-      ${outras.length?`<div class="rot">Outras encomendas de ${esc(p.nome.split(' ')[0])} — entregar junto?</div>
-        <div class="juntas">${outras.map(o=>`<label><input type="checkbox" class="junta" value="${o.numero}" checked/><span class="mono">#${o.numero}${obsIc(o)}</span> ${esc(o.empresa)} <span class="local" style="margin-left:auto">${esc(o.local)}</span></label>`).join('')}</div>`:''}
+      <div class="rot"><span>Encomendas de ${esc(p.nome.split(' ')[0])}</span><small class="rot-dir">${todasDela.length} aguardando · desmarque a que não vai agora</small></div>
+      <div class="juntas todas">${todasDela.map(o=>linhaJ(o,true)).join('')}
+        ${doLU.length?`<div class="j-grupo">Mesmo lote e unidade — entregar junto?</div>${doLU.map(o=>linhaJ(o,false)).join('')}`:''}</div>
       <div class="rot"><span>Quem está retirando</span><small class="rot-dir">moradores do lote ${esc(p.lote)}</small></div>
       ${listaRetira(p)}
       <div class="rot">CPF de quem está retirando</div>
       <input class="campo mono" id="p-cpf" placeholder="000.000.000-00" maxlength="14" oninput="mascaraCPF(this)"/>
     </div>
     <div class="painel-pe">
-      <button class="btn verde" style="flex:1" onclick="darBaixa(${p.numero})"><i class="ti ti-user-check"></i> <span>Dar baixa${outras.length?` (<span id="qtd-baixa">${outras.length+1}</span>)`:''}</span></button>
+      <button class="btn verde" style="flex:1" onclick="darBaixa(${p.numero})"><i class="ti ti-user-check"></i> <span>Dar baixa (<span id="qtd-baixa">${todasDela.length}</span>)</span></button>
       ${m&&m.tel?`<button class="btn" title="Avisar no WhatsApp" onclick="toast('Abriria o WhatsApp de ${esc(p.nome.split(' ')[0])} com a mensagem pronta.')"><i class="ti ti-brand-whatsapp"></i></button>`:''}
       <div class="mais"><button class="btn" onclick="event.stopPropagation();this.nextElementSibling.classList.toggle('on')" title="Mais ações"><i class="ti ti-dots"></i></button>
         <div class="mais-pop"><button onclick="abrirEditar(${p.numero})"><i class="ti ti-pencil"></i> Editar encomenda</button><button onclick="abrirEtiqueta(${p.numero})"><i class="ti ti-printer"></i> Reimprimir etiqueta</button><button onclick="abrirDetalhes(${p.numero});pedirErrada(${p.numero})"><i class="ti ti-flag"></i> Marcar como errada</button><button onclick="fecharPainel();awVerPessoa('${esc(p.nome)}')"><i class="ti ti-history"></i> Todas do morador</button><button class="perigo" onclick="excluirEnc(${p.numero})"><i class="ti ti-trash"></i> Excluir</button></div></div>
     </div>`;
   $('painel').classList.remove('fechado');
-  document.querySelectorAll('.junta').forEach(c=>c.onchange=()=>{const q=$('qtd-baixa');if(q)q.textContent=1+document.querySelectorAll('.junta:checked').length;});
+  document.querySelectorAll('.junta').forEach(c=>c.onchange=()=>{const q=$('qtd-baixa');if(q)q.textContent=document.querySelectorAll('.junta:checked').length;});
   retira=null;
   $('p-retira').onclick=e=>{const b=e.target.closest('.ret-op');if(!b)return;
     retira=b.dataset.n;$('p-retira').classList.remove('erro');
@@ -1779,9 +1811,9 @@ function darBaixa(numero){
   if(!nomeRet){$('p-retira-outra').style.borderColor='var(--marca)';$('p-retira-outra').focus();toast('Escreva o nome de quem está retirando.');return;}
   const mRet=MORADORES.find(m=>m.nome===nomeRet);
   if($('p-cpf').value.replace(/\D/g,'').length<11){$('p-cpf').style.borderColor='var(--marca)';$('p-cpf').focus();toast('Falta o CPF de quem está retirando.');return;}
-  const juntas=[...document.querySelectorAll('.junta:checked')].map(c=>+c.value);
-  const todas=[numero,...juntas];const cpf=$('p-cpf').value.replace(/\D/g,'').slice(3,9).replace(/(\d{3})(\d{3})/,'$1.$2');ENC.filter(p=>todas.includes(p.numero)).forEach(p=>HIST.unshift({...p,saiu:Date.now(),entregou:EU,cpf,retirou:nomeRet,retirouUn:mRet?mRet.un:''}));ENC=ENC.filter(p=>!todas.includes(p.numero));montarMenu();
-  fecharPainel();renderAw();toast(todas.length>1?`${todas.length} encomendas entregues.`:`Encomenda #${numero} entregue.`);
+  const todas=[...document.querySelectorAll('.junta:checked')].map(c=>+c.value);
+  if(!todas.length){toast('Marque pelo menos uma encomenda.');return;}const cpf=$('p-cpf').value.replace(/\D/g,'').slice(3,9).replace(/(\d{3})(\d{3})/,'$1.$2');ENC.filter(p=>todas.includes(p.numero)).forEach(p=>HIST.unshift({...p,saiu:Date.now(),entregou:EU,cpf,retirou:nomeRet,retirouUn:mRet?mRet.un:''}));ENC=ENC.filter(p=>!todas.includes(p.numero));montarMenu();
+  fecharPainel();renderAw();toast(todas.length>1?`${todas.length} encomendas entregues.`:`Encomenda #${todas[0]} entregue.`);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('painel').classList.contains('fechado'))fecharPainel();});
 
@@ -2894,7 +2926,7 @@ function localAnterior(){
   const p=(n&&(ENC.find(x=>x.numero===n)||HIST.find(x=>x.numero===n)))||ENC.slice().sort((a,b)=>b.numero-a.numero)[0];
   return p||null;
 }
-function pintarLocalAnt(){
+function pintarLocalAnt(){return; // 2026-12-11: "Local anterior" retirado a pedido
   const box=$('c-local-ant');if(!box)return;const p=localAnterior();
   document.querySelectorAll('#c-locais .op').forEach(b=>b.classList.toggle('ant',!!p&&b.dataset.v===p.local));
   if(!p){box.innerHTML='';return;}
