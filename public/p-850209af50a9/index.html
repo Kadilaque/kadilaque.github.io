@@ -449,6 +449,18 @@ textarea.campo{height:auto;padding:10px 12px;resize:vertical}
 .ret-outra{color:var(--txt2);border-top:1px solid var(--linha);border-radius:0 0 8px 8px;margin-top:2px}
 .ret-outra i{font-size:16px;width:16px;text-align:center}
 #p-retira-outra{margin:4px 0 4px;width:calc(100% - 0px)}
+.perigo-btn:hover{color:var(--marca);border-color:var(--marca)}
+.perigo-cheio{background:var(--marca);border-color:var(--marca);color:#fff}
+.apagar-box{margin-top:18px;padding:12px;border:1px solid var(--marca);border-radius:12px}
+.ls-add{display:flex;gap:8px;margin-top:10px}
+.ls-add .campo{flex:1;min-width:0}
+.ls-add select.campo{flex:0 0 150px}
+.ls-lista{border:1px solid var(--borda);border-radius:12px;padding:4px;max-height:240px;overflow:auto}
+.ls-lin{display:flex;align-items:center;gap:10px;padding:6px 6px 6px 10px;border-radius:8px;font-size:14px}
+.ls-lin:hover{background:var(--hover)}
+.ls-nome{flex:1;min-width:0}
+.ls-lin .transp{font-size:12px;color:var(--txt3)}
+#modal-scan .modal-in{width:min(520px,92vw)}
 .rot-dir{margin-left:auto;font-size:11px;color:var(--txt4);text-transform:none;letter-spacing:0}
 .link-peq{font-size:12px;color:var(--txt3)}
 .link-peq:hover{color:var(--txt)}
@@ -852,6 +864,12 @@ body.trancado{overflow:hidden}
             <button data-v="escuro"><i class="ti ti-moon"></i>Escuro</button>
             <button data-v="claro"><i class="ti ti-sun"></i>Claro</button>
           </div>
+          <div class="pop-rotulo">Ver a prévia como <small style="text-transform:none;letter-spacing:0;color:var(--txt4)">(só na prévia)</small></div>
+          <div class="seg" id="seg-papel">
+            <button data-p="admin"><i class="ti ti-shield-check"></i>Admin</button>
+            <button data-p="funcionario"><i class="ti ti-user"></i>Funcionário</button>
+            <button data-p="scanner"><i class="ti ti-scan"></i>Scanner</button>
+          </div>
           <hr/>
           <button class="linha-acao" onclick="abrirPerfil()"><i class="ti ti-user"></i> Meu perfil</button><button class="linha-acao" onclick="$('pop').classList.remove('on');abrirModos()"><i class="ti ti-switch-horizontal"></i> Trocar modo</button>
           <button class="linha-acao" onclick="toast('Na versão real, isto volta pro visual antigo na hora.')"><i class="ti ti-arrow-back-up"></i> Voltar ao visual antigo</button>
@@ -1078,8 +1096,8 @@ body.trancado{overflow:hidden}
         <div class="scan">
           <div class="scan-esq">
             <div class="cab" style="padding-left:0"><h1>Scanner</h1><span class="conta" id="sc-conta"></span></div>
-            <div class="passo-s"><div class="bloco-tit"><span class="n">1</span> Transportadora <span style="color:var(--txt4);font-size:12px">pode ser mais de uma</span><button class="link-peq" style="margin-left:auto" onclick="irPara('config')"><i class="ti ti-pencil"></i> editar lista</button></div><div class="ops-livres" id="sc-transp"></div></div>
-            <div class="passo-s"><div class="bloco-tit"><span class="n">2</span> Entregador <span style="color:var(--txt4);font-size:12px">opcional</span><button class="link-peq" style="margin-left:auto" onclick="toast('Na versão real, abre o cadastro de entregador (nome, contato, transportadora).')"><i class="ti ti-user-plus"></i> cadastrar</button></div><div class="ops-livres" id="sc-ent"></div></div>
+            <div class="passo-s"><div class="bloco-tit"><span class="n">1</span> Transportadora <span style="color:var(--txt4);font-size:12px">pode ser mais de uma</span><button class="link-peq so-listas-scan" style="margin-left:auto" onclick="abrirListasScan('transp')"><i class="ti ti-pencil"></i> editar lista</button></div><div class="ops-livres" id="sc-transp"></div></div>
+            <div class="passo-s"><div class="bloco-tit"><span class="n">2</span> Entregador <span style="color:var(--txt4);font-size:12px">opcional</span><button class="link-peq so-listas-scan" style="margin-left:auto" onclick="abrirListasScan('ent')"><i class="ti ti-user-plus"></i> entregadores</button></div><div class="ops-livres" id="sc-ent"></div></div>
             <div class="passo-s"><div class="bloco-tit"><span class="n">3</span> Bipe o código</div>
               <div id="sc-trava" class="scan-trava"><i class="ti ti-arrow-up"></i> Escolha a transportadora primeiro</div>
               <div id="sc-bip" style="display:none">
@@ -1109,6 +1127,7 @@ body.trancado{overflow:hidden}
 
 <div class="toast" id="toast"><i class="ti ti-circle-check"></i><span></span></div>
 <div class="modos" id="modos"><div class="modos-in" id="modos-in"></div></div>
+<div class="modal" id="modal-scan"><div class="modal-in" id="modal-scan-in"></div></div>
 <div class="modal" id="modal-perfil"><div class="modal-in" id="modal-perfil-in"></div></div>
 
 <script>
@@ -2008,6 +2027,21 @@ RENDER.casar=renderCasar;
 
 // ── HISTÓRICO & BUSCA ───────────────────────────────────────────────────
 let hStatus='',hPer='30',hPag=1,hSel=null;
+let LOG_EXTRA=[];
+function pedirApagarHist(numero){
+  if(!ehAdmin())return;const c=$('p-historico-in').querySelector('.painel-corpo');if(c.querySelector('.apagar-box'))return;
+  c.insertAdjacentHTML('beforeend',`<div class="apagar-box"><div style="display:flex;gap:8px;align-items:center;color:var(--marca);font-size:13px"><i class="ti ti-alert-triangle"></i><b style="font-weight:500">Apagar a #${numero} do histórico?</b></div>
+    <div style="font-size:12px;color:var(--txt3);margin:4px 0 8px">Some de todas as listas e não dá pra desfazer. Fica registrado em Funcionários → Atividade quem apagou e por quê.</div>
+    <input class="campo" id="ap-motivo" placeholder="Motivo (ex.: encomenda localizada, não estava mais lá)" onkeydown="if(event.key==='Enter')apagarHist(${numero})"/>
+    <div style="display:flex;gap:8px;margin-top:8px"><button class="btn perigo-cheio" onclick="apagarHist(${numero})"><i class="ti ti-trash"></i> Apagar</button><button class="btn" onclick="this.closest('.apagar-box').remove()">Cancelar</button></div></div>`);
+  c.scrollTop=c.scrollHeight;setTimeout(()=>$('ap-motivo').focus(),50);
+}
+function apagarHist(numero){
+  if(!ehAdmin())return;const mot=$('ap-motivo').value.trim();if(!mot){$('ap-motivo').style.borderColor='var(--marca)';$('ap-motivo').focus();toast('Escreva o motivo.');return;}
+  const p=todasEnc().find(x=>x.numero===numero);ENC=ENC.filter(x=>x.numero!==numero);HIST=HIST.filter(x=>x.numero!==numero);
+  LOG_EXTRA.unshift({t:agora,q:EU,a:'edit',x:`apagou a <span class="mono">#${numero}</span> (${esc(p?p.nome:'')}) do histórico — motivo: ${esc(mot)}`});
+  painelFechar('historico');renderHist();montarMenu();toast('#'+numero+' apagada do histórico.');
+}
 function todasEnc(){return[...ENC.map(p=>({...p,status:'pendente'})),...HIST.map(p=>({...p,status:'retirado'}))].sort((a,b)=>b.numero-a.numero);}
 function setHStatus(v){hStatus=v;hPag=1;renderHist();}
 function setHPer(v){hPer=v;hPag=1;$('h-de').value='';$('h-ate').value='';renderHist();}
@@ -2056,7 +2090,7 @@ function abrirHist(numero){
     </div>
     <div class="painel-pe">${ret?`<button class="btn" style="flex:1" onclick="toast('Na versão real, gera o comprovante de retirada em PDF.')"><i class="ti ti-file-certificate"></i> Comprovante</button>`:`<button class="btn pri" onclick="irPara('aguardando');abrirPainel(${p.numero})"><i class="ti ti-user-check"></i> Ir pra baixa</button>`}
       <button class="btn" title="Ver todas desse morador" onclick="$('h-q').value='${esc(p.nome)}';hPer='';hPag=1;renderHist()"><i class="ti ti-user-search"></i></button>
-      <button class="btn" title="Reimprimir etiqueta" onclick="toast('Reimprimiria a etiqueta da #${p.numero}.')"><i class="ti ti-printer"></i></button></div>`);
+      <button class="btn" title="Reimprimir etiqueta" onclick="toast('Reimprimiria a etiqueta da #${p.numero}.')"><i class="ti ti-printer"></i></button>${ehAdmin()?`<button class="btn perigo-btn" title="Apagar do histórico (só administrador)" onclick="pedirApagarHist(${p.numero})"><i class="ti ti-trash"></i></button>`:''}</div>`);
 }
 RENDER.historico=renderHist;
 
@@ -2194,6 +2228,7 @@ function gerarLog(){
   HIST.forEach(p=>{L.push({t:p.em,q:p.por,a:'cad',x:`cadastrou a <span class="mono">#${p.numero}</span> pra ${esc(p.nome)} em ${esc(p.local)}`});L.push({t:p.saiu,q:p.entregou,a:'baixa',x:`deu baixa na <span class="mono">#${p.numero}</span> de ${esc(p.nome)}`});});
   CASADAS.forEach(c=>L.push({t:c.em,q:c.quem,a:'casar',x:`casou ${c.nums.map(n=>`<span class="mono">#${n}</span>`).join(' + ')} de ${esc(c.nome)} em ${esc(c.local)}`}));
   [[2,'rogerio','editou o WhatsApp de Camila Barros'],[7,'carla','trocou o local da <span class="mono">#1150</span> de E3 pra E2'],[30,'rogerio','excluiu a <span class="mono">#1101</span> (cadastrada em dobro)'],[52,'carla','adicionou o local A8 em Seção A'],[80,'rogerio','cadastrou a funcionária Sabrina Costa']].forEach(([h,q,x])=>L.push({t:agora-h*60*MIN,q,a:'edit',x}));
+  L.push(...LOG_EXTRA);
   return L.filter(e=>e.t<=agora).sort((a,b)=>b.t-a.t);
 }
 const LOG_IC={cad:'ti-package-import',baixa:'ti-user-check',casar:'ti-link',edit:'ti-pencil'};
@@ -2261,8 +2296,38 @@ function tirarLocal(gi,li){const[g,ls]=LOCAIS[gi],l=ls[li];ls.splice(li,1);if(!l
 RENDER.config=renderCfg;
 
 // ── SCANNER ──────────────────────────────────────────────────────────────
-const ENTREGADORES=[['Wellington','Mercado Livre'],['Josué','Shopee'],['Marcelo','Correios'],['Kaique','Amazon'],['Rodrigo','Jadlog'],['Alan','Mercado Livre'],['Fábio','Loggi']];
+let ENTREGADORES=[['Wellington','Mercado Livre'],['Josué','Shopee'],['Marcelo','Correios'],['Kaique','Amazon'],['Rodrigo','Jadlog'],['Alan','Mercado Livre'],['Fábio','Loggi']];
 let BIPADOS=[];
+// Janela "Listas do Scanner": transportadoras que aparecem no passo 1 + entregadores.
+// Pode: administrador e Leitora (Scanner). O resto de Configurações continua só do admin.
+function abrirListasScan(foco){
+  if(!mexeListasScanner()){toast('Só administrador ou Leitora do Scanner mexe nessas listas.');return;}
+  const tr=CFG_T.slice().sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $('modal-scan-in').innerHTML=`<div class="painel-cab"><i class="ti ti-scan" style="color:var(--azul)"></i><span style="font-size:14px">Listas do Scanner</span><div class="espaco"></div><button class="btn-ic" onclick="$('modal-scan').classList.remove('on')" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
+    <div class="painel-corpo">
+      <div class="rot" id="ls-transp">Transportadoras no passo 1 <small class="rot-dir">clique pra mostrar ou esconder</small></div>
+      <div class="ops-livres">${tr.map(t=>`<button class="cor-op${SCAN_T.has(t)?' on':''}" onclick="SCAN_T.has('${esc(t)}')?SCAN_T.delete('${esc(t)}'):SCAN_T.add('${esc(t)}');abrirListasScan();renderScanner()">${pontoT(t)}${esc(t)}</button>`).join('')}</div>
+      <div class="ls-add"><input class="campo" id="ls-nova-t" placeholder="Transportadora nova (ex.: Kangu)" onkeydown="if(event.key==='Enter')addTranspScan()"/><button class="btn" onclick="addTranspScan()"><i class="ti ti-plus"></i> Adicionar</button></div>
+      <div class="rot" id="ls-ent" style="margin-top:22px">Entregadores <small class="rot-dir">${ENTREGADORES.length} cadastrados</small></div>
+      <div class="ls-lista">${ENTREGADORES.map(([n,e],i)=>`<div class="ls-lin"><span class="ls-nome">${esc(n)}</span><span class="transp">${pontoT(e)}${esc(e)}</span><button class="ic-lin perigo" title="Tirar ${esc(n)}" onclick="tirarEntregador(${i})"><i class="ti ti-x"></i></button></div>`).join('')||'<div class="nada">Nenhum entregador ainda.</div>'}</div>
+      <div class="ls-add"><input class="campo" id="ls-ent-nome" placeholder="Nome do entregador" onkeydown="if(event.key==='Enter')addEntregador()"/><select class="campo" id="ls-ent-t">${[...SCAN_T].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(t=>`<option>${esc(t)}</option>`).join('')}</select><button class="btn pri" onclick="addEntregador()"><i class="ti ti-user-plus"></i> Adicionar</button></div>
+      <div class="dica-p" style="margin-top:14px">A Leitora do Scanner pode mexer nestas duas listas mesmo sem ser administradora. Locais, transportadoras do Cadastrar e funcionários continuam só com o administrador.</div>
+    </div>`;
+  $('modal-scan').classList.add('on');
+  if(foco)setTimeout(()=>{const alvo=$(foco==='ent'?'ls-ent-nome':'ls-nova-t');alvo.scrollIntoView({block:'center'});alvo.focus();},120);
+}
+function addEntregador(){
+  const n=$('ls-ent-nome').value.trim().replace(/\s+/g,' '),e=$('ls-ent-t').value;if(!n){$('ls-ent-nome').focus();toast('Escreva o nome do entregador.');return;}
+  if(ENTREGADORES.some(([x,y])=>norm(x)===norm(n)&&y===e)){toast(n+' já está na lista da '+e+'.');return;}
+  ENTREGADORES.push([n,e]);abrirListasScan('ent');renderScanner();toast(n+' ('+e+') entrou na lista.');
+}
+function tirarEntregador(i){const [n]=ENTREGADORES[i];ENTREGADORES.splice(i,1);if(scEnt===n)scEnt='';abrirListasScan();renderScanner();toast(n+' saiu da lista.');}
+function addTranspScan(){
+  const v=$('ls-nova-t').value.trim();if(!v)return;
+  const ja=CFG_T.find(t=>norm(t)===norm(v));if(ja){SCAN_T.add(ja);toast(ja+' já existia — agora aparece no Scanner.');}
+  else{CFG_T.push(v);SCAN_T.add(v);TRANSP[v]=TRANSP[v]||'#607D8B';toast(v+' entrou na lista do Scanner.');}
+  abrirListasScan('transp');renderScanner();
+}
 (()=>{let t=inicioHoje+8*60*MIN;const lim=agora-5*MIN;for(let i=0;i<46&&t<lim;i++){const e=pega(['Mercado Livre','Mercado Livre','Mercado Livre','Shopee','Shopee','Correios','Amazon','Jadlog']),n=Math.floor(rng()*1e9);
   const cod=e==='Mercado Livre'?'MLB'+(4000000000+n%999999999):e==='Shopee'?'SPXBR0'+(400000000+n%99999999):e==='Correios'?'Q'+String.fromCharCode(65+n%26)+(100000000+n%899999999)+'BR':e==='Amazon'?'TBA'+(300000000000+n):'JD00'+(10000000+n%89999999);
   const ent=ENTREGADORES.filter(x=>x[1]===e);BIPADOS.push({codigo:cod,empresa:e,ent:ent.length&&rng()<.8?pega(ent)[0]:'',quem:rng()<.75?'sabrina':'paulo',em:t,nf:rng()<.1?String(100000+n%899999):''});t+=rng()*14*MIN+2*MIN;}})();
@@ -2271,6 +2336,7 @@ BIPADOS.forEach(b=>{if(!BIPAGENS.some(x=>x.codigo===b.codigo))BIPAGENS.push({cod
 let scSel=new Set(),scEnt='',scAba='';
 function setScAba(v){scAba=v;renderBipados();}
 function renderScanner(){
+  document.querySelectorAll('.so-listas-scan').forEach(b=>b.style.display=mexeListasScanner()?'':'none');
   $('sc-conta').textContent=nomeFuncTxt(EU);
   $('sc-transp').innerHTML=[...SCAN_T].map(t=>`<button class="cor-op${scSel.has(t)?' on':''}" onclick="scSel.has('${esc(t)}')?scSel.delete('${esc(t)}'):scSel.add('${esc(t)}');renderScanner()">${pontoT(t)}${esc(t)}</button>`).join('');
   const ents=ENTREGADORES.slice().sort((a,b)=>(scSel.has(b[1])-scSel.has(a[1])));
@@ -2304,8 +2370,22 @@ RENDER.scanner=()=>{renderScanner();setTimeout(()=>scSel.size&&$('sc-cod').focus
 
 // ── MODOS (tela de boas-vindas) ──────────────────────────────────────────
 let MODO='encomendas';
+// Cargo de quem está usando. Na prévia dá pra trocar em "Ver como"; na real vem do cadastro do funcionário.
+let PAPEL=sessionStorage.getItem('previa_papel')||'admin';
+const ehAdmin=()=>PAPEL==='admin';
+const mexeListasScanner=()=>PAPEL==='admin'||PAPEL==='scanner'; // Leitora (Scanner) cuida das listas do Scanner sem ser admin
+function trocarPapel(p){
+  PAPEL=p;sessionStorage.setItem('previa_papel',p);
+  document.querySelectorAll('#seg-papel button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
+  document.querySelectorAll('aside.painel:not(.fechado)').forEach(a=>a.classList.add('fechado'));
+  if(p==='scanner')entrarModo('scanner');else{if(MODO==='scanner')entrarModo('encomendas');if(!ehAdmin()&&['config','funcionarios'].includes(telaAtual))irPara('aguardando');}
+  montarMenu();if(RENDER[telaAtual])RENDER[telaAtual]();
+  toast({admin:'Vendo como administrador.',funcionario:'Vendo como funcionário: sem Funcionários, Configurações e apagar histórico.',scanner:'Vendo como Leitora (Scanner): só o Scanner, mas cuida dos entregadores.'}[p]);
+}
 const MODOS={encomendas:['Encomendas','ti-package','Cadastrar e dar baixa'],baixa:['Baixa','ti-circle-check','Entregar ao morador'],scanner:['Scanner','ti-scan','Bipar códigos']};
 function gruposDoModo(){
+  if(PAPEL==='scanner')return[['Scanner',[['scanner','Bipar códigos','ti-scan'],['observacoes','Observações','ti-notes']]]];
+  if(!ehAdmin()&&MODO!=='baixa'&&MODO!=='scanner')return GRUPOS.map(([g,it])=>[g,it.filter(i=>!['funcionarios','config'].includes(i[0]))]).filter(([,it])=>it.length);
   if(MODO==='baixa')return[['Balcão',[['aguardando','Aguardando baixa','ti-clock-hour-4'],['casar','Casar encomendas','ti-link'],['procurar','Procurar morador','ti-user-search']]]];
   if(MODO==='scanner')return[['Scanner',[['scanner','Bipar códigos','ti-scan'],['observacoes','Observações','ti-notes']]]];
   return GRUPOS;
@@ -2316,7 +2396,7 @@ function abrirModos(){
   $('modos-in').innerHTML=`${avatar(EU)}<h2>Bem-vindo de volta, ${nomeFunc(EU)}</h2>
     <div class="lider">${avatar(l[0])}<span>Lidera dezembro: <span style="color:var(--txt)">${nomeFunc(l[0])}</span> · ${fmt(l[1].pts)} pts</span></div>
     <div class="ola">Como você vai trabalhar agora?</div>
-    <div class="modos-g">${Object.entries(MODOS).map(([k,[n,ic,d]])=>`<button class="modo${MODO===k?' on':''}" onclick="entrarModo('${k}')"><i class="ti ${ic}"></i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+    <div class="modos-g">${Object.entries(MODOS).filter(([k])=>PAPEL!=='scanner'||k==='scanner').map(([k,[n,ic,d]])=>`<button class="modo${MODO===k?' on':''}" onclick="entrarModo('${k}')"><i class="ti ${ic}"></i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
   $('modos').classList.add('on');
 }
 function entrarModo(m){
@@ -2364,6 +2444,9 @@ function salvarPerfil(){
   toast('Na versão real, a senha nova vale no próximo acesso.');
 }
 $('modal-perfil').addEventListener('click',e=>{if(e.target.id==='modal-perfil')e.target.classList.remove('on');});
+$('modal-scan').addEventListener('mousedown',e=>{if(e.target.id==='modal-scan')e.target.classList.remove('on');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('modal-scan').classList.remove('on');});
+document.querySelectorAll('#seg-papel button').forEach(b=>{b.classList.toggle('on',b.dataset.p===PAPEL);b.onclick=()=>trocarPapel(b.dataset.p);});
 document.addEventListener('click',e=>{$('notif').classList.remove('on');if(!e.target.closest('#mesa-modelos'))$('mesa-modelos').classList.remove('on');});
 RENDER.procurar=renderProcurar;
 
