@@ -1140,38 +1140,114 @@ aside.painel .painel-pe{padding-bottom:14px}
 @keyframes bq-entra{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes bq-pino{from{opacity:0;transform:scale(.2) rotate(-40deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.boneco,.broche{animation:none}}
-/* bonequinho fofo (v2) */
-.boneco{width:170px;height:206px}
-.bq-cabeca{left:calc(50% - 46px);top:0;width:92px;height:92px;transform:none;overflow:hidden;border:3px solid #fff;animation:bq-cabeca 3.2s ease-in-out infinite;transform-origin:50% 90%}
-.bq-cabeca .bq-cara{width:100%;height:100%;display:block}
-.bq-corpo{top:82px;height:122px}
-.bq-braco-acena{transform-box:view-box;transform-origin:50px 22px;animation:bq-tchau 2.4s ease-in-out infinite}
-.bq-broches{top:102px;width:70px;grid-template-columns:repeat(3,20px);gap:3px}
-.bq-broches .broche{width:20px;height:20px;font-size:11px}
-.bq-coroa{position:absolute;left:calc(50% - 20px);top:-26px;width:44px;z-index:4;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:bq-coroa 3.2s ease-in-out infinite}
-.palco .boneco{margin-top:18px}
-@keyframes bq-cabeca{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@keyframes bq-tchau{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-22deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-18deg)}}
+/* boneco novo (corpo inteiro, proporção 200×480) */
+.boneco{width:150px;height:360px}
+.boneco .fig{width:150px;height:360px;display:block;overflow:visible;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.bq-broches{top:156px;width:66px;grid-template-columns:repeat(3,19px);gap:3px}
+.bq-broches .broche{width:19px;height:19px;font-size:10.5px}
+.bq-coroa{position:absolute;left:calc(50% - 22px);top:-30px;width:44px;z-index:4;transform:rotate(-12deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35));animation:bq-coroa 3.2s ease-in-out infinite}
+.palco .boneco{margin-top:26px}
 @keyframes bq-coroa{0%,100%{transform:rotate(-14deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-3px)}}
-/* o 1º lugar dança */
-.boneco.danca{animation:bq-entra .6s cubic-bezier(.2,.9,.3,1.2) both,bq-danca 1.15s .6s ease-in-out infinite;transform-origin:50% 100%}
-.boneco.danca .bq-braco-acena{animation:bq-tchau-danca .575s ease-in-out infinite alternate}
-.boneco.danca .bq-braco-dir{transform-box:view-box;transform-origin:120px 26px;animation:bq-braco-dir .575s ease-in-out infinite alternate}
-.boneco.danca .bq-cabeca{animation:bq-cabeca-danca .575s ease-in-out infinite alternate}
-@keyframes bq-danca{0%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-7deg)}50%{transform:translateY(0) rotate(0)}75%{transform:translateY(-10px) rotate(7deg)}100%{transform:translateY(0) rotate(0)}}
-@keyframes bq-tchau-danca{from{transform:rotate(-30deg)}to{transform:rotate(18deg)}}
-@keyframes bq-braco-dir{from{transform:rotate(0)}to{transform:rotate(-95deg)}}
-@keyframes bq-cabeca-danca{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-@media (prefers-reduced-motion:reduce){.bq-cabeca,.bq-braco-acena,.bq-coroa,.boneco.danca,.boneco.danca *{animation:none!important}}
+/* braços giram no ombro */
+.fig .braco-e{transform-box:view-box;transform-origin:96px 214px}
+.fig .braco-d{transform-box:view-box;transform-origin:184px 214px}
+/* emotes: o favorito toca ao passar o mouse; o 1º lugar dança sempre */
+.fig.danca,.boneco:hover .fig.emote-danca{animation:bn-pula 1.1s ease-in-out infinite;transform-origin:50% 95%}
+.fig.danca .braco-e,.boneco:hover .fig.emote-danca .braco-e{animation:bn-bE .55s ease-in-out infinite alternate}
+.fig.danca .braco-d,.boneco:hover .fig.emote-danca .braco-d{animation:bn-bD .55s ease-in-out infinite alternate}
+.boneco:hover .fig.emote-tchau .braco-e{animation:bn-tchau .9s ease-in-out infinite}
+.boneco:hover .fig.emote-joinha .braco-d{animation:bn-joinha .5s ease-out forwards}
+.boneco:hover .fig.emote-pulinho{animation:bn-pulinho .9s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bn-pula{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-8px) rotate(-5deg)}75%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes bn-bE{from{transform:rotate(15deg)}to{transform:rotate(130deg)}}
+@keyframes bn-bD{from{transform:rotate(-15deg)}to{transform:rotate(-130deg)}}
+@keyframes bn-tchau{0%,100%{transform:rotate(150deg)}50%{transform:rotate(115deg)}}
+@keyframes bn-joinha{to{transform:rotate(-115deg)}}
+@keyframes bn-pulinho{0%,40%,100%{transform:translateY(0)}15%{transform:translateY(-16px)}30%{transform:translateY(0) scaleY(.96)}55%{transform:translateY(-10px)}70%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.bq-coroa,.fig,.fig *{animation:none!important}}
+/* CRIADOR do boneco */
+#modal-criador{z-index:95}
+#modal-criador .modal-in{width:min(980px,95vw);height:min(720px,90vh);display:flex;flex-direction:column;overflow:hidden}
+.cr-corpo{flex:1;display:grid;grid-template-columns:300px 1fr;min-height:0}
+.cr-palco{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:18px;border-right:1px solid var(--borda);
+  background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--cisne-azul2) 26%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--cisne-azul) 12%,var(--sup)),var(--sup))}
+.cr-palco .boneco,.cr-palco .boneco .fig{width:190px;height:456px;max-height:52vh}
+.cr-bts{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.cr-dica{font-size:12px;color:var(--txt3);text-align:center;margin:0;max-width:250px;line-height:1.45}
+.cr-lado{overflow-y:auto;padding:14px 20px 20px}
+.cr-ops{display:flex;flex-wrap:wrap;gap:6px}
+.cr-ops .pilula{height:30px;font-size:12.5px;padding:0 11px}
+.cr-cor{width:28px;height:28px;border-radius:50%;border:2px solid var(--borda-campo)}
+.cr-cor.on{outline:2px solid var(--azul);outline-offset:2px}
+.cr-rar{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.cr-vazio{font-size:12px;color:var(--txt4)}
+@media (max-width:720px){.cr-corpo{grid-template-columns:1fr;overflow-y:auto}.cr-palco{border-right:0;border-bottom:1px solid var(--borda)}.cr-palco .boneco,.cr-palco .boneco .fig{width:130px;height:312px}.cr-lado{overflow:visible}}
+/* LOJA */
+.lj-saldo{display:flex;align-items:center;gap:10px;padding:8px 14px;border:1px solid var(--borda);border-radius:14px;background:var(--sup)}
+.lj-saldo .moeda{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#FFE69A,#F2B33D 60%,#B9831C);color:#5A3B00;font-size:16px;box-shadow:inset 0 -2px 3px rgba(0,0,0,.2)}
+.lj-saldo b{font-family:var(--mono);font-size:22px;line-height:1}
+.lj-saldo small{display:block;font-size:11px;color:var(--txt3);margin-top:3px}
+.lj-dica{font-size:12.5px;color:var(--txt3);margin:4px 12px 14px}
+.lj-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;padding:0 12px}
+.lj-card{position:relative;border:1px solid var(--borda);border-radius:16px;background:var(--sup);padding:12px 12px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow:hidden}
+.lj-card::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:radial-gradient(80% 80% at 50% 0%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 75%);pointer-events:none}
+.lj-card .boneco,.lj-card .boneco .fig{width:96px;height:230px}
+.lj-card .nome{font-size:13.5px;font-weight:500;line-height:1.25;min-height:34px;display:flex;align-items:center}
+.lj-rar{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;color:#fff;background:var(--rc)}
+.lj-rar.lend{background:linear-gradient(90deg,#F5C842,#FF7A59);color:#3A1E00}
+.lj-preco{display:flex;align-items:center;gap:5px;font-family:var(--mono);font-size:15px}
+.lj-preco i{color:#F2B33D}
+.lj-card .btn{height:34px;width:100%;font-size:13px}
+.lj-card .btn[disabled]{opacity:.55;cursor:not-allowed}
+.lj-ja{font-size:12.5px;color:var(--ok,#22C55E);display:flex;align-items:center;gap:5px;height:34px}
+.lj-caixa-wrap{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;padding:0 12px;align-items:start}
+.lj-caixa{border:1px solid var(--borda);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  background:radial-gradient(90% 70% at 50% 10%,color-mix(in srgb,#A855F7 22%,transparent),transparent 70%),var(--sup)}
+.lj-caixa svg.cx{width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.lj-caixa .chances{font-size:12px;color:var(--txt2)}
+.lj-caixa .garantia{font-size:12.5px;color:#C4B5FD}
+.lj-caixa .garantia.ja{color:#F5C842;font-weight:600}
+.lj-caixa .btn{width:100%}
+.lj-hist{border:1px solid var(--borda);border-radius:16px;padding:14px 16px;background:var(--sup)}
+.lj-hist h3{font-size:13px;font-weight:500;margin:0 0 8px;color:var(--txt2)}
+.lj-hist .l{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--linha);font-size:13px}
+.lj-hist .l:first-of-type{border-top:0}
+.lj-hist .l small{margin-left:auto;color:var(--txt3);font-size:11.5px}
+.lj-guarda{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:0 12px}
+.lj-guarda .q{border:1px solid var(--borda);border-radius:14px;padding:12px 14px;background:var(--sup)}
+.lj-guarda .q b{display:block;font-family:var(--mono);font-size:22px}
+.lj-guarda .q span{font-size:12px;color:var(--txt3)}
+/* sorteio */
+.lj-sorteio{position:fixed;inset:0;z-index:96;background:rgba(5,8,15,.78);backdrop-filter:blur(5px);display:none;place-items:center;cursor:pointer}
+.lj-sorteio.on{display:grid}
+.lj-sorteio .cena{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:#fff}
+.lj-sorteio .brilho{position:absolute;top:50%;left:50%;width:520px;height:520px;margin:-300px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--rc) 55%,transparent),transparent 65%);opacity:0;transition:opacity .4s}
+.lj-sorteio.aberta .brilho{opacity:1}
+.lj-sorteio svg.cx{width:190px;height:190px}
+.lj-sorteio:not(.aberta) svg.cx{animation:lj-treme .18s ease-in-out infinite alternate}
+.lj-sorteio .res{display:none;flex-direction:column;align-items:center;gap:8px;position:relative}
+.lj-sorteio.aberta .res{display:flex;animation:surge .3s ease both}
+.lj-sorteio.aberta svg.cx{display:none}
+.lj-sorteio .res .boneco,.lj-sorteio .res .boneco .fig{width:140px;height:336px}
+.lj-sorteio .res h2{font-size:20px;font-weight:500;margin:0}
+.lj-sorteio .rep{color:#FDE68A;font-size:13px}
+.lj-sorteio .pula{font-size:12px;color:rgba(255,255,255,.6)}
+.lj-sorteio .bts{display:flex;gap:8px}
+@keyframes lj-treme{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){.lj-sorteio svg.cx{animation:none!important}}
+.pf-moedas{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:13px;color:var(--txt2)}
+.pf-moedas b{font-family:var(--mono);color:var(--txt)}
+.pf-moedas i.ti-coin{color:#F2B33D}
+@container (max-width:640px){.lj-caixa-wrap{grid-template-columns:1fr}}
 /* RANKING: pódio com os bonequinhos */
 .eq-podio.podio3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px 0 12px;padding:22px 10px 0;border:1px solid var(--borda);border-radius:16px;overflow:hidden;
   background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--cisne-azul2) 22%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--cisne-azul) 10%,var(--sup)),var(--sup))}
 .pod.pod3{border:0;background:none;padding:0;gap:0;align-items:center;animation:none;cursor:pointer}
 .pod.pod3:hover .pod3-bloco{filter:brightness(1.08)}
 .pod.pod3.sel .pod3-bloco{outline:3px solid var(--azul);outline-offset:-3px}
-.pod3-fig{height:150px;width:100%;display:flex;justify-content:center;align-items:flex-end;position:relative;z-index:2}
-.pod3-esc{transform:scale(.7);transform-origin:bottom center;margin-bottom:-4px}
-.pod3.p1 .pod3-fig{height:162px}.pod3.p1 .pod3-esc{transform:scale(.78)}
+.pod3-fig{height:200px;width:100%;display:flex;justify-content:center;align-items:flex-end;position:relative;z-index:2}
+.pod3-esc{transform:scale(.52);transform-origin:bottom center;margin-bottom:-4px}
+.pod3.p1 .pod3-fig{height:222px}.pod3.p1 .pod3-esc{transform:scale(.58)}
 .pod3-bloco{width:100%;max-width:230px;border-radius:12px 12px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:10px 8px 12px;gap:3px;color:#fff;box-shadow:inset 0 2px 0 rgba(255,255,255,.35)}
 .pod3.p1 .pod3-bloco{min-height:132px;background:linear-gradient(180deg,#F5CF5A,#C9971A);color:#3A2A00}
 .pod3.p2 .pod3-bloco{min-height:108px;background:linear-gradient(180deg,#E2E7EE,#9AA4B2);color:#25303D}
@@ -1183,7 +1259,7 @@ aside.painel .painel-pe{padding-bottom:14px}
 .pod3.p1 .pod3-bloco .pts{font-size:26px}
 .pod3-bloco .pts small{font-size:11px;opacity:.75;color:inherit}
 .pod3-bloco .rot-p{font-size:11px;opacity:.8}
-@container (max-width:560px){.eq-podio.podio3{grid-template-columns:repeat(3,minmax(0,1fr))}.pod3.p1{order:2}.pod3.p2{order:1}.pod3.p3{order:3}.pod3-esc{transform:scale(.5)}.pod3.p1 .pod3-esc{transform:scale(.56)}.pod3-fig{height:112px}.pod3.p1 .pod3-fig{height:122px}}
+@container (max-width:560px){.eq-podio.podio3{grid-template-columns:repeat(3,minmax(0,1fr))}.pod3.p1{order:2}.pod3.p2{order:1}.pod3.p3{order:3}.pod3-esc{transform:scale(.38)}.pod3.p1 .pod3-esc{transform:scale(.42)}.pod3-fig{height:146px}.pod3.p1 .pod3-fig{height:160px}}
 /* etiqueta: casada, locais e quantidade */
 .etq-casada{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:600;letter-spacing:.06em;color:#fff;background:#1F3F9E;border-radius:4px;padding:3px 6px;margin-bottom:6px}
 .etq-mov{display:flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-size:12px;color:#333;margin-top:4px}
@@ -1203,6 +1279,53 @@ html[data-fonte="g"] .casca,html[data-fonte="g"] .modal-in,html[data-fonte="g"] 
 html[data-fonte="gg"] .casca,html[data-fonte="gg"] .modal-in,html[data-fonte="gg"] aside.painel .painel-in,html[data-fonte="gg"] .modos-in,html[data-fonte="gg"] .toast{zoom:1.25}
 html[data-fonte="g"] .casca{height:calc((100% - 30px) / 1.12)}
 html[data-fonte="gg"] .casca{height:calc((100% - 30px) / 1.25)}
+
+/* ══ PORTAL DO MORADOR — repartição da Central (2026-12-16) ══ */
+[data-tema="escuro"]{--c-portal:#6CC6D9}
+[data-tema="claro"]{--c-portal:#0F6F86}
+.modos-g{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.pp-topo{display:flex;gap:14px;align-items:center}
+.pp-foto{width:88px;height:110px;border-radius:14px;overflow:hidden;border:1px solid var(--borda);flex-shrink:0;background:var(--sup)}
+.pp-foto svg{width:100%;height:100%;display:block}
+.pp-tag{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid var(--borda);color:var(--txt3);white-space:nowrap}
+.pp-tag.ok{color:var(--c-portal);border-color:color-mix(in srgb,var(--c-portal) 45%,transparent)}
+.pp-tag.alerta{color:var(--ambar);border-color:color-mix(in srgb,var(--ambar) 45%,transparent)}
+.pp-conf{display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.45;border:1px solid}
+.pp-conf i{font-size:17px;flex-shrink:0;margin-top:1px}
+.pp-conf.ok{color:var(--txt);border-color:color-mix(in srgb,var(--c-portal) 45%,transparent);background:color-mix(in srgb,var(--c-portal) 10%,transparent)}
+.pp-conf.ok i{color:var(--c-portal)}
+.pp-conf.alerta{color:var(--txt);border-color:color-mix(in srgb,var(--ambar) 45%,transparent);background:color-mix(in srgb,var(--ambar) 10%,transparent)}
+.pp-conf.alerta i{color:var(--ambar)}
+.pp-tab{width:100%;border-collapse:collapse;font-size:13px}
+.pp-tab th{text-align:left;font-weight:400;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--txt3);padding:4px 6px}
+.pp-tab td{padding:7px 6px;border-top:1px solid var(--borda);vertical-align:top}
+.pp-tab td.dim{color:var(--txt3)}
+.pp-quebra{overflow-wrap:anywhere}
+.pp-motivos{display:flex;flex-direction:column;gap:6px}
+.pp-motivo{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--txt2);cursor:pointer;padding:8px 10px;border:1px solid var(--borda);border-radius:10px}
+.pp-motivo input{margin-top:3px;accent-color:var(--c-portal)}
+.pp-vazio{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:56px 20px;color:var(--txt3);font-size:13.5px;line-height:1.5}
+.pp-vazio i{font-size:30px;color:var(--c-portal)}
+.pp-vazio small{font-size:12px;color:var(--txt4)}
+.pp-nl{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--c-portal);color:var(--fundo);font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.pp-chat{display:flex;flex-direction:column;gap:8px}
+.pp-msg{max-width:88%;padding:9px 12px;border-radius:14px 14px 14px 4px;font-size:13.5px;line-height:1.45;background:var(--sup);border:1px solid var(--borda);align-self:flex-start;overflow-wrap:anywhere}
+.pp-msg.c{align-self:flex-end;border-radius:14px 14px 4px 14px;background:color-mix(in srgb,var(--c-portal) 15%,transparent);border-color:color-mix(in srgb,var(--c-portal) 35%,transparent)}
+.pp-msg small{display:block;font-size:11px;color:var(--txt3);margin-top:5px}
+.pp-anexo{display:flex;gap:6px;align-items:center;margin-top:7px;font-size:12.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--borda);color:var(--txt2);background:var(--fundo);cursor:pointer}
+.painel-pe.pp-resp{gap:6px}
+.painel-pe.pp-resp .campo{flex:1;min-width:0;margin:0}
+.painel-pe.pp-resp .btn,.painel-pe.pp-resp .btn-ic{flex:0 0 auto}
+.pp-liga-bts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pp-sug-rot{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--txt3);margin:14px 0 6px}
+.pp-sug{display:flex;flex-direction:column;gap:6px}
+.pp-sug-it{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;border:1px solid var(--borda);border-radius:12px;background:var(--sup);color:var(--txt);cursor:pointer;font:inherit;font-size:13.5px}
+.pp-sug-it:hover{border-color:var(--c-portal)}
+.pp-sug-it>i{color:var(--c-portal);font-size:17px}
+.pp-sug-it>span:nth-child(2){display:flex;flex-direction:column;min-width:0;flex:1}
+.pp-sug-it small{font-size:12px;color:var(--txt3);font-family:var(--mono)}
+.pp-sug-acao{font-size:12.5px;color:var(--c-portal);flex-shrink:0}
+
 </style>
 <meta name="robots" content="noindex,nofollow"/>
 <style>
@@ -1278,6 +1401,7 @@ body.trancado{overflow:hidden}
             <button data-p="admin"><i class="ti ti-shield-check"></i>Admin</button>
             <button data-p="funcionario"><i class="ti ti-user"></i>Funcionário</button>
             <button data-p="scanner"><i class="ti ti-scan"></i>Scanner</button>
+            <button data-p="central"><i class="ti ti-messages"></i>Central</button>
           </div>
           <hr/>
           <button class="linha-acao" onclick="abrirPerfil()"><i class="ti ti-user"></i> Meu perfil</button><button class="linha-acao" onclick="$('pop').classList.remove('on');abrirModos()"><i class="ti ti-switch-horizontal"></i> Trocar modo</button>
@@ -1370,6 +1494,13 @@ body.trancado{overflow:hidden}
           <div class="lista" id="eq-corpo"></div>
         </div>
         <aside class="painel fechado" id="eq-painel"><div class="painel-in" id="eq-painel-in"></div></aside>
+      </section>
+      <section class="tela" id="t-loja">
+        <div class="lista-col">
+          <div class="cab"><h1>Loja</h1><span class="conta" id="lj-sub"></span><div class="espaco"></div><div class="lj-saldo" id="lj-saldo"></div></div>
+          <div class="filtros"><div class="abas" id="lj-abas"></div></div>
+          <div class="lista" id="lj-corpo"></div>
+        </div>
       </section>
 
 
@@ -1520,6 +1651,40 @@ body.trancado{overflow:hidden}
       </section>
 
       <!-- DEMAIS TELAS -->
+      <!-- PORTAL DO MORADOR (repartição da Central) -->
+      <section class="tela" id="t-pcad">
+        <div class="lista-col">
+          <div class="cab"><h1>Pedidos de cadastro</h1><span class="conta" id="pc-conta"></span></div>
+          <div class="filtros"><div class="abas" id="pc-abas"></div></div>
+          <div class="lista" id="pc-lista"></div>
+        </div>
+        <aside class="painel fechado" id="p-pcad"><div class="painel-in" id="p-pcad-in"></div></aside>
+      </section>
+      <section class="tela" id="t-pconversas">
+        <div class="lista-col">
+          <div class="cab"><h1>Conversas com moradores</h1><span class="conta" id="cv-conta"></span></div>
+          <div class="filtros"><div class="abas" id="cv-abas"></div></div>
+          <div class="lista" id="cv-lista"></div>
+        </div>
+        <aside class="painel fechado" id="p-pconversas"><div class="painel-in" id="p-pconversas-in"></div></aside>
+      </section>
+      <section class="tela" id="t-pcontas">
+        <div class="lista-col">
+          <div class="cab"><h1>Contas de moradores</h1><span class="conta" id="ct-conta"></span></div>
+          <div class="filtros"><div class="busca-local"><i class="ti ti-search"></i><input id="ct-q" placeholder="Nome, lote ou lote e unidade (12 3)" oninput="renderPcontas()" autocomplete="off"/></div></div>
+          <div class="lista" id="ct-lista"></div>
+        </div>
+        <aside class="painel fechado" id="p-pcontas"><div class="painel-in" id="p-pcontas-in"></div></aside>
+      </section>
+      <section class="tela" id="t-pavisos">
+        <div class="lista-col">
+          <div class="cab"><h1>Avisos aos moradores</h1><span class="conta" id="av-conta"></span></div>
+          <div class="filtros"><button class="btn pri peq" onclick="abrirAviso(null)"><i class="ti ti-plus"></i> Novo aviso</button></div>
+          <div class="lista" id="av-lista"></div>
+        </div>
+        <aside class="painel fechado" id="p-pavisos"><div class="painel-in" id="p-pavisos-in"></div></aside>
+      </section>
+
       <section class="tela" id="t-outra"><div class="em-breve"><div><i class="ti ti-hourglass"></i><h2 id="outra-nome"></h2><p>Esta tela ainda não está na prévia.<br/>Ela segue o mesmo padrão: lista enxuta e painel ao lado.</p></div></div></section>
     </div>
   </div>
@@ -1529,6 +1694,8 @@ body.trancado{overflow:hidden}
 <div class="modos" id="modos"><div class="modos-in" id="modos-in"></div></div>
 <div class="modal" id="modal-scan"><div class="modal-in" id="modal-scan-in"></div></div>
 <div class="modal" id="modal-perfil"><div class="modal-in" id="modal-perfil-in"></div></div>
+<div class="modal" id="modal-criador"><div class="modal-in" id="modal-criador-in"></div></div>
+<div class="lj-sorteio" id="lj-sorteio" role="dialog" aria-label="Caixa surpresa"><div class="cena" id="lj-sorteio-in"></div></div>
 <div class="modal" id="modal-etqh"><div class="modal-in" style="width:min(980px,95vw)">
   <div class="painel-cab"><i class="ti ti-history" style="color:var(--c-cad)"></i><span style="font-size:15px">Histórico de etiquetas</span><span class="conta mono" id="et-conta" style="font-size:12px;color:var(--txt3)"></span><div class="espaco"></div><button class="btn-ic" onclick="fecharEtqHist()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
   <div style="padding:14px 18px 10px;border-bottom:1px solid var(--borda)"><div class="busca-g" style="margin:0;max-width:none"><i class="ti ti-search"></i><input id="et-q" placeholder="Nº, morador, lote e unidade (12 3), local ou rastreio" autocomplete="off" oninput="etPag=1;renderEtiquetas()"/></div>
@@ -1539,6 +1706,10 @@ body.trancado{overflow:hidden}
 <div class="modal" id="modal-edit"><div class="modal-in" id="modal-edit-in" style="width:min(600px,94vw)"></div></div>
 <div class="modal" id="modal-etq"><div class="modal-in" id="modal-etq-in" style="width:min(420px,94vw)"></div></div>
 
+<script src="boneco/vendor/dicebear.js"></script>
+<script src="boneco/vendor/avataaars.js"></script>
+<script src="boneco/catalogo.js"></script>
+<script src="boneco/desenho.js"></script>
 <script>
 // ── DADOS DE MENTIRA ─────────────────────────────────────────────────────
 const TRANSP={'Correios':'#F5C800','Mercado Livre':'#FFE600','Shopee':'#EE4D2D','Amazon':'#FF9900','Jadlog':'#E4002B','Loggi':'#00BAFF','J&T':'#D32F2F','Shein':'#9E9E9E','Total Express':'#0D47A1','Temu':'#FB7701','AliExpress':'#E62E04','DHL':'#FFCC00','FedEx':'#4D148C','Sedex 12':'#1565C0','TikTok':'#25F4EE','Anjun':'#607D8B','Brasspress':'#607D8B','C&A':'#607D8B','Centauro':'#607D8B','Fut Fanatics':'#607D8B','Magalu':'#607D8B','MD Delivery':'#607D8B','Mille':'#607D8B','Natura':'#607D8B','Ntshoes':'#607D8B','O Boticário':'#607D8B','Renner':'#607D8B','Wepink':'#607D8B','Zara':'#607D8B','Outra':'#607D8B'}; // mesma lista do site original
@@ -1602,16 +1773,20 @@ function toast(msg){const t=$('toast');t.querySelector('span').textContent=msg;t
 const GRUPOS=[
   ['Portaria',[['receber','Cadastrar','ti-package-import'],['aguardando','Aguardando baixa','ti-clock-hour-4'],['casar','Casar encomendas','ti-link'],['baixas','Histórico de baixas','ti-checklist']]],
   ['Consulta',[['historico','Histórico & busca','ti-history'],['dashboard','Visão geral','ti-layout-dashboard']]],
-  ['Equipe',[['equipe','Ranking e conquistas','ti-trophy'],['observacoes','Observações','ti-notes']]],
+  ['Equipe',[['equipe','Ranking e conquistas','ti-trophy'],['loja','Loja','ti-shirt'],['observacoes','Observações','ti-notes']]],
+  ['Portal do Morador',[['pcad','Pedidos de cadastro','ti-user-check'],['pconversas','Conversas','ti-messages'],['pcontas','Contas de moradores','ti-address-book'],['pavisos','Avisos aos moradores','ti-speakerphone']]],
   ['Cadastros',[['moradores','Moradores','ti-users'],['funcionarios','Funcionários','ti-id-badge-2'],['config','Configurações','ti-settings']]]
 ];
 // Cor de cada área (aparece no menu, no título da tela, nas abas e na paginação)
-const COR_TELA={receber:'cad',aguardando:'aw',casar:'casar',baixas:'baixa',etiquetas:'etq',historico:'hist',dashboard:'hist',equipe:'equipe',observacoes:'obs',moradores:'cfg',funcionarios:'cfg',config:'cfg',scanner:'scan',procurar:'aw'};
+const COR_TELA={receber:'cad',aguardando:'aw',casar:'casar',baixas:'baixa',etiquetas:'etq',historico:'hist',dashboard:'hist',equipe:'equipe',loja:'equipe',observacoes:'obs',moradores:'cfg',funcionarios:'cfg',config:'cfg',scanner:'scan',procurar:'aw',pcad:'portal',pconversas:'portal',pcontas:'portal',pavisos:'portal'};
 const corDe=id=>`var(--c-${COR_TELA[id]||'cfg'})`;
 // Quem vê o quê. Vale no menu E em qualquer caminho (busca, atalho, link): irPara confere.
 // Na versão real isto também fica nas regras do banco (Firebase Auth + regras por cargo).
 const SO_ADMIN=['funcionarios','config'];
-const podeVer=id=>!SO_ADMIN.includes(id)||ehAdmin();
+// Portal do Morador: só quem tem a função Central (a admin liga por pessoa; admin sempre tem).
+const SO_PORTAL=['pcad','pconversas','pcontas','pavisos'];
+const podePortal=()=>PAPEL==='admin'||PAPEL==='central';
+const podeVer=id=>SO_PORTAL.includes(id)?podePortal():!SO_ADMIN.includes(id)||ehAdmin();
 let telaAtual='aguardando';
 function montarMenu(){
   $('menu').innerHTML=`<div class="marca-cisne"><img src="cisne.jpg" alt=""/><div><b>Cisne Branco</b><small>Portaria</small></div></div>`+
@@ -1630,7 +1805,7 @@ function abrirGrupo(gi,e){
   document.querySelector(`.grupo[data-g="${gi}"]`).classList.toggle('aberto');
 }
 function irPara(id){
-  if(!podeVer(id)){toast('Essa área é só de administradores.');id='aguardando';}
+  if(!podeVer(id)){toast(SO_PORTAL.includes(id)?'O Portal do Morador é só de quem a admin liberou.':'Essa área é só de administradores.');id='aguardando';}
   document.querySelectorAll('aside.painel:not(.fechado)').forEach(a=>a.classList.add('fechado'));
   devolverBlocos();
   telaAtual=id;document.querySelectorAll('.tela').forEach(t=>t.classList.remove('on'));
@@ -2566,6 +2741,7 @@ function abrirMorador(nome){
   painelAbrir('moradores',cabP('moradores',novo?`<i class="ti ti-user-plus" style="color:var(--azul)"></i><span style="font-size:14px">Novo morador</span>`:`<span style="font-size:13px;color:var(--txt3)">Morador desde ${new Date(agora-((m.lote*37)%300+20)*DIA).toLocaleDateString('pt-BR',{month:'short',year:'numeric'})}</span>`)+`
     <div class="painel-corpo">
       ${novo?'':`<div class="p-nome${m.marca?' marcado':''}">${esc(m.nome)}</div><div class="lu" style="margin-top:4px">Lote ${esc(m.lote)} · Unidade ${esc(m.un)}</div>${m.marca?`<div class="aviso-marca"><i class="ti ti-alert-triangle"></i><span>${esc(m.marca)}</span></div>`:''}
+      ${window.PP_OK?(()=>{const c=CONTAS.find(x=>naPortaria(x)===m);return`<div class="rot">Portal do Morador</div>${c?`<div class="mini-l"><div${podePortal()?` style="cursor:pointer" onclick="irPara('pcontas');abrirConta(${c.id})"`:''}><i class="ti ti-device-mobile" style="color:var(--c-portal)"></i><span style="overflow:hidden;text-overflow:ellipsis">${norm(c.nome)!==norm(m.nome)?'No portal como <b>'+esc(c.nome)+'</b>':'Tem conta no portal'}${c.ativo?'':' (desativada)'}</span><span class="mono" style="margin-left:auto;font-size:11px;color:var(--txt4);white-space:nowrap">${c.ultimo?'há '+ha(c.ultimo):'não entrou'}</span></div></div>`:'<div class="nada">Sem conta no portal.</div>'}`;})():''}
       <div class="rot">Esperando na portaria</div>${pend.length?`<div class="mini-l">${pend.map(p=>`<div style="cursor:pointer" onclick="irPara('aguardando');abrirPainel(${p.numero})"><span class="mono">#${p.numero}</span>${pontoT(p.empresa)}${esc(p.empresa)}<span class="local">${esc(p.local)}</span></div>`).join('')}</div>`:'<div class="nada">Nada esperando.</div>'}
       <div class="rot">Últimas retiradas</div>${ret.length?`<div class="mini-l">${ret.map(p=>`<div style="cursor:pointer" onclick="irPara('historico');abrirHist(${p.numero})"><span class="mono">#${p.numero}</span>${esc(p.empresa)}<span class="dim mono" style="margin-left:auto;font-size:12px;color:var(--txt3)">${fmtData(p.saiu)}</span></div>`).join('')}</div>`:'<div class="nada">Nenhuma ainda.</div>'}
       <div class="rot" style="margin-top:22px">Dados</div>`}
@@ -2643,6 +2819,7 @@ function abrirFunc(u){
       <div style="display:flex;align-items:center;gap:14px">${avatar(u,'grande')}<div style="min-width:0"><div class="p-nome">${nomeFunc(u,true)}</div><span class="cargo ${CARGO[fi.cargo][1]}">${CARGO[fi.cargo][0]}</span></div></div>
       <div class="dados"><div><small>Último acesso</small><span class="mono">${fmtData(fi.acesso)}</span></div><div><small>Pontos em dezembro</small><span class="mono">${fmt(at.pts)}</span></div><div><small>Cadastros</small><span class="mono">${fmt(at.cad)}</span></div><div><small>Baixas</small><span class="mono">${fmt(at.baixa)}</span></div></div>
       <div class="rot">Cargo</div><div class="segt" id="ff-cargo">${Object.entries(CARGO).map(([k,[n]])=>`<button class="${fi.cargo===k?'on':''}" onclick="${u===EU?`toast('Você não pode mudar o próprio cargo.')`:`FUNC_INFO['${u}'].cargo='${k}';abrirFunc('${u}');toast('Cargo de ${esc(NOMES_FUNC[u].split(' ')[0])} mudado.')`}">${n.split(' /')[0]}</button>`).join('')}</div>
+      <div class="rot">Portal do Morador</div>${adm?'<div class="dica-p" style="margin-top:0">Administradores sempre atendem o Portal do Morador.</div>':fi.cargo==='scanner'?'<div class="dica-p" style="margin-top:0">A Leitora não atende o Portal do Morador.</div>':`<label class="interruptor" style="margin-top:0"><input type="checkbox" ${fi.portal?'checked':''} onchange="FUNC_INFO['${u}'].portal=this.checked;toast(this.checked?'${esc(NOMES_FUNC[u].split(' ')[0])} agora atende o Portal do Morador.':'${esc(NOMES_FUNC[u].split(' ')[0])} não atende mais o Portal do Morador.')"/> Função Central: atende o Portal do Morador</label><div class="dica-p">Vê pedidos de cadastro (com CPF e foto), contas, conversas e avisos. Fica registrado quem ligou.</div>`}
       <div class="rot">Senha</div><button class="pilula" onclick="toast('Na versão real, gera uma senha provisória pra ${esc(NOMES_FUNC[u].split(' ')[0])} trocar no primeiro acesso.')"><i class="ti ti-key"></i> Gerar senha provisória</button>
       <div class="rot">Últimas ações</div><div class="mini-l">${gerarLog().filter(e=>e.q===u).slice(0,5).map(e=>`<div><i class="ti ${LOG_IC[e.a]}" style="color:var(--txt3)"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.x}</span><span class="mono" style="margin-left:auto;font-size:11px;color:var(--txt4);white-space:nowrap">${fmtData(e.t)}</span></div>`).join('')}</div>
     </div>
@@ -2782,31 +2959,33 @@ function trocarPapel(p){
   PAPEL=p;sessionStorage.setItem('previa_papel',p);
   document.querySelectorAll('#seg-papel button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
   document.querySelectorAll('aside.painel:not(.fechado)').forEach(a=>a.classList.add('fechado'));
-  if(p==='scanner')entrarModo('scanner');else{if(MODO==='scanner')entrarModo('encomendas');if(!ehAdmin()&&['config','funcionarios'].includes(telaAtual))irPara('aguardando');}
+  if(p==='scanner')entrarModo('scanner');else{if(MODO==='scanner'||MODO==='central'&&!podePortal())entrarModo('encomendas');if(!ehAdmin()&&['config','funcionarios'].includes(telaAtual)||!podePortal()&&SO_PORTAL.includes(telaAtual))irPara('aguardando');}
   montarMenu();if(RENDER[telaAtual])RENDER[telaAtual]();
-  toast({admin:'Vendo como administrador.',funcionario:'Vendo como funcionário: sem Funcionários, Configurações e apagar histórico.',scanner:'Vendo como Leitora (Scanner): Scanner + Cadastrar e Aguardando; cuida dos entregadores.'}[p]);
+  toast({admin:'Vendo como administrador.',funcionario:'Vendo como funcionário: sem Funcionários, Configurações e apagar histórico.',scanner:'Vendo como Leitora (Scanner): Scanner + Cadastrar e Aguardando; cuida dos entregadores.',central:'Vendo como funcionário com a função Central: tudo do funcionário + Portal do Morador.'}[p]);
 }
-const MODOS={encomendas:['Encomendas','ti-package','Cadastrar e dar baixa'],baixa:['Baixa','ti-circle-check','Entregar ao morador'],scanner:['Scanner','ti-scan','Bipar códigos']};
+const MODOS={encomendas:['Encomendas','ti-package','Cadastrar e dar baixa'],baixa:['Baixa','ti-circle-check','Entregar ao morador'],scanner:['Scanner','ti-scan','Bipar códigos'],central:['Central','ti-messages','Atender moradores']};
 function gruposDoModo(){
   const semAdmin=g=>g.map(([n,it])=>[n,it.filter(i=>podeVer(i[0]))]).filter(([,it])=>it.length);
   // Scanner: bipar + pesquisa de códigos; e quem é do Scanner também alcança as Encomendas
   if(MODO==='scanner'||PAPEL==='scanner'&&MODO!=='encomendas'&&MODO!=='baixa')return[['Scanner',[['scanner','Bipar e pesquisar códigos','ti-scan'],['observacoes','Observações','ti-notes']]],['Encomendas',[['receber','Cadastrar','ti-package-import'],['aguardando','Aguardando baixa','ti-clock-hour-4']]]];
+  if(MODO==='central')return[GRUPOS.find(g=>g[0]==='Portal do Morador'),['Consulta',[['moradores','Moradores da portaria','ti-users'],['aguardando','Aguardando baixa','ti-clock-hour-4']]]];
   if(MODO==='baixa')return[['Balcão',[['aguardando','Aguardando baixa','ti-clock-hour-4'],['casar','Casar encomendas','ti-link'],['baixas','Histórico de baixas','ti-checklist']]]];
   return semAdmin(GRUPOS);
 }
-function badgeMenu(id){const n=id==='casar'?gruposCasar().length:id==='observacoes'?obsAbertas().length:0;return n?`<span class="qtd">${n}</span>`:'';}
+function badgeMenu(id){const n=id==='casar'?gruposCasar().length:id==='observacoes'?obsAbertas().length:id==='pcad'&&window.PP_OK?pedPend().length:id==='pconversas'&&window.PP_OK?convNaoLidas():0;return n?`<span class="qtd">${n}</span>`:'';}
 function abrirModos(){
   const l=ordenar(MES_ATUAL)[0];
   $('modos-in').innerHTML=`${avatar(EU)}<h2>Bem-vindo de volta, ${nomeFunc(EU)}</h2>
     <div class="lider">${avatar(l[0])}<span>Lidera dezembro: <span style="color:var(--txt)">${nomeFunc(l[0])}</span> · ${fmt(l[1].pts)} pts</span></div>
     <div class="ola">Como você vai trabalhar agora?</div>
-    <div class="modos-g">${Object.entries(MODOS).map(([k,[n,ic,d]])=>`<button class="modo${MODO===k?' on':''}" onclick="entrarModo('${k}')"><i class="ti ${ic}"></i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
+    <div class="modos-g">${Object.entries(MODOS).filter(([k])=>k!=='central'||podePortal()).map(([k,[n,ic,d]])=>`<button class="modo${MODO===k?' on':''}" onclick="entrarModo('${k}')"><i class="ti ${ic}"></i><b>${n}</b><small>${d}</small></button>`).join('')}</div>`;
   $('modos').classList.add('on');
 }
 function entrarModo(m){
   MODO=m;sessionStorage.setItem('previa_modo',m);$('modos').classList.remove('on');
   const c=$('chip-modo');c.textContent=MODOS[m][0];c.className='chip-modo '+(m==='encomendas'?'':m);
-  irPara(m==='scanner'?'scanner':m==='baixa'?'aguardando':telaAtual==='scanner'||telaAtual==='procurar'?'aguardando':telaAtual);
+  if(m==='central'&&!podePortal()){MODO='encomendas';sessionStorage.setItem('previa_modo',MODO);c.textContent=MODOS.encomendas[0];c.className='chip-modo';}
+  irPara(MODO==='central'?(SO_PORTAL.includes(telaAtual)?telaAtual:'pcad'):m==='scanner'?'scanner':m==='baixa'?'aguardando':telaAtual==='scanner'||telaAtual==='procurar'?'aguardando':telaAtual);
 }
 
 // ── MEU PERFIL ───────────────────────────────────────────────────────────
@@ -2856,65 +3035,26 @@ function abrirPerfil(focarTitulo){
   $('modal-perfil').classList.add('on');aplicarFonte();htmlTitulosPerfil();
   if(focarTitulo&&$('pf-titulo'))setTimeout(()=>{$('pf-titulo').focus();$('pf-tits').scrollIntoView({block:'center'});},120);
 }
-// ── PERFIL: bonequinho no pódio — o rosto é a foto (ou as iniciais) e as insígnias viram broches no peito ──
-const fotoDe=u=>localStorage.getItem('previa_foto_'+u)||'';
-function escolherFoto(){
-  const f=document.createElement('input');f.type='file';f.accept='image/*';
-  f.onchange=()=>{const a=f.files[0];if(!a)return;const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{
-    const c=document.createElement('canvas'),t=200,m=Math.min(img.width,img.height);c.width=c.height=t;
-    c.getContext('2d').drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,t,t);
-    try{localStorage.setItem('previa_foto_'+EU,c.toDataURL('image/jpeg',.85));}catch(e){toast('Foto grande demais.');return;}
-    abrirPerfil();toast('Foto trocada (na prévia fica só neste navegador).');};img.src=r.result;};r.readAsDataURL(a);};
-  f.click();
-}
-function tirarFoto(){localStorage.removeItem('previa_foto_'+EU);abrirPerfil();}
-// bonequinho fofo: cabeção (foto ou carinha desenhada), tchauzinho, gravata-borboleta e broches no peito
-const BQ_PELE=['#F6D2B0','#EBC09A','#D9A47C','#B97E57','#8D5A3B'],BQ_CABELO=['#3B2A20','#6B4423','#1E1E24','#A0522D','#D9A441','#5A3A2E'],BQ_CAMISA=['#2A52C4','#1F6FD1','#3B5FC0','#2563EB','#1E4FA8'];
-const hashU=u=>[...u].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7);
-function carinha(u){
-  const h=hashU(u),cab=BQ_CABELO[h%BQ_CABELO.length],franja=h%3;
-  const fr=franja===0?'M8 44 Q10 8 50 8 Q90 8 92 44 Q78 26 60 30 Q52 18 40 30 Q22 24 8 44Z':franja===1?'M8 46 Q8 6 50 6 Q92 6 92 46 Q86 30 70 28 L66 36 L58 26 L48 36 L40 26 Q20 26 8 46Z':'M6 50 Q4 4 50 4 Q96 4 94 50 Q90 24 50 22 Q10 24 6 50Z';
-  return `<svg viewBox="0 0 100 100" class="bq-cara" aria-hidden="true">
-    <path d="${fr}" fill="${cab}"/>
-    <ellipse cx="34" cy="56" rx="6" ry="8" fill="#1B1B22"/><ellipse cx="66" cy="56" rx="6" ry="8" fill="#1B1B22"/>
-    <circle cx="36.5" cy="52.5" r="2.4" fill="#fff"/><circle cx="68.5" cy="52.5" r="2.4" fill="#fff"/>
-    <path d="M40 72 Q50 84 60 72" fill="#7A2E2E" stroke="#5B2323" stroke-width="2.5" stroke-linejoin="round"/>
-    <path d="M45 75.5 Q50 80 55 75.5" fill="#FF8FA3"/></svg>`;
-}
+// ── PERFIL/PÓDIO: o boneco (desenho em boneco/desenho.js) com as insígnias como broches no peito ──
 function bonecoFig(u,pos){
-  const h=hashU(u),foto=fotoDe(u),pele=BQ_PELE[(h>>3)%BQ_PELE.length],camisa=BQ_CAMISA[(h>>5)%BQ_CAMISA.length];
   const ins=insignias(u).slice(0,6);
   const broches=ins.map((i,k)=>`<span class="broche" style="--bc:${i.cor||'#4A86E8'};animation-delay:${300+k*90}ms" title="${esc(i.t)}"><i class="ti ${i.ic}"></i></span>`).join('');
   const coroa=pos===1?`<svg class="bq-coroa" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 34 L8 8 L20 22 L30 4 L40 22 L52 8 L56 34 Z" fill="#F5C842" stroke="#B8860B" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="25" r="4" fill="#E74C3C"/><circle cx="16" cy="28" r="2.6" fill="#3B82F6"/><circle cx="44" cy="28" r="2.6" fill="#3B82F6"/></svg>`:'';
-  return `<div class="boneco${pos===1?' danca':''}" style="--bq-camisa:${camisa};--bq-pele:${pele}">
-      ${coroa}
-      <div class="bq-cabeca${foto?' com-foto':''}" style="${foto?`background-image:url(${foto})`:`background:${pele}`}">${foto?'':carinha(u)}</div>
-      <svg class="bq-corpo" viewBox="0 0 170 122" aria-hidden="true">
-        <g class="bq-braco-acena"><rect x="18" y="0" width="34" height="15" rx="7.5" fill="var(--bq-camisa)" transform="rotate(-38 50 22)"/><circle cx="24" cy="2" r="9" fill="var(--bq-pele)"/></g>
-        <g class="bq-braco-dir"><rect x="116" y="20" width="32" height="15" rx="7.5" fill="var(--bq-camisa)" transform="rotate(52 118 26)"/><circle cx="133" cy="54" r="9" fill="var(--bq-pele)"/></g>
-        <path d="M54 12 Q85 0 116 12 Q130 40 125 68 Q120 84 85 84 Q50 84 45 68 Q40 40 54 12 Z" fill="var(--bq-camisa)"/>
-        <path d="M54 12 Q85 0 116 12 Q130 40 125 68 Q120 84 85 84 Q50 84 45 68 Q40 40 54 12 Z" fill="url(#bqBrilho)" opacity=".5"/>
-        <defs><linearGradient id="bqBrilho" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-        <path d="M72 9 L85 20 L98 9" fill="#fff" opacity=".9"/>
-        <path d="M74 18 L85 23 L74 28 Z M96 18 L85 23 L96 28 Z" fill="#F2B33D" stroke="#C98A12" stroke-width="1.2" stroke-linejoin="round"/><circle cx="85" cy="23" r="3" fill="#C98A12"/>
-        <rect x="64" y="80" width="17" height="20" rx="8" fill="#56688E"/><rect x="89" y="80" width="17" height="20" rx="8" fill="#56688E"/>
-        <ellipse cx="70" cy="104" rx="16" ry="8.5" fill="#2B2F38"/><ellipse cx="100" cy="104" rx="16" ry="8.5" fill="#2B2F38"/>
-        <ellipse cx="65" cy="101" rx="5" ry="2.2" fill="#fff" opacity=".35"/><ellipse cx="95" cy="101" rx="5" ry="2.2" fill="#fff" opacity=".35"/>
-      </svg>
-      <div class="bq-broches">${broches}</div>
-    </div>`;
+  let fig='';
+  try{fig=BonecoDesenho.desenhar(cfgDe(u),{semente:u,classe:pos===1?'danca':''});}catch(e){console.warn('boneco',u,e);}
+  return `<div class="boneco" aria-label="Boneco de ${esc(nomeFunc(u))}">${coroa}${fig}<div class="bq-broches">${broches}</div></div>`;
 }
 function bonequinho(u){
   const l=ordenar(MES_ATUAL),pos=l.findIndex(([x])=>x===u)+1,pts=pos?l[pos-1][1].pts:0;
   const nv=pos===1?'ouro':pos===2?'prata':pos===3?'bronze':'azul';
-  const foto=fotoDe(u);
   return `<div class="palco">
     <div class="palco-luz"></div>
     ${bonecoFig(u,pos)}
     <div class="podio-bq ${nv}"><b>${pos?pos+'º':'—'}</b><small>${fmt(pts)} pts em dezembro</small></div>
     <div class="palco-info"><div class="p-nome" id="pf-nome">${nomeFunc(u,true)}</div>
       <div style="font-size:12px;color:var(--txt3);margin-top:3px"><span class="mono">${u}</span> · ${CARGO[FUNC_INFO[u].cargo][0]}</div>
-      <div style="display:flex;gap:6px;justify-content:center;margin-top:10px"><button class="pilula" onclick="escolherFoto()"><i class="ti ti-camera"></i> ${foto?'Trocar foto':'Pôr minha foto'}</button>${foto?'<button class="pilula" onclick="tirarFoto()"><i class="ti ti-x"></i> Tirar</button>':''}</div></div>
+      <div style="display:flex;gap:6px;justify-content:center;margin-top:10px"><button class="pilula" onclick="abrirCriador('editar')"><i class="ti ti-shirt"></i> Editar meu boneco</button></div>
+      ${typeof saldoDeEu==='function'&&u===EU?`<div class="pf-moedas"><i class="ti ti-coin"></i><span><b id="pf-moedas">${fmt(BonecoLoja.saldoVisivel(saldoDeEu()))}</b> moedas</span> · <a href="#" onclick="$('modal-perfil').classList.remove('on');irPara('loja');return false">Ir à Loja</a></div>`:''}</div>
   </div>`;
 }
 function salvarPerfil(){$('modal-perfil').classList.remove('on');toast('Na versão real, a senha nova vale no próximo acesso.');}
@@ -3151,7 +3291,245 @@ function fecharJanela(a){
 }
 document.querySelectorAll('aside.painel').forEach(a=>{document.body.appendChild(a);a.addEventListener('mousedown',e=>{if(e.target===a)fecharJanela(a);});});
 aplicarPref();aplicarFonte();pintarTelas();atualizarEu();montarMenu();renderAw();montarCadastro();renderUltima();pintarFixarTransp();if(transpFixada()&&localStorage.getItem('previa_fix_cad_t'))pegarTransp(localStorage.getItem('previa_fix_cad_t'));atualizarSino();
+
+// ══ PORTAL DO MORADOR — repartição da Central (2026-12-16) ══════════════
+// Pedidos de cadastro, conversas, contas de moradores e avisos. Dados de mentira.
+// Na versão real: só vê quem tem a função "Central" (a admin liga por pessoa) e as
+// regras do banco garantem o mesmo. Aceitar, recusar, desativar e reativar ficam
+// registrados com quem fez e quando. Nomes, e-mails e CPFs abaixo são inventados.
+const pH=h=>agora-h*60*MIN;
+const ppRosto=(pele,cab)=>`<svg viewBox="0 0 96 120" role="img" aria-label="Foto do rosto (desenho de exemplo)"><rect width="96" height="120" fill="#cfd8e3"/><path d="M12 120c2-25 17-35 36-35s34 10 36 35z" fill="#5b6b82"/><rect x="40" y="66" width="16" height="22" rx="7" fill="${pele}"/><ellipse cx="48" cy="52" rx="21" ry="25" fill="${pele}"/><path d="M26 52c-3-21 9-32 22-32s26 10 22 32c-4-11-10-16-22-16S30 41 26 52z" fill="${cab}"/></svg>`;
+const PEDIDOS=[
+  {id:41,tipo:'novo',nome:'Maria Souza',lote:'15',un:'1',email:'maria.souza@exemplo.com',tel:'22999990002',cpf:'***.***.**4-25',pele:'#C68B59',cab:'#2b1d12',casa:[['Lucas Souza','***.***.**1-07'],['Helena Souza','***.***.**8-41']],quando:pH(1.5),status:'pendente'},
+  {id:44,tipo:'novo',nome:'Luciana Duarte',lote:'9',un:'2',email:'lu.duarte@exemplo.com',tel:'22999990006',cpf:'***.***.**7-18',pele:'#E8B98F',cab:'#5a3a22',casa:[],quando:pH(.6),status:'pendente'},
+  {id:42,tipo:'novo',nome:'Ricardo Menezes',lote:'40',un:'2',email:'ricardo.m@exemplo.com',tel:'22988887777',cpf:'***.***.**0-63',pele:'#E0AC82',cab:'#6b4a2b',casa:[],quando:pH(4),status:'pendente'},
+  {id:43,tipo:'alteracao',nome:'Ana Beatriz Costa',lote:'3',un:'4',email:'anabia@exemplo.com',tel:'22999990004',cpf:'***.***.**2-90',pele:'#8D5524',cab:'#1a1a1a',casa:[['Bruno Costa','***.***.**5-12']],mudanca:[['Telefone','(22) 99999-0004','(22) 98888-1234'],['Pessoa nova na casa','—','Bruno Costa']],quando:pH(6),status:'pendente'},
+  {id:38,tipo:'novo',nome:'Pedro Albuquerque',lote:'7',un:'2',email:'pedro.alb@exemplo.com',tel:'',cpf:'***.***.**9-31',pele:'#F1C27D',cab:'#3a2a1a',casa:[['Sofia Albuquerque','***.***.**3-58']],quando:pH(30),status:'aceito',por:'rogerio',em:pH(27)},
+  {id:36,tipo:'novo',nome:'Fábio Ramos',lote:'9',un:'1',email:'fabio.r@exemplo.com',tel:'22977776666',cpf:'***.***.**6-04',pele:'#D9A066',cab:'#111',casa:[],quando:pH(52),status:'recusado',motivo:'A foto não mostra o rosto. Mande uma foto de frente, sem boné ou óculos escuros.',por:'carla',em:pH(50)}
+];
+const CONTAS=[
+  ['Pedro Albuquerque','7','2','pedro.alb@exemplo.com',3,1,'rogerio',27*60],
+  ['Rafael Monteiro','21','1','rafael.mont@exemplo.com',20,2,'carla',9*24*60],
+  ['Fernanda Rocha','18','3','fe.rocha@exemplo.com',50,3,'rogerio',15*24*60],
+  ['Gustavo Pereira','4','1','gus.pereira@exemplo.com',5*24*60,1,'carla',20*24*60],
+  ['Juliana Martins','26','2','ju.martins@exemplo.com',2*60,0,'rogerio',22*24*60],
+  ['Patrícia Nogueira','2','2','pati.nog@exemplo.com',40*24*60,2,'carla',35*24*60],
+  ['Cadu Lima','30','5','cadu.lima@exemplo.com',8*60,1,'carla',41*24*60],
+  ['João da Silva','12','3','joao.silva@exemplo.com',16*24*60,0,'rogerio',60*24*60],
+  ['Marcos Vinícius Teixeira','11','6','marcosvt@exemplo.com',90,4,'carla',75*24*60]
+].map(([nome,lote,un,email,ultMin,casa,por,desdeMin],i)=>({id:i+1,nome,lote,un,email,ultimo:agora-ultMin*MIN,casa,por,desde:agora-desdeMin*MIN,ativo:true,reg:[]}));
+CONTAS.find(c=>c.nome==='Cadu Lima').ligado='Carlos Eduardo Lima';
+CONTAS[5].ativo=false;CONTAS[5].motivo='Mudou-se do condomínio.';CONTAS[5].reg.push({t:'Conta desativada: Mudou-se do condomínio.',q:'carla',em:pH(48)});
+const CONVERSAS=[
+  {id:1,nome:'Maria Souza',lote:'15',un:'1',assunto:'Encomenda não aparece',status:'aberta',naoLidas:2,msgs:[
+    {de:'m',txt:'Boa tarde! Comprei um tênis que diz entregue ontem, mas não aparece no app.',em:pH(3.2)},
+    {de:'m',txt:'Segue o comprovante da loja.',anexo:'comprovante.pdf · 210 KB',em:pH(3.1)}]},
+  {id:2,nome:'Ana Beatriz Costa',lote:'3',un:'4',assunto:'Retirada por outra pessoa',status:'aberta',naoLidas:0,msgs:[
+    {de:'m',txt:'Meu irmão pode retirar a caixa grande hoje à noite?',em:pH(7)},
+    {de:'c',q:'rogerio',txt:'Pode sim. Peça para ele trazer um documento com foto e falar o número 1232.',em:pH(6.5)}]},
+  {id:3,nome:'João da Silva',lote:'12',un:'3',assunto:'Horário da portaria',status:'resolvida',naoLidas:0,msgs:[
+    {de:'m',txt:'A portaria entrega encomenda depois das 22h?',em:pH(50)},
+    {de:'c',q:'carla',txt:'Entregamos até as 22h. Depois disso, a partir das 6h.',em:pH(49)}]}
+];
+const AVISOS_M=[
+  {id:2,titulo:'Dedetização na portaria',txt:'Na quinta-feira, das 8h às 12h, a retirada de encomendas será pela entrada lateral.',para:'Todos os moradores',urgente:false,por:'carla',em:pH(20)},
+  {id:1,titulo:'Água desligada no lote 12',txt:'Manutenção da caixa d’água amanhã, das 9h às 15h.',para:'Lote 12',urgente:true,por:'rogerio',em:pH(70)}
+];
+// Ligação com a lista de Moradores da portaria: automática quando nome e endereço batem;
+// manual quando a portaria conhece a pessoa por outro nome (apelido, nome de casada, abreviado).
+const naPortaria=x=>x.ligado?MORADORES.find(m=>m.nome===x.ligado):MORADORES.find(m=>norm(m.nome)===norm(x.nome)&&String(m.lote)===String(x.lote)&&String(m.un)===String(x.un));
+const encDoEndereco=x=>ENC.filter(p=>(x.ligado&&p.nome===x.ligado)||(p.lote!=null?String(p.lote)===String(x.lote)&&String(p.un)===String(x.un):MORADORES.some(m=>m.nome===p.nome&&String(m.lote)===String(x.lote)&&String(m.un)===String(x.un))));
+const pedPend=()=>PEDIDOS.filter(p=>p.status==='pendente');
+const convNaoLidas=()=>CONVERSAS.reduce((s,c)=>s+(c.status==='aberta'?c.naoLidas:0),0);
+const ppData=t=>`<span class="mono" style="margin-left:auto;font-size:11px;color:var(--txt4);white-space:nowrap">${fmtData(t)}</span>`;
+const ppMiniEnc=x=>{const l=encDoEndereco(x);return l.length?`<div class="mini-l">${l.map(p=>`<div><span class="mono">#${p.numero}</span>${esc(p.empresa)}<span class="local">${esc(p.local)}</span></div>`).join('')}</div>`:'<div class="nada">Nada esperando na portaria.</div>';};
+
+
+const ppBtMor=(alvo,id,o)=>`<button type="button" class="pp-sug-it" onclick="ppLigar('${alvo}',${id},${MORADORES.indexOf(o)})"><i class="ti ti-link"></i><span><b>${esc(o.nome)}</b><small>Lote ${esc(o.lote)} · Unidade ${esc(o.un)}</small></span><span class="pp-sug-acao">Ligar</span></button>`;
+function ppLigacao(alvo,x){
+  const m=naPortaria(x);let h;
+  if(m){const outro=String(m.lote)!==String(x.lote)||String(m.un)!==String(x.un),dif=norm(m.nome)!==norm(x.nome);
+    h=`<div class="pp-conf ${outro?'alerta':'ok'}"><i class="ti ti-${outro?'alert-triangle':x.ligado?'link':'circle-check'}"></i><span>${x.ligado?'Ligado a':'Confere com'} <b>${esc(m.nome)}</b>, lote ${esc(m.lote)} · unidade ${esc(m.un)}, da lista de Moradores da portaria.${dif?' No portal o nome é '+esc(x.nome)+'.':''}${outro?' Atenção: o endereço é diferente do que está no pedido.':''} As encomendas cadastradas com esse nome aparecem para este morador.</span></div>
+      <div class="pp-liga-bts"><button type="button" class="pilula" onclick="ppAbrirBusca('${alvo}',${x.id})"><i class="ti ti-arrows-exchange"></i> Ligar a outro</button>${x.ligado?`<button type="button" class="pilula" onclick="ppLigar('${alvo}',${x.id},-1)"><i class="ti ti-unlink"></i> Desfazer ligação</button>`:''}</div>`;}
+  else{const sug=MORADORES.filter(o=>String(o.lote)===String(x.lote)&&String(o.un)===String(x.un));
+    h=`<div class="pp-conf alerta"><i class="ti ti-alert-triangle"></i><span>Não achei <b>${esc(x.nome)}</b> nesse endereço na lista de Moradores da portaria. Se a portaria conhece a pessoa por outro nome, ligue ao cadastro certo.</span></div>
+      ${sug.length?`<div class="pp-sug-rot">No mesmo endereço, na lista da portaria</div><div class="pp-sug">${sug.map(o=>ppBtMor(alvo,x.id,o)).join('')}</div>`:''}
+      <div class="pp-liga-bts"><button type="button" class="pilula" onclick="ppAbrirBusca('${alvo}',${x.id})"><i class="ti ti-search"></i> Procurar na lista da portaria</button></div>
+      ${alvo==='p'&&x.tipo==='novo'&&x.status==='pendente'?'<div class="dica-p">Se aceitar sem ligar, a pessoa entra como morador novo na lista da portaria.</div>':''}`;}
+  return `<div class="pp-liga">${h}<div id="pp-busca-${alvo}"></div></div>`;
+}
+function ppAbrirBusca(alvo,id){
+  $('pp-busca-'+alvo).innerHTML=`<div class="busca-local" style="margin-top:10px"><i class="ti ti-search"></i><input id="pp-busca-q" placeholder="Nome, lote ou lote e unidade (12 3)" autocomplete="off"/></div><div class="pp-sug" id="pp-busca-res" style="margin-top:8px"></div>`;
+  const i=$('pp-busca-q');i.oninput=()=>ppListarBusca(alvo,id);i.focus();ppListarBusca(alvo,id);
+}
+function ppListarBusca(alvo,id){
+  const q=$('pp-busca-q').value.trim(),l=q?MORADORES.filter(m=>casaMor(m,q)).slice(0,8):[];
+  $('pp-busca-res').innerHTML=q?(l.length?l.map(o=>ppBtMor(alvo,id,o)).join(''):'<div class="nada">Ninguém com esse nome ou endereço na lista.</div>'):'<div class="dica-p" style="margin-top:0">Digite o nome que a portaria conhece ou o lote.</div>';
+}
+function ppLigar(alvo,id,i){
+  const x=(alvo==='p'?PEDIDOS:CONTAS).find(y=>y.id===id),m=i>=0?MORADORES[i]:null;if(!x)return;
+  x.ligado=m?m.nome:null;(x.reg=x.reg||[]).push({t:m?'Ligado a '+m.nome+' (lista da portaria)':'Ligação desfeita',q:EU,em:Date.now()});
+  toast(m?`Ligado a ${m.nome}. Fica registrado quem ligou.`:'Ligação desfeita.');
+  if(alvo==='p'){renderPcad();abrirPedido(id);}else{renderPcontas();abrirConta(id);}
+}
+
+// ── Pedidos de cadastro ──
+let pcAba='novos',pcSel=null;
+function setPcAba(v){pcAba=v;renderPcad();}
+function renderPcad(){
+  const F={novos:p=>p.status==='pendente'&&p.tipo==='novo',alteracoes:p=>p.status==='pendente'&&p.tipo==='alteracao',aceitos:p=>p.status==='aceito',recusados:p=>p.status==='recusado'};
+  $('pc-abas').innerHTML=abasHtml([['novos','Contas novas',PEDIDOS.filter(F.novos).length],['alteracoes','Alterações',PEDIDOS.filter(F.alteracoes).length],['aceitos','Aceitos',PEDIDOS.filter(F.aceitos).length],['recusados','Recusados',PEDIDOS.filter(F.recusados).length]],pcAba,'setPcAba');
+  $('pc-conta').textContent=pedPend().length?pedPend().length+' esperando resposta':'tudo respondido';
+  const l=PEDIDOS.filter(F[pcAba]).sort((a,b)=>b.quando-a.quando);
+  $('pc-lista').innerHTML=`<div class="lg cab-l"><span class="flex">Quem pediu</span><span style="--w:70px">L / U</span><span style="--w:110px" class="opc">Pessoas na casa</span><span style="--w:130px" class="opc2">Lista da portaria</span><span style="--w:70px" class="dir-t">Enviado</span></div>`+
+    (l.length?l.map((p,i)=>{const ok=naPortaria(p);return`<div class="lg${p.id===pcSel?' sel':''}" style="animation-delay:${i*18}ms" onclick="abrirPedido(${p.id})"><span class="flex"><span class="nome">${esc(p.nome)}</span><span class="sub2">${p.tipo==='novo'?'Conta nova':'Quer mudar: '+esc(p.mudanca.map(m=>m[0].toLowerCase()).join(', '))}</span></span><span style="--w:70px" class="lu">${esc(p.lote)} / ${esc(p.un)}</span><span style="--w:110px" class="opc dim">${p.casa.length+1}</span><span style="--w:130px" class="opc2"><span class="pp-tag ${ok?'ok':'alerta'}"><i class="ti ti-${p.ligado?'link':ok?'circle-check':'alert-triangle'}"></i>${p.ligado?'Ligado':ok?'Confere':'Não achei'}</span></span><span style="--w:70px" class="dir-t dim">${ha(p.quando)}</span></div>`;}).join(''):`<div class="pp-vazio"><i class="ti ti-mood-check"></i>Nenhum pedido aqui.</div>`);
+}
+function abrirPedido(id){
+  const p=PEDIDOS.find(x=>x.id===id);if(!p)return;pcSel=id;if(telaAtual==='pcad')renderPcad();
+  const ok=naPortaria(p),pend=p.status==='pendente';
+  painelAbrir('pcad',cabP('pcad',`<span style="font-size:13px;color:var(--txt3)">Pedido nº ${p.id} · enviado há ${ha(p.quando)}</span>`)+`
+    <div class="painel-corpo">
+      <div class="pp-topo"><div class="pp-foto">${ppRosto(p.pele,p.cab)}</div><div style="min-width:0"><div class="p-nome">${esc(p.nome)}</div><div class="lu" style="margin-top:4px">Lote ${esc(p.lote)} · Unidade ${esc(p.un)}</div><span class="pp-tag" style="margin-top:8px">${p.tipo==='novo'?'Conta nova':'Pedido de alteração'}</span></div></div>
+      <div class="rot">Lista de Moradores da portaria</div>${ppLigacao('p',p)}
+      ${p.tipo==='alteracao'?`<div class="rot">O que quer mudar</div><table class="pp-tab"><tr><th>O quê</th><th>Hoje</th><th>Pedido</th></tr>${p.mudanca.map(m=>`<tr><td>${esc(m[0])}</td><td class="dim">${esc(m[1])}</td><td>${esc(m[2])}</td></tr>`).join('')}</table>`:''}
+      <div class="rot">Dados</div>
+      <div class="dados"><div><small>E-mail</small><span class="pp-quebra">${esc(p.email)}</span></div><div><small>Telefone</small><span class="mono">${p.tel?fmtTel(p.tel):'—'}</span></div><div><small>CPF</small><span class="mono">${esc(p.cpf)}</span></div><div><small>Pessoas na casa</small><span class="mono">${p.casa.length+1}</span></div></div>
+      <button class="pilula" style="margin-top:8px" onclick="toast('Na versão real, mostra o CPF completo e registra que você viu.')"><i class="ti ti-eye"></i> Ver CPF completo</button>
+      <div class="rot">Pessoas na casa</div>${p.casa.length?`<div class="mini-l">${p.casa.map(([n,c])=>`<div><i class="ti ti-user" style="color:var(--txt3)"></i>${esc(n)}<span class="mono" style="margin-left:auto;font-size:12px;color:var(--txt3)">${esc(c)}</span></div>`).join('')}</div>`:'<div class="nada">Só quem pediu.</div>'}
+      <div class="rot">Registro</div><div class="mini-l"><div><i class="ti ti-send" style="color:var(--txt3)"></i>Enviado pelo portal${ppData(p.quando)}</div>${(p.reg||[]).map(r=>`<div><i class="ti ti-link" style="color:var(--txt3)"></i><span style="overflow:hidden;text-overflow:ellipsis">${esc(r.t)} (${nomeFunc(r.q)})</span>${ppData(r.em)}</div>`).join('')}${p.por?`<div><i class="ti ti-${p.status==='aceito'?'circle-check':'circle-x'}" style="color:var(--txt3)"></i>${p.status==='aceito'?'Aceito':'Recusado'} por ${nomeFunc(p.por)}${ppData(p.em)}</div>`:''}</div>
+      ${p.status==='recusado'?`<div class="pp-conf alerta"><i class="ti ti-message-report"></i><span>Motivo enviado ao morador: ${esc(p.motivo)}</span></div>`:''}
+      <div id="pp-recusa"></div>
+    </div>
+    <div class="painel-pe">${pend?`<button class="btn pri" style="flex:1" onclick="aceitarPedido(${p.id})"><i class="ti ti-circle-check"></i> ${p.tipo==='novo'?'Aceitar e liberar a conta':'Aceitar a alteração'}</button><button class="btn" onclick="pedirRecusa(${p.id})"><i class="ti ti-circle-x"></i> Recusar</button>`:`<span style="font-size:13px;color:var(--txt3)">${p.status==='aceito'?'Pedido aceito.':'Pedido recusado.'} Nada mais a fazer.</span>`}</div>`);
+}
+const MOTIVOS_RECUSA=['A foto não mostra o rosto. Mande uma foto de frente, sem boné ou óculos escuros.','O endereço não confere com o cadastro do condomínio. Procure a portaria.','Já existe uma conta para esse CPF.'];
+function pedirRecusa(id){
+  $('pp-recusa').innerHTML=`<div class="rot">Por que recusar? <small class="rot-dir">o morador recebe esse motivo</small></div>
+    <div class="pp-motivos">${MOTIVOS_RECUSA.map((m,i)=>`<label class="pp-motivo"><input type="radio" name="pp-mot" value="${i}" ${i===0?'checked':''}/> <span>${esc(m)}</span></label>`).join('')}<label class="pp-motivo"><input type="radio" name="pp-mot" value="x"/> <span>Outro motivo</span></label></div>
+    <textarea class="campo" id="pp-mot-txt" rows="2" placeholder="Escreva o motivo (se for outro)" style="margin-top:8px"></textarea>
+    <button class="btn" style="margin-top:10px;border-color:var(--c-erro);color:var(--c-erro)" onclick="recusarPedido(${id})"><i class="ti ti-circle-x"></i> Confirmar recusa</button>`;
+  $('pp-recusa').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function recusarPedido(id){
+  const p=PEDIDOS.find(x=>x.id===id),v=(document.querySelector('input[name=pp-mot]:checked')||{}).value;
+  const motivo=v==='x'?String($('pp-mot-txt').value||'').trim():MOTIVOS_RECUSA[+v];
+  if(!motivo){$('pp-mot-txt').focus();toast('Escreva o motivo.');return;}
+  Object.assign(p,{status:'recusado',motivo,por:EU,em:Date.now()});
+  toast(p.nome.split(' ')[0]+' recebe o motivo por e-mail e no portal.');montarMenu();renderPcad();abrirPedido(id);
+}
+function aceitarPedido(id){
+  const p=PEDIDOS.find(x=>x.id===id),novoNaPortaria=p.tipo==='novo'&&!naPortaria(p);Object.assign(p,{status:'aceito',por:EU,em:Date.now()});
+  if(novoNaPortaria)MORADORES.push({nome:p.nome,lote:p.lote,un:p.un,tel:p.tel||'',por:EU});
+  if(p.tipo==='novo')CONTAS.unshift({id:Math.max(0,...CONTAS.map(c=>c.id))+1,nome:p.nome,lote:p.lote,un:p.un,email:p.email,ligado:p.ligado||null,ultimo:null,casa:p.casa.length,por:EU,desde:Date.now(),ativo:true,reg:[]});
+  toast(p.tipo==='novo'?`Conta de ${p.nome.split(' ')[0]} liberada${novoNaPortaria?' e incluída na lista de Moradores da portaria':''}. Recebe um e-mail avisando.`:'Alteração aceita. Os dados do morador foram atualizados.');
+  montarMenu();renderPcad();abrirPedido(id);
+}
+RENDER.pcad=renderPcad;
+
+// ── Contas de moradores (não abre a lista inteira: só a busca) ──
+let pctSel=null,ctUltimas=false;
+function renderPcontas(){
+  const q=$('ct-q').value.trim();
+  $('ct-conta').textContent=fmt(CONTAS.filter(c=>c.ativo).length)+' contas ativas';
+  if(!q&&!ctUltimas){$('ct-lista').innerHTML=`<div class="pp-vazio"><i class="ti ti-search"></i><span>Busque por lote, unidade ou nome.<br/><small>A lista não abre inteira: são milhares de contas e cada página gasta leituras do banco.</small></span><button class="pilula" onclick="ctUltimas=true;renderPcontas()"><i class="ti ti-clock"></i> Ver as 10 últimas liberadas</button></div>`;return;}
+  const l=(q?CONTAS.filter(c=>casaMor(c,q)):CONTAS.slice().sort((a,b)=>b.desde-a.desde).slice(0,10));
+  $('ct-lista').innerHTML=`<div class="lg cab-l"><span class="flex">Morador</span><span style="--w:70px">L / U</span><span style="--w:190px" class="opc">E-mail</span><span style="--w:120px">Último acesso</span></div>`+
+    (l.length?l.map((c,i)=>`<div class="lg${c.id===pctSel?' sel':''}" style="animation-delay:${i*18}ms" onclick="abrirConta(${c.id})"><span class="flex"><span class="nome"${c.ativo?'':' style="color:var(--txt3);text-decoration:line-through"'}>${esc(c.nome)}</span>${c.ativo?'':'<span class="sub2">Conta desativada</span>'}</span><span style="--w:70px" class="lu">${esc(c.lote)} / ${esc(c.un)}</span><span style="--w:190px" class="opc dim">${esc(c.email)}</span><span style="--w:120px" class="dim">${c.ultimo?'há '+ha(c.ultimo):'ainda não entrou'}</span></div>`).join(''):`<div class="pp-vazio"><i class="ti ti-user-question"></i>Ninguém com conta nessa busca.</div>`)+
+    (!q?`<div class="dica-p" style="padding:10px 12px">Mostrando as 10 últimas contas liberadas. <a href="#" onclick="ctUltimas=false;renderPcontas();return false">Fechar</a></div>`:'');
+}
+function abrirConta(id){
+  const c=CONTAS.find(x=>x.id===id);if(!c)return;pctSel=id;if(telaAtual==='pcontas')renderPcontas();
+  painelAbrir('pcontas',cabP('pcontas',`<span style="font-size:13px;color:var(--txt3)">Conta desde ${new Date(c.desde).toLocaleDateString('pt-BR',{day:'numeric',month:'short',year:'numeric'})}</span>`)+`
+    <div class="painel-corpo">
+      <div class="p-nome">${esc(c.nome)}</div><div class="lu" style="margin-top:4px">Lote ${esc(c.lote)} · Unidade ${esc(c.un)}</div>
+      ${c.ativo?'':`<div class="pp-conf alerta"><i class="ti ti-lock"></i><span>Conta desativada: ${esc(c.motivo||'')}</span></div>`}
+      <div class="dados"><div><small>E-mail</small><span class="pp-quebra">${esc(c.email)}</span></div><div><small>Último acesso</small><span>${c.ultimo?fmtData(c.ultimo):'Ainda não entrou'}</span></div><div><small>Pessoas na casa</small><span class="mono">${c.casa+1}</span></div><div><small>Liberada por</small><span>${nomeFunc(c.por)}</span></div></div>
+      <div class="dica-p">O último acesso é atualizado uma vez por dia, para não gastar a cota do banco.</div>
+      <div class="rot">Lista de Moradores da portaria</div>${ppLigacao('c',c)}
+      <div class="rot">Esperando na portaria</div>${ppMiniEnc(c)}
+      <div class="rot">Registro</div><div class="mini-l"><div><i class="ti ti-circle-check" style="color:var(--txt3)"></i>Conta liberada por ${nomeFunc(c.por)}${ppData(c.desde)}</div>${c.reg.map(r=>`<div><i class="ti ti-history" style="color:var(--txt3)"></i><span style="overflow:hidden;text-overflow:ellipsis">${esc(r.t)} (${nomeFunc(r.q)})</span>${ppData(r.em)}</div>`).join('')}</div>
+      <div id="ct-desativa"></div>
+    </div>
+    <div class="painel-pe"><button class="btn" style="flex:1" onclick="toast('Na versão real, ${esc(c.nome.split(' ')[0])} recebe um e-mail com o link para criar uma senha nova.')"><i class="ti ti-key"></i> Mandar link de nova senha</button>
+      ${c.ativo?`<button class="btn" onclick="pedirDesativar(${c.id})"><i class="ti ti-lock"></i> Desativar</button>`:`<button class="btn pri" onclick="reativarConta(${c.id})"><i class="ti ti-lock-open"></i> Reativar</button>`}</div>`);
+}
+function pedirDesativar(id){
+  $('ct-desativa').innerHTML=`<div class="rot">Por que desativar? <small class="rot-dir">fica no registro</small></div><input class="campo" id="ct-mot" placeholder="Ex.: mudou-se do condomínio"/>
+    <div class="dica-p">A pessoa sai do portal na hora e não consegue entrar de novo até alguém reativar.</div>
+    <button class="btn" style="margin-top:10px;border-color:var(--c-erro);color:var(--c-erro)" onclick="desativarConta(${id})"><i class="ti ti-lock"></i> Confirmar</button>`;
+  setTimeout(()=>{if(!$('ct-mot'))return;$('ct-mot').focus();$('ct-desativa').scrollIntoView({block:'nearest',behavior:'smooth'});},50);
+}
+function desativarConta(id){
+  const c=CONTAS.find(x=>x.id===id),m=$('ct-mot').value.trim();if(!m){$('ct-mot').focus();toast('Escreva o motivo.');return;}
+  c.ativo=false;c.motivo=m;c.reg.push({t:'Conta desativada: '+m,q:EU,em:Date.now()});toast('Conta desativada.');renderPcontas();abrirConta(id);
+}
+function reativarConta(id){const c=CONTAS.find(x=>x.id===id);c.ativo=true;c.reg.push({t:'Conta reativada',q:EU,em:Date.now()});toast('Conta reativada.');renderPcontas();abrirConta(id);}
+RENDER.pcontas=renderPcontas;
+
+// ── Conversas ──
+let cvAba='aberta',cvSel=null;
+function setCvAba(v){cvAba=v;renderPconv();}
+function renderPconv(){
+  $('cv-abas').innerHTML=abasHtml([['aberta','Abertas',CONVERSAS.filter(c=>c.status==='aberta').length],['resolvida','Resolvidas',CONVERSAS.filter(c=>c.status==='resolvida').length]],cvAba,'setCvAba');
+  const n=convNaoLidas();$('cv-conta').textContent=n?n+(n>1?' mensagens novas':' mensagem nova'):'nada novo';
+  const l=CONVERSAS.filter(c=>c.status===cvAba).sort((a,b)=>b.msgs.at(-1).em-a.msgs.at(-1).em);
+  $('cv-lista').innerHTML=`<div class="lg cab-l"><span class="flex">Conversa</span><span style="--w:70px">L / U</span><span style="--w:70px" class="dir-t">Última</span></div>`+
+    (l.length?l.map((c,i)=>{const u=c.msgs.at(-1);return`<div class="lg${c.id===cvSel?' sel':''}" style="animation-delay:${i*18}ms" onclick="abrirConversa(${c.id})"><span class="flex"><span class="nome">${esc(c.nome)} <span class="dim" style="font-size:12.5px">· ${esc(c.assunto)}</span></span><span class="sub2">${u.de==='c'?'Equipe: ':''}${esc(u.txt)}</span></span><span style="--w:70px" class="lu">${esc(c.lote)} / ${esc(c.un)}</span><span style="--w:70px" class="dir-t">${c.naoLidas?`<span class="pp-nl">${c.naoLidas}</span>`:`<span class="dim">${ha(u.em)}</span>`}</span></div>`;}).join(''):`<div class="pp-vazio"><i class="ti ti-messages"></i>Nenhuma conversa aqui.</div>`);
+}
+function abrirConversa(id){
+  const c=CONVERSAS.find(x=>x.id===id);if(!c)return;cvSel=id;c.naoLidas=0;montarMenu();if(telaAtual==='pconversas')renderPconv();
+  painelAbrir('pconversas',cabP('pconversas',`<span style="font-size:13px;color:var(--txt3)">${esc(c.assunto)}</span>`)+`
+    <div class="painel-corpo">
+      <div class="p-nome">${esc(c.nome)}</div><div class="lu" style="margin-top:4px">Lote ${esc(c.lote)} · Unidade ${esc(c.un)}</div>
+      <div class="rot">Esperando na portaria</div>${ppMiniEnc(c)}
+      <div class="rot">Mensagens</div>
+      <div class="pp-chat" id="cv-chat">${c.msgs.map(m=>`<div class="pp-msg ${m.de}"><span>${esc(m.txt)}</span>${m.anexo?`<button type="button" class="pp-anexo" onclick="toast('Na versão real, baixa o arquivo.')"><i class="ti ti-paperclip"></i>${esc(m.anexo)}</button>`:''}<small>${m.de==='c'?nomeFunc(m.q)+' · ':''}${fmtData(m.em)}</small></div>`).join('')}</div>
+    </div>
+    <div class="painel-pe pp-resp">${c.status==='aberta'?`<button class="btn-ic" title="Anexar foto ou PDF de até 600 KB" onclick="toast('Na versão real, anexa foto (reduzida) ou PDF de até 600 KB.')"><i class="ti ti-paperclip"></i></button><input class="campo" id="cv-txt" placeholder="Escreva a resposta" autocomplete="off"/><button class="btn pri" onclick="responderConversa(${c.id})" title="Enviar"><i class="ti ti-send"></i></button><button class="btn" title="Marcar como resolvida" onclick="resolverConversa(${c.id})"><i class="ti ti-check"></i></button>`:`<span style="font-size:13px;color:var(--txt3);flex:1">Conversa resolvida.</span><button class="btn" onclick="reabrirConversa(${c.id})"><i class="ti ti-arrow-back-up"></i> Reabrir</button>`}</div>`);
+  const ch=$('cv-chat');if(ch&&ch.lastElementChild)ch.lastElementChild.scrollIntoView({block:'nearest'});
+  const t=$('cv-txt');if(t)t.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();responderConversa(id);}};
+}
+function responderConversa(id){
+  const t=$('cv-txt'),v=t.value.trim();if(!v){t.focus();return;}
+  CONVERSAS.find(x=>x.id===id).msgs.push({de:'c',q:EU,txt:v,em:Date.now()});renderPconv();abrirConversa(id);setTimeout(()=>$('cv-txt')&&$('cv-txt').focus(),60);
+}
+function resolverConversa(id){CONVERSAS.find(x=>x.id===id).status='resolvida';toast('Conversa resolvida. Se o morador responder, ela reabre sozinha.');cvAba='aberta';painelFechar('pconversas');renderPconv();}
+function reabrirConversa(id){CONVERSAS.find(x=>x.id===id).status='aberta';cvAba='aberta';renderPconv();abrirConversa(id);}
+RENDER.pconversas=renderPconv;
+
+// ── Avisos aos moradores ──
+function renderPavisos(){
+  $('av-conta').textContent=AVISOS_M.length+' publicados';
+  $('av-lista').innerHTML=`<div class="lg cab-l"><span class="flex">Aviso</span><span style="--w:150px" class="opc">Para quem</span><span style="--w:130px" class="opc2">Quem publicou</span><span style="--w:70px" class="dir-t">Quando</span></div>`+
+    (AVISOS_M.length?AVISOS_M.slice().sort((a,b)=>b.em-a.em).map((a,i)=>`<div class="lg" style="animation-delay:${i*18}ms" onclick="abrirAviso(${a.id})"><span class="flex"><span class="nome">${a.urgente?'<span class="pp-tag alerta" style="margin-right:6px">Urgente</span>':''}${esc(a.titulo)}</span><span class="sub2">${esc(a.txt)}</span></span><span style="--w:150px" class="opc dim">${esc(a.para)}</span><span style="--w:130px" class="opc2 dim">${nomeFunc(a.por)}</span><span style="--w:70px" class="dir-t dim">${ha(a.em)}</span></div>`).join(''):`<div class="pp-vazio"><i class="ti ti-speakerphone"></i>Nenhum aviso publicado.</div>`);
+}
+function abrirAviso(id){
+  const a=id==null?null:AVISOS_M.find(x=>x.id===id),lote=a&&a.para.startsWith('Lote ');
+  painelAbrir('pavisos',cabP('pavisos',`<span style="font-size:14px">${a?'Aviso publicado':'Novo aviso'}</span>`)+`
+    <div class="painel-corpo"><div class="form-p">
+      <label class="lbl">Título</label><input class="campo" id="av-tit" maxlength="60" value="${a?esc(a.titulo):''}" placeholder="Ex.: Portaria fechada para reforma"/>
+      <label class="lbl">Mensagem</label><textarea class="campo" id="av-txt" rows="4" maxlength="400" placeholder="O que os moradores precisam saber">${a?esc(a.txt):''}</textarea>
+      <label class="lbl">Para quem</label><div class="linha2"><select class="campo" id="av-para" onchange="$('av-lote').style.display=this.value==='lote'?'block':'none'"><option value="todos">Todos os moradores</option><option value="lote" ${lote?'selected':''}>Um lote</option></select><input class="campo mono" id="av-lote" inputmode="numeric" placeholder="Nº do lote" value="${lote?esc(a.para.slice(5)):''}" style="${lote?'':'display:none'}"/></div>
+      <label class="interruptor"><input type="checkbox" id="av-urg" ${a&&a.urgente?'checked':''}/> Urgente (aparece em destaque no início do app)</label>
+      ${a?`<div class="dica-p">Publicado por ${nomeFunc(a.por)} em ${fmtData(a.em)}.</div>`:'<div class="dica-p">Aparece para os moradores na próxima vez que abrirem o app. No plano gratuito não chega notificação no celular.</div>'}
+    </div></div>
+    <div class="painel-pe"><button class="btn pri" onclick="publicarAviso(${a?a.id:'null'})"><i class="ti ti-speakerphone"></i> ${a?'Salvar':'Publicar'}</button>${a?`<button class="btn" title="Apagar aviso" onclick="apagarAviso(${a.id})"><i class="ti ti-trash"></i></button>`:''}</div>`);
+  if(!a)setTimeout(()=>$('av-tit')&&$('av-tit').focus(),200);
+}
+function publicarAviso(id){
+  const t=$('av-tit').value.trim(),x=$('av-txt').value.trim(),lote=$('av-lote').value.trim(),porLote=$('av-para').value==='lote';
+  if(!t){$('av-tit').focus();toast('Falta o título.');return;}if(!x){$('av-txt').focus();toast('Falta a mensagem.');return;}
+  if(porLote&&!/^\d+$/.test(lote)){$('av-lote').focus();toast('Escreva o número do lote.');return;}
+  const d={titulo:t,txt:x,para:porLote?'Lote '+lote:'Todos os moradores',urgente:$('av-urg').checked};
+  if(id==null){AVISOS_M.push({id:Date.now(),...d,por:EU,em:Date.now()});toast('Aviso publicado.');}else{Object.assign(AVISOS_M.find(a=>a.id===id),d);toast('Aviso salvo.');}
+  painelFechar('pavisos');renderPavisos();
+}
+function apagarAviso(id){const i=AVISOS_M.findIndex(x=>x.id===id);if(i>=0)AVISOS_M.splice(i,1);painelFechar('pavisos');renderPavisos();toast('Aviso apagado.');}
+RENDER.pavisos=renderPavisos;
+window.PP_OK=true; // dados do Portal prontos: o menu já pode mostrar os números
+
 (()=>{const m=sessionStorage.getItem('previa_modo');if(m)entrarModo(m);else abrirModos();})();
 </script>
+<script src="boneco/telas.js"></script>
 </body>
 </html>
