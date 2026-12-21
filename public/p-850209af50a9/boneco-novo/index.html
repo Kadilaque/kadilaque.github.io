@@ -1,0 +1,132 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Criador de boneco — teste com as peças do ChatGPT</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--fundo:#121826;--card:#1b2233;--borda:#2a3349;--txt:#e6e9ef;--fraco:#97a0b3;--acento:#F2B33D}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",sans-serif;background:var(--fundo);color:var(--txt)}
+header{padding:18px 24px 6px}h1{font-size:18px;font-weight:600;margin:0}header p{margin:4px 0 0;color:var(--fraco);font-size:13px}
+main{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:22px;padding:14px 24px 24px;align-items:start}
+.palco{background:radial-gradient(circle at 50% 35%,#26304a,#161d2c 70%);border:1px solid var(--borda);border-radius:18px;padding:14px;position:sticky;top:12px}
+.palco canvas{width:100%;height:auto;display:block}
+.acoes{display:flex;gap:8px;justify-content:center;margin-top:8px}
+button{font:inherit;color:inherit;background:#232c41;border:1px solid var(--borda);border-radius:999px;padding:7px 14px;cursor:pointer}
+button:hover{border-color:#46526f}
+.grupo{background:var(--card);border:1px solid var(--borda);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.grupo h2{font-size:12.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--fraco);margin:0 0 9px}
+.ops{display:flex;flex-wrap:wrap;gap:7px}
+.op{border-radius:10px;padding:6px 11px;font-size:13px}
+.op.sel{border-color:var(--acento);box-shadow:0 0 0 1px var(--acento) inset}
+.cor{width:28px;height:28px;border-radius:50%;padding:0;border:2px solid #0000;box-shadow:0 0 0 1px #0006 inset}
+.cor.sel{border-color:var(--acento)}
+.galera{display:flex;flex-wrap:wrap;gap:10px;padding:0 24px 30px}
+.galera canvas{width:150px;height:auto;background:#1b2233;border:1px solid var(--borda);border-radius:14px}
+h3{font-size:14px;font-weight:600;margin:4px 24px 10px}
+@media (max-width:720px){main{grid-template-columns:1fr}.palco{position:static}}
+</style><meta name="robots" content="noindex,nofollow"/>
+<style>
+#portao{position:fixed;inset:0;z-index:999;background:#121212;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;color:#FAFAFA}
+#portao form{width:min(340px,86vw);display:flex;flex-direction:column;gap:12px}
+#portao img{width:44px;height:44px;border-radius:12px;background:#fff;object-fit:contain}
+#portao h1{font-weight:400;font-size:20px;margin:6px 0 0}
+#portao p{font-size:13px;color:#898989;margin:0 0 6px}
+#portao input{height:44px;border-radius:8px;border:1px solid #393939;background:transparent;color:#FAFAFA;padding:0 14px;font-size:15px;outline:none}
+#portao input:focus{border-color:#4A9EE8}
+#portao button{height:44px;border-radius:9999px;border:0;background:#4A9EE8;color:#0b1a2a;font-size:15px;font-weight:500;cursor:pointer}
+#portao .erro{color:#F87171;font-size:13px;min-height:18px}
+body.trancado{overflow:hidden}
+</style>
+</head><body data-tema="escuro" class="trancado">
+<div id="portao"><form id="portao-f"><img src="../cisne.jpg" alt=""/><h1>Prévia do visual novo</h1><p>Acesso só para convidados. Digite a senha que você recebeu.</p>
+<input id="portao-s" type="password" placeholder="Senha" autocomplete="off" autofocus/><button>Entrar</button><div class="erro" id="portao-e"></div></form></div>
+<script>
+(function(){
+  var H="b6a34ddef5ee833bdb0a8f450733a3a6bbab32b21d4a37867aec321355a9f507",K="previa_ok",p=document.getElementById("portao");
+  function abrir(){p.remove();document.body.classList.remove("trancado");}
+  if(sessionStorage.getItem(K)===H)return abrir();
+  document.getElementById("portao-f").onsubmit=async function(e){
+    e.preventDefault();
+    var t=new TextEncoder().encode(document.getElementById("portao-s").value.trim().toLowerCase());
+    var h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",t))].map(function(b){return b.toString(16).padStart(2,"0")}).join("");
+    if(h===H){sessionStorage.setItem(K,H);abrir();}else{document.getElementById("portao-e").textContent="Senha errada.";}
+  };
+})();
+</script>
+<header><h1>Criador de boneco: teste com as peças do ChatGPT</h1>
+<p>Só um teste, nada é gravado. Cores e combinações são feitas pelo código em cima das peças cinza.</p></header>
+<main>
+  <div class="palco"><canvas id="palco"></canvas>
+    <div class="acoes"><button id="sortear">Sortear</button></div></div>
+  <div id="controles"></div>
+</main>
+<h3>Bonecos sorteados</h3><div class="galera" id="galera"></div>
+<script src="pecas/prontas/pecas.js"></script>
+<script>
+const PELES=['#ffdbb4','#edb98a','#d08b5b','#ae5d29','#8d5524','#614335'];
+const CAB_CORES=['#2c1b18','#4a312c','#724133','#a55728','#b58143','#d6b370','#c93305','#e8e1e1','#ecdcbf','#f59797','#6c5ce7','#00b894'];
+const ROUPA=['#2A52C4','#E2E8F0','#1F2937','#DC2626','#16A34A','#F59E0B','#7C3AED','#EC4899','#0EA5E9','#A16207','#64748B','#3B5BA5'];
+const OP={
+  olhos:[['olhos-normal','Normal'],['olhos-feliz','Feliz'],['olhos-piscando','Piscando'],['olhos-surpreso','Surpreso']],
+  boca:[['boca-sorriso','Sorriso'],['boca-sorrisao','Sorrisão'],['boca-normal','Leve'],['boca-seria','Séria']],
+  cabelo:[['','Careca'],['cabelo-curto-liso','Curto liso'],['cabelo-curto-cacheado','Cacheado'],['cabelo-raspado','Raspado'],['cabelo-black-power','Black power'],['cabelo-coque','Coque'],['cabelo-chanel','Chanel'],['cabelo-comprido-liso','Comprido'],['cabelo-dreads','Dreads']],
+  oculos:[['','Sem óculos'],['oculos-grau','De grau'],['oculos-grau-redondo','Redondo'],['oculos-redondinho','Dourado']],
+  cima:[['','Sem camisa'],['cima-camiseta','Camiseta']],
+  baixo:[['baixo-reta','Calça reta'],['baixo-bermuda','Bermuda']],
+  pes:[['','Descalço'],['pes-tenis','Tênis']]
+};
+const NOMES={pele:'Pele',olhos:'Olhos',boca:'Boca',cabelo:'Cabelo',cabeloCor:'Cor do cabelo',oculos:'Óculos',cima:'Parte de cima',cimaCor:'Cor da camiseta',baixo:'Parte de baixo',baixoCor:'Cor da calça',pes:'Calçado',pesCor:'Cor do tênis'};
+let cfg={pele:PELES[1],olhos:'olhos-normal',boca:'boca-sorriso',cabelo:'cabelo-curto-liso',cabeloCor:CAB_CORES[1],oculos:'',cima:'cima-camiseta',cimaCor:ROUPA[1],baixo:'baixo-reta',baixoCor:ROUPA[11],pes:'pes-tenis',pesCor:ROUPA[2]};
+
+// ── imagens ──
+const IMG={};
+let W=0,H=0;
+function pixels(img){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const x=c.getContext('2d');x.drawImage(img,0,0);return{c,x,d:x.getImageData(0,0,c.width,c.height)};}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+// Pinta: os cinzas da peça viram a cor (o cinza base = a cor; mais escuro = sombra; mais claro = luz).
+// Pixels com cor própria (olhos, boca, ouro) e o branco puro da sola ficam como estão.
+const TINTA=new Map();
+async function tingida(nome,cor){
+  const k=nome+'|'+(cor||'');if(TINTA.has(k))return TINTA.get(k);
+  const p=(async()=>{const img=await carregar(nome);if(!cor)return img;
+    const {c,x,d}=pixels(img),a=d.data,alvo=hex(cor),base=(PECAS[nome]||{}).base||128,brancoFixo=nome.startsWith('pes-');
+    for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const r=a[i],g=a[i+1],b=a[i+2],mx=Math.max(r,g,b),mn=Math.min(r,g,b);
+      if(mx-mn>22)continue;if(brancoFixo&&mn>232)continue;const L=(r+g+b)/3;
+      for(let j=0;j<3;j++)a[i+j]=L<=base?alvo[j]*L/base:alvo[j]+(255-alvo[j])*(L-base)/(255-base);}
+    x.putImageData(d,0,0);return c;})();
+  TINTA.set(k,p);return p;
+}
+async function desenhar(canvas,o){
+  const corpo=await carregar('corpo');W=corpo.width;H=corpo.height;
+  if(canvas.width!==W){canvas.width=W;canvas.height=H;}
+  const x=canvas.getContext('2d');x.clearRect(0,0,W,H);
+  x.drawImage(await tingida('corpo',o.pele),0,0);
+  if(o.cima){const m=await carregar(o.cima+'-esconde').catch(()=>null);if(m){x.globalCompositeOperation='destination-out';x.drawImage(m,0,0);x.globalCompositeOperation='source-over';}}
+  const camadas=[[o.olhos],[o.boca],[o.pes,o.pesCor],[o.baixo,o.baixoCor],[o.cima,o.cimaCor],[o.cabelo,o.cabeloCor],[o.oculos]];
+  const prontas=await Promise.all(camadas.filter(([n])=>n).map(([n,c])=>tingida(n,c)));
+  for(const im of prontas)x.drawImage(im,0,0);
+}
+// ── controles ──
+function montar(){
+  const el=document.getElementById('controles');
+  const grupo=(chave,html)=>`<section class="grupo"><h2>${NOMES[chave]}</h2><div class="ops" data-k="${chave}">${html}</div></section>`;
+  const opcoes=k=>OP[k].map(([v,t])=>`<button class="op${cfg[k]===v?' sel':''}" data-v="${v}">${t}</button>`).join('');
+  const cores=(k,l)=>l.map(c=>`<button class="cor${cfg[k]===c?' sel':''}" data-v="${c}" style="background:${c}" aria-label="${c}"></button>`).join('');
+  el.innerHTML=grupo('pele',cores('pele',PELES))+grupo('olhos',opcoes('olhos'))+grupo('boca',opcoes('boca'))
+    +grupo('cabelo',opcoes('cabelo'))+grupo('cabeloCor',cores('cabeloCor',CAB_CORES))+grupo('oculos',opcoes('oculos'))
+    +grupo('cima',opcoes('cima'))+grupo('cimaCor',cores('cimaCor',ROUPA))+grupo('baixo',opcoes('baixo'))+grupo('baixoCor',cores('baixoCor',ROUPA))
+    +grupo('pes',opcoes('pes'))+grupo('pesCor',cores('pesCor',ROUPA));
+}
+document.getElementById('controles').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;
+  cfg[b.parentElement.dataset.k]=b.dataset.v;montar();desenhar(document.getElementById('palco'),cfg);});
+const pega=l=>l[Math.floor(Math.random()*l.length)];
+function sorteio(){return{pele:pega(PELES),olhos:pega(OP.olhos)[0],boca:pega(OP.boca)[0],cabelo:pega(OP.cabelo.slice(1))[0],cabeloCor:pega(CAB_CORES),
+  oculos:Math.random()<.3?pega(OP.oculos.slice(1))[0]:'',cima:'cima-camiseta',cimaCor:pega(ROUPA),baixo:pega(OP.baixo)[0],baixoCor:pega(ROUPA),pes:'pes-tenis',pesCor:pega(ROUPA)};}
+document.getElementById('sortear').onclick=()=>{cfg=sorteio();montar();desenhar(document.getElementById('palco'),cfg);};
+// a máscara vem em tons de cinza (branco = esconder): converte para alfa ao carregar
+function carregar(n){return IMG[n]||(IMG[n]=new Promise((ok,erro)=>{const i=new Image();i.onload=()=>{if(!n.endsWith('-esconde'))return ok(i);
+  const {c,x,d}=pixels(i),a=d.data;for(let j=0;j<a.length;j+=4){a[j+3]=a[j];}x.putImageData(d,0,0);ok(c);};i.onerror=erro;i.src='pecas/prontas/'+n+'.png';}));}
+</script>
+<script>
+montar();desenhar(document.getElementById('palco'),cfg);
+const g=document.getElementById('galera');
+for(let i=0;i<8;i++){const c=document.createElement('canvas');g.appendChild(c);desenhar(c,sorteio());}
+</script>
+</body></html>
