@@ -140,7 +140,10 @@ document.getElementById('modal-criador').addEventListener('click',e=>{
 });
 // ── LOJA ──
 window.MES_LANCAMENTO_LOJA='2026-11';
-window.saldoDeEu=()=>L.saldo({fechados:MESES_FECHADOS,atual:MES_ATUAL,login:EU,lancamento:MES_LANCAMENTO_LOJA,carteira:carteiraDe(EU)});
+// SÓ DA PRÉVIA: moedas infinitas para testar a Loja. No site de verdade tem que ser false.
+const MOEDAS_INFINITAS=true;
+window.textoSaldo=()=>MOEDAS_INFINITAS?'∞':nfmt(L.saldoVisivel(saldoDeEu()));
+window.saldoDeEu=()=>MOEDAS_INFINITAS?1e9:L.saldo({fechados:MESES_FECHADOS,atual:MES_ATUAL,login:EU,lancamento:MES_LANCAMENTO_LOJA,carteira:carteiraDe(EU)});
 const RAR_CSS={comum:'#64748B',raro:'#3B82F6',epico:'#A855F7',lend:'#F5C842'};
 let LJ_ABA='vitrine',SORTEANDO=false;
 const nfmt=n=>Number(n).toLocaleString('pt-BR');
@@ -166,7 +169,7 @@ function diasParaSegunda(){const d=new Date();const n=(8-d.getDay())%7;return n=
 function cabLoja(){
   const sv=L.saldoVisivel(saldoDeEu());
   document.getElementById('lj-sub').textContent='gaste moedas em roupas e emotes';
-  document.getElementById('lj-saldo').innerHTML=`<img class="lj-moeda" src="boneco/pecas/loja-moeda.webp" alt=""><div><b id="lj-moedas">${nfmt(sv)}</b> <span style="font-size:13px">moedas</span><small>1 ponto = 1 moeda · gastar não tira do ranking</small></div>`;
+  document.getElementById('lj-saldo').innerHTML=`<img class="lj-moeda" src="boneco/pecas/loja-moeda.webp" alt=""><div><b id="lj-moedas">${textoSaldo()}</b> <span style="font-size:13px">moedas</span><small>1 ponto = 1 moeda · gastar não tira do ranking</small></div>`;
   document.getElementById('lj-abas').innerHTML=[['vitrine','Vitrine'],['caixa','Caixa surpresa'],['guarda','Meu guarda-roupa']].map(([k,n])=>`<button class="aba${LJ_ABA===k?' on':''}" data-lj="aba" data-v="${k}">${n}</button>`).join('');
   return sv;
 }

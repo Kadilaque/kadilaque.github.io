@@ -3104,7 +3104,7 @@ function bonequinho(u){
     <div class="palco-info"><div class="p-nome" id="pf-nome">${nomeFunc(u,true)}</div>
       <div style="font-size:12px;color:var(--txt3);margin-top:3px"><span class="mono">${u}</span> · ${CARGO[FUNC_INFO[u].cargo][0]}</div>
       <div style="display:flex;gap:6px;justify-content:center;margin-top:10px"><button class="pilula" onclick="abrirCriador('editar')"><i class="ti ti-shirt"></i> Editar meu boneco</button></div>
-      ${typeof saldoDeEu==='function'&&u===EU?`<div class="pf-moedas"><i class="ti ti-coin"></i><span><b id="pf-moedas">${fmt(BonecoLoja.saldoVisivel(saldoDeEu()))}</b> moedas</span> · <a href="#" onclick="$('modal-perfil').classList.remove('on');irPara('loja');return false">Ir à Loja</a></div>`:''}</div>
+      ${typeof saldoDeEu==='function'&&u===EU?`<div class="pf-moedas"><i class="ti ti-coin"></i><span><b id="pf-moedas">${textoSaldo()}</b> moedas</span> · <a href="#" onclick="$('modal-perfil').classList.remove('on');irPara('loja');return false">Ir à Loja</a></div>`:''}</div>
   </div>`;
 }
 function salvarPerfil(){$('modal-perfil').classList.remove('on');toast('Na versão real, a senha nova vale no próximo acesso.');}
