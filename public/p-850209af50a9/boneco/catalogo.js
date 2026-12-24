@@ -13,29 +13,31 @@ const NOME_COR={azul:'azul',branco:'branco',preto:'preto',vermelho:'vermelho',ve
 const ESTAMPA={liso:'',listras:'listrado',poa:'de bolinhas',xadrez:'xadrez',camuflado:'camuflado',tiedye:'tie-dye',oncinha:'de oncinha'};
 const COR2_EST={camuflado:'#C2B280',tiedye:'#F8FAFC',oncinha:'#E0A84F'};
 
-// cabelos que já são chapéu ficam fora do rosto grátis (viram itens de chapéu)
-const DB_CHAPEU={dbGorro1:'winterHat1',dbGorro2:'winterHat02',dbGorro3:'winterHat03',dbGorro4:'winterHat04',dbChapeu:'hat'};
+// Rosto e cabelo são livres. Cada nome é o do arquivo em boneco/pecas (sem o prefixo).
 const ROSTO={
-  peles:['ffdbb4','edb98a','d08b5b','ae5d29','8d5524','614335'],
-  cabelos:['shortFlat','shortRound','shortWaved','shortCurly','theCaesar','theCaesarAndSidePart','sides','shavedSides','fro','froBand','dreads','dreads01','frizzle','shaggy','shaggyMullet','bob','bun','curly','curvy','bigHair','longButNotTooLong','miaWallace','straight01','straight02','straightAndStrand','frida','hijab','turban'],
-  cabeloCores:['2c1b18','4a312c','724133','a55728','b58143','d6b370','c93305','e8e1e1','ecdcbf','f59797','6c5ce7','00b894'],
-  olhos:['default','happy','wink','squint','side','surprised','hearts','winkWacky'],
-  bocas:['smile','default','twinkle','tongue','serious','eating'],
-  barbas:['nenhuma','beardLight','beardMedium','beardMajestic','moustacheFancy','moustacheMagnum']
+  peles:['ffdbb4','f3c49a','e0a878','c68642','a86432','8d5524','6b4226','4a2e20'],
+  cabelos:['careca','raspado','curto-liso','topete','undercut','navalhado','crespo-curto','curto-cacheado','moicano','nago','samurai','mullet','repicado','black-power','black-faixa','dreads','box-braids','cortininha','chanel','ombros','cacheado-medio','coque','coquinhos','rabo','comprido-liso','mecha','ondulado','hijab','turbante'],
+  cabeloCores:['1d1a1a','2c1b18','4a312c','724133','a55728','b58143','d6b370','ecdcbf','c93305','9aa0a6','e8e8ea','f59797','6c5ce7','2f80ed','00b894'],
+  // cor do hijab, do turbante e da faixa do black power
+  panoCores:['0f9d8a','2a52c4','1b2a4a','1f2937','e8ecf2','f2b33d','ea6a1f','dc2626','ec4899','7c3aed','8a5a2b','d9c3a0'],
+  olhos:['normal','feliz','piscando','surpreso','apertados','lado','bravo','cansado'],
+  bocas:['normal','sorriso','sorrisao','seria','deboche','lingua','comendo','o'],
+  barbas:['nenhuma','por-fazer','rala','media','cheia','lenhador','cavanhaque','desenhada','costeletas'],
+  bigodes:['nenhum','chevron','fino','enrolado','cavanhaque']
 };
+const COM_PANO=['hijab','turbante','black-faixa'];
 const PECAS={
   cima:{camiseta:'Camiseta',longa:'Manga longa',regata:'Regata',cropped:'Cropped',polo:'Polo',social:'Camisa social',time:'Camisa de time',moletom:'Moletom com capuz',sueter:'Suéter',jaqueta:'Jaqueta aberta',puffer:'Jaqueta puffer',blazer:'Blazer e gravata',uniforme:'Uniforme da portaria'},
-  baixo:{reta:'Calça reta',rasgada:'Jeans rasgado',larga:'Calça larga',baggy:'Baggy com cinto',cargo:'Cargo',pantalona:'Pantalona',jogger:'Jogger',socialB:'Calça social',bermuda:'Bermuda',short:'Short',saia:'Saia'},
+  baixo:{reta:'Jeans reto',rasgada:'Jeans rasgado',larga:'Calça larga',baggy:'Baggy com cinto',cargo:'Cargo',pantalona:'Pantalona',jogger:'Jogger',socialB:'Calça social',bermuda:'Bermuda',short:'Short',saia:'Saia'},
   pes:{tenis:'Tênis',retro:'Tênis retrô',cano:'Tênis cano alto',bota:'Bota',socialP:'Sapato social',chinelo:'Chinelo'},
-  chapeu:{bone:'Boné',boneTras:'Boné pra trás',gorro:'Gorro',caido:'Gorro caído',bucket:'Bucket',palha:'Chapéu de palha',fone:'Fone de ouvido',coroa:'Coroa',
-    dbGorro1:'Gorro de inverno I',dbGorro2:'Gorro de inverno II',dbGorro3:'Gorro de inverno III',dbGorro4:'Gorro de inverno IV',dbChapeu:'Chapéu social'},
-  manga:{pneu:'Manga marca de pneu',faixa:'Manga duas faixas',chamas:'Manga em chamas'},
+  chapeu:{bone:'Boné',boneTras:'Boné virado',gorro:'Gorro',caido:'Gorro caído',pompom:'Gorro com pompom',bucket:'Bucket',fedora:'Chapéu fedora',palha:'Chapéu de palha',fone:'Fone de ouvido',coroa:'Coroa'},
+  tecido:{pneu:'Estampa marca de pneu',faixas:'Estampa duas faixas',chamas:'Estampa em chamas'},
   peito:{coracao:'Coração no peito',raio:'Raio no peito',estrela:'Estrela no peito',carinha:'Carinha no peito',cisne:'Cisne no peito',chama:'Chama no peito',planeta:'Planeta no peito',
-    arteCisne:'Arte Cisne Crew',arteEntrega:'Arte Entrega',arteNoite:'Arte Turno da noite'},
-  oculos:{prescription01:'Óculos de grau',prescription02:'Óculos de grau redondo',round:'Óculos redondinho',sunglasses:'Óculos escuros',wayfarers:'Óculos wayfarer',kurt:'Óculos estiloso'},
+    arteCisne:'Emblema do Cisne',arteEntrega:'Encomenda com asas',arteNoite:'Turno da noite'},
+  oculos:{grau:'Óculos de grau',grauRedondo:'Óculos de grau redondo',redondinho:'Óculos dourado',aviador:'Óculos aviador',wayfarer:'Óculos escuros',estiloso:'Óculos estiloso'},
   emote:{tchau:'Tchau animado',joinha:'Joinha',pulinho:'Pulinho',danca:'Dancinha'}
 };
-const SLOTS=['cima','baixo','pes','chapeu','manga','peito','oculos'];
+const SLOTS=['cima','baixo','pes','chapeu','oculos','peito','tecido'];
 const RAR_NOME={comum:'Comum',raro:'Raro',epico:'Épico',lend:'Lendário'};
 const PRECO={comum:40,raro:100,epico:250},PRECO_CAIXA=120,CHANCE={comum:60,raro:28,epico:10,lend:2},DEVOLVE_REPETIDA=60,GARANTIA=20;
 
@@ -51,25 +53,27 @@ function poe(slot,peca,cor,est,rar){
 }
 for(const slot of ['cima','baixo','pes','chapeu'])for(const peca of Object.keys(PECAS[slot])){
   if(peca==='coroa'){poe(slot,peca,null,null,'lend');continue;}
+  if(peca==='fone'){poe(slot,peca,null,null,'comum');continue;}
   if(peca==='uniforme'){poe(slot,peca,'azul','liso','comum');continue;}
   for(const c of Object.keys(CORES))poe(slot,peca,c,'liso','comum');
   for(const c of Object.keys(NEON))poe(slot,peca,c,'liso','raro');
-  if(DB_CHAPEU[peca])continue; // chapéus do DiceBear só aceitam uma cor lisa
   for(const e of ['listras','poa','xadrez'])for(const c of ['azul','preto','vermelho','rosa'])poe(slot,peca,c,e,'raro');
   poe(slot,peca,'epico','liso','epico');
   for(const e of ['camuflado','tiedye','oncinha'])for(const c of ['verde','preto','rosa'])poe(slot,peca,c,e,'epico');
   poe(slot,peca,'lend','liso','lend');
 }
-poe('manga','pneu',null,null,'raro');poe('manga','faixa',null,null,'raro');poe('manga','chamas',null,null,'lend');
+poe('tecido','pneu',null,null,'raro');poe('tecido','faixas',null,null,'raro');poe('tecido','chamas',null,null,'lend');
 for(const p of ['coracao','raio','estrela','carinha','cisne','chama','planeta'])poe('peito',p,null,null,'raro');
 for(const p of ['arteCisne','arteEntrega','arteNoite'])poe('peito',p,null,null,'epico');
-for(const p of ['prescription01','prescription02','round'])poe('oculos',p,null,null,'comum');
-for(const p of ['sunglasses','wayfarers','kurt'])poe('oculos',p,null,null,'raro');
+for(const p of ['grau','grauRedondo','redondinho'])poe('oculos',p,null,null,'comum');
+for(const p of ['aviador','wayfarer','estiloso'])poe('oculos',p,null,null,'raro');
 poe('emote','tchau',null,null,'comum');poe('emote','joinha',null,null,'raro');poe('emote','pulinho',null,null,'raro');poe('emote','danca',null,null,'epico');
 
 const item=id=>POR_ID.get(id);
 const KIT_CORES=['azul','branco','preto','vermelho','verde'];
-const KIT=[...['cima.camiseta','baixo.reta','baixo.bermuda','pes.tenis'].flatMap(b=>KIT_CORES.map(c=>`${b}.${c}.liso`)),'oculos.prescription01','oculos.prescription02','oculos.round'];
+// O que já vem liberado (decidido em 2026-12-24): só coisas simples; o resto fica na Loja.
+const KIT=[...['cima.polo','baixo.reta','baixo.bermuda','pes.tenis','chapeu.bone','chapeu.boneTras','chapeu.gorro'].flatMap(b=>KIT_CORES.map(c=>`${b}.${c}.liso`)),
+  'chapeu.fone','oculos.grau','oculos.grauRedondo','oculos.redondinho'];
 const NO_KIT=new Set(KIT);
 const SORTEAVEIS={};for(const r of Object.keys(RAR_NOME))SORTEAVEIS[r]=CATALOGO.filter(i=>i.rar===r&&!NO_KIT.has(i.id));
 
@@ -131,26 +135,28 @@ function normalizarCfg(cfg,itensQueTem){
     else veste[slot]=['cima','baixo','pes'].includes(slot)?(KIT.find(k=>k.startsWith(slot+'.')&&tem.includes(k))||doSlot(slot,KIT)):null;
   }
   const em=typeof c.emote==='string'&&item(c.emote)?.slot==='emote'&&tem.includes(c.emote)?c.emote:null;
-  return{pele:ok(c.pele,ROSTO.peles,ROSTO.peles[0]),cabelo:ok(c.cabelo,ROSTO.cabelos,'shortFlat'),cabeloCor:ok(c.cabeloCor,ROSTO.cabeloCores,ROSTO.cabeloCores[2]),
-    olhos:ok(c.olhos,ROSTO.olhos,'happy'),boca:ok(c.boca,ROSTO.bocas,'smile'),barba:ok(c.barba,ROSTO.barbas,'nenhuma'),veste,emote:em};
+  return{pele:ok(c.pele,ROSTO.peles,ROSTO.peles[2]),cabelo:ok(c.cabelo,ROSTO.cabelos,'curto-liso'),cabeloCor:ok(c.cabeloCor,ROSTO.cabeloCores,ROSTO.cabeloCores[1]),
+    panoCor:ok(c.panoCor,ROSTO.panoCores,ROSTO.panoCores[0]),olhos:ok(c.olhos,ROSTO.olhos,'normal'),boca:ok(c.boca,ROSTO.bocas,'normal'),
+    barba:ok(c.barba,ROSTO.barbas,'nenhuma'),bigode:ok(c.bigode,ROSTO.bigodes,'nenhum'),veste,emote:em};
 }
 function rostoSorteado(rnd){
-  return{pele:pega(ROSTO.peles,rnd),cabelo:pega(ROSTO.cabelos,rnd),cabeloCor:pega(ROSTO.cabeloCores,rnd),olhos:pega(ROSTO.olhos,rnd),
-    boca:pega(['smile','default','twinkle','tongue'],rnd),barba:rnd()<.25?pega(ROSTO.barbas.slice(1),rnd):'nenhuma'};
+  const barba=rnd()<.25?pega(ROSTO.barbas.slice(1),rnd):'nenhuma';
+  return{pele:pega(ROSTO.peles,rnd),cabelo:pega(ROSTO.cabelos.slice(1),rnd),cabeloCor:pega(ROSTO.cabeloCores.slice(0,8),rnd),panoCor:pega(ROSTO.panoCores,rnd),olhos:pega(['normal','feliz','lado','apertados'],rnd),
+    boca:pega(['normal','sorriso','sorrisao','deboche'],rnd),barba,bigode:barba==='nenhuma'&&rnd()<.15?pega(ROSTO.bigodes.slice(1),rnd):'nenhum'};
 }
 function cfgPadrao(login){
   const rnd=semeado(hashStr(login)),cor=()=>pega(KIT_CORES,rnd),r=rostoSorteado(rnd);
-  return{...r,veste:{cima:`cima.camiseta.${cor()}.liso`,baixo:`baixo.reta.${cor()}.liso`,pes:`pes.tenis.${cor()}.liso`,chapeu:null,manga:null,peito:null,oculos:null},emote:null};
+  return{...r,veste:{cima:`cima.polo.${cor()}.liso`,baixo:`baixo.reta.${cor()}.liso`,pes:`pes.tenis.${cor()}.liso`,chapeu:null,oculos:null,peito:null,tecido:null},emote:null};
 }
 function cfgDeMentira(login){
   const rnd=semeado(hashStr('colega:'+login)),r=rostoSorteado(rnd),itens=[...KIT];
   const de=slot=>{const pool=CATALOGO.filter(i=>i.slot===slot);const it=pega(pool,rnd);itens.push(it.id);return it.id;};
-  const veste={cima:de('cima'),baixo:de('baixo'),pes:de('pes'),chapeu:rnd()<.5?de('chapeu'):null,manga:rnd()<.4?de('manga'):null,peito:rnd()<.4?de('peito'):null,oculos:rnd()<.3?de('oculos'):null};
+  const veste={cima:de('cima'),baixo:de('baixo'),pes:de('pes'),chapeu:rnd()<.5?de('chapeu'):null,oculos:rnd()<.3?de('oculos'):null,peito:rnd()<.4?de('peito'):null,tecido:rnd()<.1?de('tecido'):null};
   const emote=de('emote');
   return{cfg:{...r,veste,emote},itens:[...new Set(itens)]};
 }
 
-const API={hashStr,semeado,CORES,NEON,ROSTO,PECAS,SLOTS,DB_CHAPEU,ESTAMPA,RAR_NOME,CATALOGO,item,KIT,PRECO,PRECO_CAIXA,CHANCE,DEVOLVE_REPETIDA,GARANTIA,
+const API={hashStr,semeado,CORES,NEON,ROSTO,PECAS,SLOTS,COM_PANO,ESTAMPA,RAR_NOME,CATALOGO,item,KIT,PRECO,PRECO_CAIXA,CHANCE,DEVOLVE_REPETIDA,GARANTIA,
   carteiraVazia,normalizarCarteira,normalizarCfg,cfgPadrao,cfgDeMentira,segundaDe,vitrineDaSemana,comprar,abrirCaixa,saldo,saldoVisivel,podeGastar};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else raiz.BonecoLoja=API;
 })(typeof window!=='undefined'?window:globalThis);

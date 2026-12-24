@@ -7,81 +7,105 @@ const ler=k=>{try{return JSON.parse(localStorage.getItem(k));}catch(e){return nu
 const gravar=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
 
 window.carteiraDe=function(login){
-  if(login===EU)return L.normalizarCarteira(ler('previa_carteira_'+login));
+  if(login===EU)return L.normalizarCarteira(ler('previa2_carteira_'+login));
   const m=L.cfgDeMentira(login);return{...L.carteiraVazia(),itens:m.itens};
 };
 // itens que a pessoa pode vestir = kit (grátis) + o que ganhou/comprou
 window.itensDe=login=>[...new Set([...L.KIT,...carteiraDe(login).itens])];
 window.cfgDe=function(login){
-  if(login===EU){const c=ler('previa_boneco_'+login);return L.normalizarCfg(c&&typeof c==='object'?c:L.cfgPadrao(login),itensDe(login));}
+  if(login===EU){const c=ler('previa2_boneco_'+login);return L.normalizarCfg(c&&typeof c==='object'?c:L.cfgPadrao(login),itensDe(login));}
   return L.cfgDeMentira(login).cfg;
 };
-window.temBoneco=login=>login===EU?!!ler('previa_boneco_'+login):true;
-window.salvarBoneco=cfg=>gravar('previa_boneco_'+EU,L.normalizarCfg(cfg,itensDe(EU)));
-window.salvarCarteira=c=>gravar('previa_carteira_'+EU,L.normalizarCarteira(c));
+window.temBoneco=login=>login===EU?!!ler('previa2_boneco_'+login):true;
+window.salvarBoneco=cfg=>gravar('previa2_boneco_'+EU,L.normalizarCfg(cfg,itensDe(EU)));
+window.salvarCarteira=c=>gravar('previa2_carteira_'+EU,L.normalizarCarteira(c));
 
 // ── CRIADOR / GUARDA-ROUPA ──
 const NOME_ROSTO={
-  olhos:{default:'Normal',happy:'Feliz',wink:'Piscando',squint:'Apertado',side:'De lado',surprised:'Surpreso',hearts:'Apaixonado',winkWacky:'Maluquinho'},
-  bocas:{smile:'Sorriso',default:'Normal',twinkle:'Sorrisinho',tongue:'Língua',serious:'Sério',eating:'Comendo'},
-  barbas:{nenhuma:'Nenhuma',beardLight:'Rala',beardMedium:'Média',beardMajestic:'Cheia',moustacheFancy:'Bigode fino',moustacheMagnum:'Bigodão'}
+  olhos:{normal:'Tranquilo',feliz:'Sorrindo',piscando:'Piscando',surpreso:'Surpreso',apertados:'Rindo',lado:'De lado',bravo:'Bravo',cansado:'Cansado'},
+  boca:{normal:'Leve',sorriso:'Sorriso',sorrisao:'Sorrisão',seria:'Séria',deboche:'Deboche',lingua:'Língua',comendo:'Mastigando',o:'Surpresa'},
+  barba:{nenhuma:'Sem barba','por-fazer':'Por fazer',rala:'Rala',media:'Média',cheia:'Cheia',lenhador:'Lenhador',cavanhaque:'Cavanhaque',desenhada:'Desenhada',costeletas:'Costeletas'},
+  bigode:{nenhum:'Sem bigode',chevron:'Grosso',fino:'Fino',enrolado:'Enrolado',cavanhaque:'Mosqueteiro'},
+  cabelo:{careca:'Careca',raspado:'Raspado','curto-liso':'Curto liso',topete:'Topete',undercut:'Undercut',navalhado:'Navalhado','crespo-curto':'Crespo curto','curto-cacheado':'Cacheado',moicano:'Moicano',nago:'Nagô',samurai:'Samurai',mullet:'Mullet',repicado:'Repicado',
+    'black-power':'Black power','black-faixa':'Black com faixa',dreads:'Dreads','box-braids':'Box braids',cortininha:'Cortininha',chanel:'Chanel',ombros:'Nos ombros','cacheado-medio':'Cachos médios',coque:'Coque',coquinhos:'Coquinhos',rabo:'Rabo de cavalo','comprido-liso':'Comprido',mecha:'Com mecha',ondulado:'Ondulado',hijab:'Hijab',turbante:'Turbante'}
 };
-const NOME_SLOT={cima:'Parte de cima',baixo:'Parte de baixo',pes:'Calçado',chapeu:'Chapéu',manga:'Manga',peito:'Desenho no peito',oculos:'Óculos'};
-const OPCIONAL=['chapeu','manga','peito','oculos'];
+const NOME_SLOT={cima:'Parte de cima',baixo:'Parte de baixo',pes:'Calçado',chapeu:'Chapéu',peito:'Adesivo no peito',tecido:'Estampa da blusa',oculos:'Óculos'};
+const OPCIONAL=['chapeu','peito','tecido','oculos'];
 const RAR_COR={comum:'#94A3B8',raro:'#3B82F6',epico:'#A855F7',lend:'#F5C842'};
-let CR=null; // {modo, cfg, aba, contorno, danca}
+const ABAS=[['rosto','Rosto'],['cabelo','Cabelo'],['roupa','Roupa'],['acess','Chapéu e óculos'],['emote','Emote']];
+let CR=null; // {modo, cfg, aba, danca}
 const bolinha=r=>`<i class="cr-rar" style="background:${RAR_COR[r]}" title="${L.RAR_NOME[r]}"></i>`;
-const NOME_CABELO={shortFlat:'Curto liso',shortRound:'Curto redondo',shortWaved:'Curto ondulado',shortCurly:'Curto cacheado',theCaesar:'Baixinho',theCaesarAndSidePart:'Baixinho com risca',
-  sides:'Só dos lados',shavedSides:'Raspado dos lados',fro:'Black power',froBand:'Black power com faixa',dreads:'Dreads',dreads01:'Dreads curtos',frizzle:'Crespo',shaggy:'Desfiado',
-  shaggyMullet:'Mullet',bob:'Chanel',bun:'Coque',curly:'Cacheado',curvy:'Ondulado longo',bigHair:'Volumoso',longButNotTooLong:'Médio',miaWallace:'Franja reta',
-  straight01:'Liso longo',straight02:'Liso longo II',straightAndStrand:'Liso com mecha',frida:'Trança com flores',hijab:'Hijab',turban:'Turbante'};
-function pilulas(chave,lista,nomes,ativo){
-  return lista.map(v=>`<button class="pilula${ativo===v?' on':''}" data-cr="${chave}" data-v="${v}">${nomes?nomes[v]||v:v}</button>`).join('');
-}
+const copia=c=>JSON.parse(JSON.stringify(c));
+// miniatura: o próprio boneco vestindo a opção
+const mini=(cfg,recorte)=>BonecoDesenho.desenhar(cfg,{recorte});
+const cartao=(attrs,ativo,cfg,recorte,nome,rar)=>`<button class="cr-op${ativo?' on':''}" ${attrs}>${mini(cfg,recorte)}<span>${rar?bolinha(rar):''}${nome}</span></button>`;
+const titulo=(t,dir='')=>`<div class="rot">${t}${dir?` <small class="rot-dir">${dir}</small>`:''}</div>`;
 function bolinhasCor(chave,lista,ativo){
   return lista.map(v=>`<button class="cr-cor${ativo===v?' on':''}" data-cr="${chave}" data-v="${v}" style="background:#${v}" aria-label="Cor ${v}"></button>`).join('');
 }
+function opcoesRosto(c,k,lista,recorte,limpa={}){
+  return `<div class="cr-grade">${lista.map(v=>cartao(`data-cr="${k}" data-v="${v}"`,c[k]===v,{...c,veste:{...c.veste,chapeu:null,...(k==='olhos'?{oculos:null}:{})},...limpa,[k]:v},recorte,NOME_ROSTO[k][v]||v)).join('')}</div>`;
+}
 function abaRosto(c){
   const R=L.ROSTO;
-  return `<div class="rot">Pele</div><div class="cr-ops">${bolinhasCor('pele',R.peles,c.pele)}</div>
-    <div class="rot">Cabelo</div><div class="cr-ops">${pilulas('cabelo',R.cabelos,NOME_CABELO,c.cabelo)}</div>
-    <div class="rot">Cor do cabelo</div><div class="cr-ops">${bolinhasCor('cabeloCor',R.cabeloCores,c.cabeloCor)}</div>
-    <div class="rot">Olhos</div><div class="cr-ops">${pilulas('olhos',R.olhos,NOME_ROSTO.olhos,c.olhos)}</div>
-    <div class="rot">Boca</div><div class="cr-ops">${pilulas('boca',R.bocas,NOME_ROSTO.bocas,c.boca)}</div>
-    <div class="rot">Barba</div><div class="cr-ops">${pilulas('barba',R.barbas,NOME_ROSTO.barbas,c.barba)}</div>`;
+  return titulo('Pele')+`<div class="cr-ops">${bolinhasCor('pele',R.peles,c.pele)}</div>`
+    +titulo('Olhos')+opcoesRosto(c,'olhos',R.olhos,'rosto')
+    +titulo('Boca')+opcoesRosto(c,'boca',R.bocas,'rosto',{barba:'nenhuma',bigode:'nenhum'})
+    +titulo('Barba')+opcoesRosto(c,'barba',R.barbas,'barba')
+    +titulo('Bigode')+opcoesRosto(c,'bigode',R.bigodes,'rosto')
+    +(c.barba!=='nenhuma'||c.bigode!=='nenhum'?titulo('Cor do cabelo e da barba')+`<div class="cr-ops">${bolinhasCor('cabeloCor',R.cabeloCores,c.cabeloCor)}</div>`:'');
 }
-function abaRoupa(c){
-  const tem=itensDe(EU).map(id=>L.item(id)).filter(Boolean);
-  const grupo=slot=>{
-    const meus=tem.filter(i=>i.slot===slot);
-    const nenhum=OPCIONAL.includes(slot)?`<button class="pilula${!c.veste[slot]?' on':''}" data-cr="veste" data-slot="${slot}" data-v="">Nenhum</button>`:'';
-    const bts=meus.map(i=>`<button class="pilula${c.veste[slot]===i.id?' on':''}" data-cr="veste" data-slot="${slot}" data-v="${i.id}">${bolinha(i.rar)}${i.nome}</button>`).join('');
-    return `<div class="rot">${NOME_SLOT[slot]} <small class="rot-dir">${meus.length}</small></div><div class="cr-ops">${nenhum}${bts||'<span class="cr-vazio">Ganhe na Loja</span>'}</div>`;
-  };
-  const emotes=tem.filter(i=>i.slot==='emote');
-  return L.SLOTS.map(grupo).join('')+`<div class="rot">Emote favorito <small class="rot-dir">toca quando passam o mouse no seu boneco</small></div>
-    <div class="cr-ops"><button class="pilula${!c.emote?' on':''}" data-cr="emote" data-v="">Nenhum</button>${emotes.map(i=>`<button class="pilula${c.emote===i.id?' on':''}" data-cr="emote" data-v="${i.id}">${bolinha(i.rar)}${i.nome}</button>`).join('')||''}</div>
-    ${emotes.length?'':'<div class="cr-vazio" style="margin-top:6px">Emotes saem na Loja.</div>'}`;
+function abaCabelo(c){
+  const R=L.ROSTO,pano=c.cabelo==='hijab'||c.cabelo==='turbante';
+  return (pano?'':titulo('Cor do cabelo e da barba')+`<div class="cr-ops">${bolinhasCor('cabeloCor',R.cabeloCores,c.cabeloCor)}</div>`)
+    +(L.COM_PANO.includes(c.cabelo)?titulo(pano?'Cor do pano':'Cor da faixa')+`<div class="cr-ops">${bolinhasCor('panoCor',R.panoCores,c.panoCor)}</div>`:'')
+    +titulo('Cabelo')+opcoesRosto(c,'cabelo',R.cabelos,'cabelo');
+}
+const RECORTE_SLOT={cima:'cima',baixo:'baixo',pes:'pes',chapeu:'cabelo',peito:'peito',tecido:'cima',oculos:'rosto'};
+// uma peça tem várias versões (cor, estampa): primeiro escolhe a peça, depois a versão dela
+function grupoRoupa(c,slot){
+  const meus=itensDe(EU).map(id=>L.item(id)).filter(i=>i&&i.slot===slot),atual=c.veste[slot]?L.item(c.veste[slot]):null;
+  const cab=titulo(NOME_SLOT[slot]);
+  if(!meus.length)return cab+'<div class="cr-vazio"><i class="ti ti-lock"></i> Ganhe na Loja</div>';
+  const pecas=[...new Set(meus.map(i=>i.peca))],vestindo=id=>({...c,veste:{...c.veste,[slot]:id}}),rec=RECORTE_SLOT[slot];
+  const nenhum=OPCIONAL.includes(slot)?cartao(`data-cr="veste" data-slot="${slot}" data-v=""`,!atual,vestindo(null),rec,'Nenhum'):'';
+  const cartoes=pecas.map(p=>{
+    const vs=meus.filter(i=>i.peca===p),v=atual&&atual.peca===p?atual:vs.find(i=>atual&&i.cor===atual.cor&&i.est===atual.est)||vs[0];
+    return cartao(`data-cr="veste" data-slot="${slot}" data-v="${v.id}"`,atual&&atual.peca===p,vestindo(v.id),rec,L.PECAS[slot][p],vs.length===1?v.rar:'');}).join('');
+  const vers=atual?meus.filter(i=>i.peca===atual.peca):[];
+  const lisa=i=>i.est==='liso'&&i.cor&&i.cor.startsWith('#');
+  const cores=vers.filter(lisa).map(i=>`<button class="cr-cor${i.id===atual.id?' on':''}" data-cr="veste" data-slot="${slot}" data-v="${i.id}" style="background:${i.cor}" title="${i.nome}" aria-label="${i.nome}"></button>`).join('');
+  const especiais=vers.filter(i=>!lisa(i)&&i.cor).map(i=>cartao(`data-cr="veste" data-slot="${slot}" data-v="${i.id}"`,i.id===atual.id,vestindo(i.id),rec,i.nome,i.rar)).join('');
+  return cab+`<div class="cr-grade">${nenhum}${cartoes}</div>`+(vers.length>1&&cores?`<div class="cr-ops cr-sub">${cores}</div>`:'')+(especiais?`<div class="cr-grade cr-sub">${especiais}</div>`:'')
+    +(slot==='peito'&&atual&&(c.veste.tecido||!BonecoDesenho.ACEITA_ADESIVO.includes(L.item(c.veste.cima)?.peca))?'<div class="cr-vazio">O adesivo não aparece com a blusa que está vestida.</div>':'')
+    +(slot==='chapeu'&&atual&&(c.cabelo==='hijab'||c.cabelo==='turbante')&&!['fone','coroa'].includes(atual.peca)?'<div class="cr-vazio">Com hijab ou turbante, só aparecem o fone e a coroa.</div>':'');
+}
+const abaRoupa=c=>['cima','baixo','pes','peito','tecido'].map(s=>grupoRoupa(c,s)).join('');
+const abaAcess=c=>['chapeu','oculos'].map(s=>grupoRoupa(c,s)).join('');
+function abaEmote(c){
+  const emotes=itensDe(EU).map(id=>L.item(id)).filter(i=>i&&i.slot==='emote');
+  return titulo('Emote favorito','toca quando passam o mouse no seu boneco')+(emotes.length?`<div class="cr-ops"><button class="pilula${!c.emote?' on':''}" data-cr="emote" data-v="">Nenhum</button>${emotes.map(i=>`<button class="pilula${c.emote===i.id?' on':''}" data-cr="emote" data-v="${i.id}">${bolinha(i.rar)}${i.nome}</button>`).join('')}</div>`
+    :'<div class="cr-vazio"><i class="ti ti-lock"></i> Ganhe na Loja</div>');
 }
 function desenharCriador(){
   const c=CR.cfg,el=document.getElementById('modal-criador-in');
-  const fig=BonecoDesenho.desenhar(c,{semente:EU,contorno:CR.contorno?'natural':false,classe:CR.danca?'danca':''});
+  const fig=BonecoDesenho.desenhar(c,{classe:CR.danca?'danca':'',larg:384});
   const rolagem=el.querySelector('.cr-lado')?.scrollTop||0;
   el.innerHTML=`<div class="painel-cab"><i class="ti ti-shirt" style="color:var(--azul)"></i><span style="font-size:15px">${CR.modo==='primeiro'?'Crie seu boneco':'Meu boneco'}</span><div class="espaco"></div>
       ${CR.modo==='primeiro'?'':'<button class="btn-ic" data-cr="fechar" aria-label="Fechar"><i class="ti ti-x"></i></button>'}</div>
     <div class="cr-corpo">
       <div class="cr-palco"><div class="boneco">${fig}</div>
-        <div class="cr-bts"><button class="pilula${CR.danca?' on':''}" data-cr="danca"><i class="ti ti-music"></i> Dancinha</button><button class="pilula" data-cr="contorno"><i class="ti ti-pencil"></i> ${CR.contorno?'Tirar contorno':'Pôr contorno'}</button></div>
-        ${CR.modo==='primeiro'?'<p class="cr-dica">Corpo e rosto são livres. As roupas do começo são o kit básico — o resto você ganha trabalhando e troca na Loja.</p>':''}</div>
-      <div class="cr-lado"><div class="abas"><button class="aba${CR.aba==='rosto'?' on':''}" data-cr="aba" data-v="rosto">Rosto</button><button class="aba${CR.aba==='roupa'?' on':''}" data-cr="aba" data-v="roupa">Roupa</button></div>
-        ${CR.aba==='rosto'?abaRosto(c):abaRoupa(c)}</div>
+        <div class="cr-bts"><button class="pilula${CR.danca?' on':''}" data-cr="danca"><i class="ti ti-music"></i> Dancinha</button></div>
+        ${CR.modo==='primeiro'?'<p class="cr-dica">Rosto e cabelo são livres. De roupa, você começa com o básico; o resto você ganha trabalhando e troca na Loja.</p>':''}</div>
+      <div class="cr-lado"><div class="abas cr-abas">${ABAS.map(([k,n])=>`<button class="aba${CR.aba===k?' on':''}" data-cr="aba" data-v="${k}">${n}</button>`).join('')}</div>
+        ${{rosto:abaRosto,cabelo:abaCabelo,roupa:abaRoupa,acess:abaAcess,emote:abaEmote}[CR.aba](c)}</div>
     </div>
     <div class="painel-pe">${CR.modo==='primeiro'?'<button class="btn" data-cr="depois">Fazer depois</button>':''}<button class="btn pri" data-cr="pronto"><i class="ti ti-check"></i> Pronto</button></div>`;
   const lado=el.querySelector('.cr-lado');if(lado)lado.scrollTop=rolagem;
 }
 window.abrirCriador=function(modo){
   const m=document.getElementById('modal-perfil');if(m)m.classList.remove('on');
-  CR={modo:modo==='primeiro'?'primeiro':'editar',cfg:JSON.parse(JSON.stringify(cfgDe(EU))),aba:'rosto',contorno:true,danca:false};
+  CR={modo:modo==='primeiro'?'primeiro':'editar',cfg:copia(cfgDe(EU)),aba:'rosto',danca:false};
   desenharCriador();document.getElementById('modal-criador').classList.add('on');
 };
 window.fecharCriador=function(){document.getElementById('modal-criador').classList.remove('on');CR=null;};
@@ -98,9 +122,8 @@ document.getElementById('modal-criador').addEventListener('click',e=>{
   const k=b.dataset.cr,v=b.dataset.v;
   if(k==='fechar'||k==='depois'){fecharCriador();return;}
   if(k==='pronto'){pronto();return;}
-  if(k==='aba')CR.aba=v;
+  if(k==='aba'){CR.aba=v;const lado=document.querySelector('#modal-criador .cr-lado');if(lado)lado.scrollTop=0;}
   else if(k==='danca')CR.danca=!CR.danca;
-  else if(k==='contorno')CR.contorno=!CR.contorno;
   else if(k==='veste')CR.cfg.veste[b.dataset.slot]=v||null;
   else if(k==='emote')CR.cfg.emote=v||null;
   else CR.cfg[k]=v;
@@ -117,22 +140,24 @@ const selo=r=>`<span class="lj-rar ${r}" style="--rc:${RAR_CSS[r]}">${L.RAR_NOME
 function provar(it){
   const c=JSON.parse(JSON.stringify(cfgDe(EU)));
   if(it.slot==='emote')c.emote=it.id;
-  else{c.veste[it.slot]=it.id;if(it.slot==='manga'&&!['longa','moletom','jaqueta','social','sueter','puffer','blazer'].includes(L.item(c.veste.cima)?.peca))c.veste.cima='cima.longa.preto.liso';
-    if(it.slot==='peito'&&!['camiseta','longa','regata','cropped','moletom','sueter'].includes(L.item(c.veste.cima)?.peca))c.veste.cima='cima.camiseta.branco.liso';}
+  else{
+    c.veste[it.slot]=it.id;
+    if(it.slot==='cima')c.veste.tecido=null; // a estampa esconderia a cor da blusa que está sendo provada
+    if(it.slot==='peito'){c.veste.tecido=null;if(!BonecoDesenho.ACEITA_ADESIVO.includes(L.item(c.veste.cima)?.peca))c.veste.cima='cima.camiseta.branco.liso';}
+    if(it.slot==='chapeu'&&(c.cabelo==='hijab'||c.cabelo==='turbante')&&!['fone','coroa'].includes(it.peca))c.cabelo='curto-liso';
+  }
   return c;
 }
 const figProva=(it,extra='')=>{
   // usa todos os itens do catálogo só para desenhar a prova (não dá nada a ninguém)
-  try{return BonecoDesenho.desenhar(provar(it),{semente:EU+'|'+it.id,classe:extra});}catch(e){console.warn(e);return'';}
+  try{return BonecoDesenho.desenhar(provar(it),{classe:extra});}catch(e){console.warn(e);return'';}
 };
-const CAIXA_SVG=`<svg class="cx" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="ljcx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7C3AED"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs>
-  <rect x="18" y="48" width="84" height="58" rx="8" fill="url(#ljcx)"/><rect x="12" y="34" width="96" height="20" rx="6" fill="#8B5CF6"/><rect x="54" y="34" width="12" height="72" fill="#F5C842"/>
-  <path d="M60 34 C44 14 30 22 40 32 Z M60 34 C76 14 90 22 80 32 Z" fill="#F5C842" stroke="#B8860B" stroke-width="2"/><text x="60" y="86" text-anchor="middle" font-size="26" font-weight="700" fill="#fff" font-family="sans-serif">?</text></svg>`;
+const CAIXA='<img class="cx" src="boneco/pecas/loja-caixa.webp" alt="Caixa surpresa">';
 function diasParaSegunda(){const d=new Date();const n=(8-d.getDay())%7;return n===0?7:n;}
 function cabLoja(){
   const sv=L.saldoVisivel(saldoDeEu());
   document.getElementById('lj-sub').textContent='gaste moedas em roupas e emotes';
-  document.getElementById('lj-saldo').innerHTML=`<span class="moeda"><i class="ti ti-coin"></i></span><div><b id="lj-moedas">${nfmt(sv)}</b> <span style="font-size:13px">moedas</span><small>1 ponto = 1 moeda · gastar não tira do ranking</small></div>`;
+  document.getElementById('lj-saldo').innerHTML=`<img class="lj-moeda" src="boneco/pecas/loja-moeda.webp" alt=""><div><b id="lj-moedas">${nfmt(sv)}</b> <span style="font-size:13px">moedas</span><small>1 ponto = 1 moeda · gastar não tira do ranking</small></div>`;
   document.getElementById('lj-abas').innerHTML=[['vitrine','Vitrine'],['caixa','Caixa surpresa'],['guarda','Meu guarda-roupa']].map(([k,n])=>`<button class="aba${LJ_ABA===k?' on':''}" data-lj="aba" data-v="${k}">${n}</button>`).join('');
   return sv;
 }
@@ -151,7 +176,7 @@ function htmlCaixa(sv){
   const c=carteiraDe(EU),n=Math.max(0,L.GARANTIA-c.caixasSemEpico),falta=L.PRECO_CAIXA-sv;
   const ult=c.historico.filter(h=>h.tipo==='caixa').slice(0,5).map(h=>{const it=L.item(h.id);if(!it)return'';
     return `<div class="l">${selo(it.rar)}<span>${it.nome}</span><small>${h.repetida?'repetida · +'+L.DEVOLVE_REPETIDA:new Date(h.em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</small></div>`;}).join('');
-  return `<div class="lj-caixa-wrap"><div class="lj-caixa">${CAIXA_SVG}
+  return `<div class="lj-caixa-wrap"><div class="lj-caixa">${CAIXA}
       <div class="lj-preco" style="font-size:18px"><i class="ti ti-coin"></i>${L.PRECO_CAIXA}</div>
       <div class="chances">Comum ${L.CHANCE.comum} % · Raro ${L.CHANCE.raro} % · Épico ${L.CHANCE.epico} % · Lendário ${L.CHANCE.lend} %</div>
       <div class="chances">Repetida devolve ${L.DEVOLVE_REPETIDA} moedas</div>
@@ -182,8 +207,8 @@ function abrirUmaCaixa(){
   const r=L.abrirCaixa(carteiraDe(EU));
   if(!salvarCarteira(r.carteira)){SORTEANDO=false;toast('Não deu pra guardar neste navegador.');renderLoja();return;}
   const el=document.getElementById('lj-sorteio'),it=r.item;
-  document.getElementById('lj-sorteio-in').innerHTML=`<div class="brilho" style="--rc:${RAR_CSS[it.rar]}"></div>${CAIXA_SVG.replaceAll('ljcx','ljcx2')}
-    <div class="res"><div class="boneco">${figProva(it)}</div>${selo(it.rar)}<h2>${it.nome}</h2>
+  document.getElementById('lj-sorteio-in').innerHTML=`<div class="brilho" style="--rc:${RAR_CSS[it.rar]}"></div>${CAIXA}
+    <div class="res"><div class="boneco">${figProva(it)}</div><img class="cx-aberta" src="boneco/pecas/loja-caixa-aberta.webp" alt="">${selo(it.rar)}<h2>${it.nome}</h2>
       ${r.repetida?`<div class="rep">Repetida — +${L.DEVOLVE_REPETIDA} moedas</div>`:''}
       <div class="bts">${r.repetida?'':`<button class="btn pri" data-lj="vestir" data-v="${it.id}">Vestir agora</button>`}<button class="btn" data-lj="fecharSorteio" style="color:#fff">Fechar</button></div></div>
     <div class="pula" id="lj-pula">clique para pular</div>`;
