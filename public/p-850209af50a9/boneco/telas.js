@@ -164,13 +164,14 @@ const figProva=(it,extra='')=>{
   // usa todos os itens do catálogo só para desenhar a prova (não dá nada a ninguém)
   try{return BonecoDesenho.desenhar(provar(it),{classe:extra});}catch(e){console.warn(e);return'';}
 };
-const CAIXA='<img class="cx" src="boneco/pecas/loja-caixa.webp" alt="Caixa surpresa">';
+const imgCaixa=(k,aberta)=>`boneco/pecas/loja-caixa${aberta?'-aberta':''}${k==='surpresa'?'':'-'+k}.webp`;
+const COR_CAIXA={surpresa:'#3B6BFF',blusas:'#EF4444',casacos:'#A855F7',baixo:'#22C55E',acessorios:'#EC4899'};
 function diasParaSegunda(){const d=new Date();const n=(8-d.getDay())%7;return n===0?7:n;}
 function cabLoja(){
   const sv=L.saldoVisivel(saldoDeEu());
   document.getElementById('lj-sub').textContent='gaste moedas em roupas e emotes';
   document.getElementById('lj-saldo').innerHTML=`<img class="lj-moeda" src="boneco/pecas/loja-moeda.webp" alt=""><div><b id="lj-moedas">${textoSaldo()}</b> <span style="font-size:13px">moedas</span><small>1 ponto = 1 moeda · gastar não tira do ranking</small></div>`;
-  document.getElementById('lj-abas').innerHTML=[['vitrine','Vitrine'],['caixa','Caixa surpresa'],['guarda','Meu guarda-roupa']].map(([k,n])=>`<button class="aba${LJ_ABA===k?' on':''}" data-lj="aba" data-v="${k}">${n}</button>`).join('');
+  document.getElementById('lj-abas').innerHTML=[['vitrine','Vitrine'],['caixa','Caixas'],['guarda','Meu guarda-roupa']].map(([k,n])=>`<button class="aba${LJ_ABA===k?' on':''}" data-lj="aba" data-v="${k}">${n}</button>`).join('');
   return sv;
 }
 function cartaoVenda(it,sv,c){
@@ -180,24 +181,31 @@ function cartaoVenda(it,sv,c){
     :`<button class="btn pri" data-lj="comprar" data-v="${it.id}">Comprar</button>`;
   return `<div class="lj-card" style="--rc:${RAR_CSS[it.rar]}"><div class="boneco">${figProva(it)}</div>${selo(it.rar)}<div class="nome">${it.nome}</div><div class="lj-preco"><i class="ti ti-coin"></i>${nfmt(it.preco)}</div>${bt}</div>`;
 }
+// peça personalizada: não se compra, só mostra em qual caixa sai
+function cartaoEspecial(it,c){
+  const k=Object.keys(L.CAIXAS).find(k=>k!=='surpresa'&&L.CAIXAS[k].tem(it))||'surpresa';
+  return `<div class="lj-card" style="--rc:${RAR_CSS[it.rar]}"><div class="boneco">${figProva(it)}</div>${selo(it.rar)}<div class="nome">${it.nome}</div><div class="lj-preco so">sai na ${L.CAIXAS[k].nome.toLowerCase()}${k==='surpresa'?'':' e na surpresa'}</div>
+    ${c.itens.includes(it.id)?'<div class="lj-ja"><i class="ti ti-check"></i> Já é sua</div>':`<button class="btn" data-lj="verCaixa" data-v="${k}"><i class="ti ti-gift"></i> Ver a caixa</button>`}</div>`;
+}
 function htmlVitrine(sv){
   const c=carteiraDe(EU),dias=diasParaSegunda();
-  return `<h3 class="lj-tit">Edição especial <small>sempre à venda</small></h3><div class="lj-grade">${L.CATALOGO.filter(i=>L.ESPECIAIS.includes(i.peca)).map(i=>cartaoVenda(i,sv,c)).join('')}</div>
-    <h3 class="lj-tit">Vitrine da semana <small>troca toda segunda · ${dias===1?'falta 1 dia':`faltam ${dias} dias`} · lendário só sai na caixa surpresa</small></h3><div class="lj-grade">${L.vitrineDaSemana(new Date()).map(i=>cartaoVenda(i,sv,c)).join('')}</div>`;
+  return `<h3 class="lj-tit">Edição especial <small>lendárias · só saem nas caixas</small></h3><div class="lj-grade">${L.CATALOGO.filter(i=>L.ESPECIAIS.includes(i.peca)).map(i=>cartaoEspecial(i,c)).join('')}</div>
+    <h3 class="lj-tit">Vitrine da semana <small>troca toda segunda · ${dias===1?'falta 1 dia':`faltam ${dias} dias`} · lendário só sai nas caixas</small></h3><div class="lj-grade">${L.vitrineDaSemana(new Date()).map(i=>cartaoVenda(i,sv,c)).join('')}</div>`;
 }
 function htmlCaixa(sv){
   const c=carteiraDe(EU),n=Math.max(0,L.GARANTIA-c.caixasSemEpico),falta=L.PRECO_CAIXA-sv;
   const ult=c.historico.filter(h=>h.tipo==='caixa').slice(0,5).map(h=>{const it=L.item(h.id);if(!it)return'';
     return `<div class="l">${selo(it.rar)}<span>${it.nome}</span><small>${h.repetida?'repetida · +'+L.DEVOLVE_REPETIDA:new Date(h.em).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}</small></div>`;}).join('');
-  return `<div class="lj-caixa-wrap"><div class="lj-caixa">${CAIXA}
-      <div class="lj-preco" style="font-size:18px"><i class="ti ti-coin"></i>${L.PRECO_CAIXA}</div>
-      <div class="chances">Comum ${L.CHANCE.comum} % · Raro ${L.CHANCE.raro} % · Épico ${L.CHANCE.epico} % · Lendário ${L.CHANCE.lend} %</div>
-      <div class="chances">Repetida devolve ${L.DEVOLVE_REPETIDA} moedas</div>
-      <div class="garantia${n===0?' ja':''}" id="lj-garantia">${n===0?'A próxima é Épico garantido!':`Faltam ${n} ${n===1?'caixa':'caixas'} para Épico garantido`}</div>
-      ${falta>0?`<button class="btn" id="lj-abrir" disabled>Faltam ${nfmt(falta)} moedas</button>`:`<button class="btn pri" id="lj-abrir" data-lj="abrir"><i class="ti ti-gift"></i> Abrir caixa</button>`}
-      <button class="pilula" data-lj="som" aria-pressed="${comSom()}"><i class="ti ti-volume${comSom()?'':'-off'}"></i> Som da roleta: ${comSom()?'ligado':'desligado'}</button>
-    </div>
-    <div class="lj-hist"><h3>Últimos sorteios</h3>${ult||'<div style="font-size:12.5px;color:var(--txt3)">Nenhuma caixa aberta ainda.</div>'}</div></div>`;
+  const cartoes=Object.entries(L.CAIXAS).map(([k,cx])=>{const d=L.item(cx.destaque);return `<div class="cxs-c" data-caixa="${k}" style="--cc:${COR_CAIXA[k]}">
+      <button class="cxs-ver" data-lj="verPecas" data-v="${k}"><img class="cx" src="${imgCaixa(k)}" alt=""><b>${cx.nome}</b><span class="oq">${cx.oque}</span>
+      <span class="cxs-d" style="--rc:${RAR_CSS.lend}">${BonecoDesenho.desenharItem(d.id,120)}<span><small>Pode sair</small>${d.nome}</span></span>
+      <span class="cxs-l">Ver todas as peças <i class="ti ti-chevron-right"></i></span></button>
+      <button class="btn${falta>0?'':' pri'}" data-lj="abrir" data-v="${k}" ${falta>0?'disabled':''}>${falta>0?`Faltam ${nfmt(falta)} moedas`:`<i class="ti ti-gift"></i> Abrir · ${L.PRECO_CAIXA}`}</button></div>`;}).join('');
+  return `<div class="cxs-info"><div><b class="${n===0?'ja':''}" id="lj-garantia">${n===0?'A próxima caixa é Épico garantido!':`Faltam ${n} ${n===1?'caixa':'caixas'} para Épico garantido`}</b>
+      <span>Comum ${L.CHANCE.comum} % · Raro ${L.CHANCE.raro} % · Épico ${L.CHANCE.epico} % · Lendário ${L.CHANCE.lend} % · repetida devolve ${L.DEVOLVE_REPETIDA} moedas</span></div>
+      <button class="pilula" data-lj="som" aria-pressed="${comSom()}"><i class="ti ti-volume${comSom()?'':'-off'}"></i> Som da roleta: ${comSom()?'ligado':'desligado'}</button></div>
+    <div class="cxs">${cartoes}</div>
+    <div class="lj-hist"><h3>Últimos sorteios</h3>${ult||'<div style="font-size:12.5px;color:var(--txt3)">Nenhuma caixa aberta ainda.</div>'}</div>`;
 }
 const NOME_TIPO={cima:'Parte de cima',baixo:'Parte de baixo',pes:'Calçado',chapeu:'Chapéu',oculos:'Óculos',peito:'Adesivo',tecido:'Estampa',emote:'Emote'};
 const ORDEM_RAR={lend:0,epico:1,raro:2,comum:3};
@@ -210,7 +218,7 @@ function htmlGuarda(){
     ${meus.length?`<div class="lj-grade lj-meus">${meus.map(i=>`<div class="lj-card" style="--rc:${RAR_CSS[i.rar]}">${BonecoDesenho.desenharItem(i.id,200)}${selo(i.rar)}<div class="nome">${i.nome}</div>
         <button class="btn${usa(i)?'':' pri'}" data-lj="vestir" data-v="${i.id}" ${usa(i)?'disabled':''}>${usa(i)?'<i class="ti ti-check"></i> Em uso':i.slot==='emote'?'Usar':'Vestir'}</button>
         <div class="lj-dois"><button class="btn" data-lj="vender" data-v="${i.id}"><i class="ti ti-coin"></i> Vender ${nfmt(L.precoVenda(i.id))}</button><button class="btn" data-lj="dar" data-v="${i.id}" aria-label="Dar ${i.nome} de presente"><i class="ti ti-gift"></i> Dar</button></div></div>`).join('')}</div>`
-      :'<div class="lj-nada">Você ainda não tem peças além do kit do começo. Compre na vitrine ou abra uma caixa surpresa.</div>'}`;
+      :'<div class="lj-nada">Você ainda não tem peças além do kit do começo. Compre na vitrine ou abra uma caixa.</div>'}`;
 }
 function avisoPresente(){
   const p=paraMim()[0];if(!p)return'';
@@ -236,30 +244,30 @@ function tique(forte){
   }catch(e){}
 }
 const cartaRoleta=it=>`<div class="rl-carta" style="--rc:${RAR_CSS[it.rar]}">${BonecoDesenho.desenharItem(it.id,150)}<span>${it.nome}</span></div>`;
-function telaPremio(it,{titulo='',nota='',bts=''}){
-  return `<div class="res"><div class="boneco">${figProva(it)}</div><img class="cx-aberta" src="boneco/pecas/loja-caixa-aberta.webp" alt="">${selo(it.rar)}<h2>${it.nome}</h2>
+function telaPremio(it,{titulo='',nota='',bts='',caixa='surpresa'}){
+  return `<div class="res"><div class="boneco">${figProva(it)}</div><img class="cx-aberta" src="${imgCaixa(caixa,true)}" alt="">${selo(it.rar)}<h2>${it.nome}</h2>
     ${titulo?`<div class="de">${titulo}</div>`:''}${nota?`<div class="rep">${nota}</div>`:''}<div class="bts">${bts}</div></div>`;
 }
 const btsPremio=it=>`<button class="btn pri" data-lj="vestir" data-v="${it.id}">${it.slot==='emote'?'Usar agora':'Vestir agora'}</button><button class="btn claro" data-lj="vender" data-v="${it.id}">Vender por ${nfmt(L.precoVenda(it.id))}</button><button class="btn claro" data-lj="dar" data-v="${it.id}">Dar de presente</button>`;
 const btFechar='<button class="btn claro" data-lj="fecharSorteio">Fechar</button>';
-async function abrirUmaCaixa(){
-  if(SORTEANDO)return;
+async function abrirUmaCaixa(caixa){
+  if(SORTEANDO||!Object.hasOwn(L.CAIXAS,caixa))return;
   if(!L.podeGastar(saldoDeEu(),L.PRECO_CAIXA)){toast('Moedas não bastam para a caixa.');return;}
   SORTEANDO=true;
-  const b=document.getElementById('lj-abrir');if(b)b.disabled=true;
-  const r=L.abrirCaixa(carteiraDe(EU));
+  document.querySelectorAll('#t-loja [data-lj=abrir]').forEach(b=>{b.disabled=true;});
+  const r=L.abrirCaixa(carteiraDe(EU),Math.random,caixa);
   if(!salvarCarteira(r.carteira)){SORTEANDO=false;toast('Não deu pra guardar neste navegador.');renderLoja();return;}
-  const el=elSorteio(),it=r.item,{fita,parada}=L.fitaDaCaixa(it),deNovo=L.podeGastar(saldoDeEu(),L.PRECO_CAIXA)?`<button class="btn claro" data-lj="outra">Abrir outra · ${L.PRECO_CAIXA}</button>`:'';
+  const el=elSorteio(),it=r.item,{fita,parada}=L.fitaDaCaixa(it,{caixa}),deNovo=L.podeGastar(saldoDeEu(),L.PRECO_CAIXA)?`<button class="btn claro" data-lj="outra" data-v="${caixa}">Abrir outra · ${L.PRECO_CAIXA}</button>`:'';
   document.getElementById('lj-sorteio-in').innerHTML=`<div class="brilho" style="--rc:${RAR_CSS[it.rar]}"></div>
-    <div class="rl">${CAIXA}<div class="rl-janela"><div class="rl-fita">${fita.map(cartaRoleta).join('')}</div><i class="rl-marca"></i></div><div class="pula">clique para pular</div></div>
-    ${telaPremio(it,{nota:r.repetida?`Você já tinha: +${L.DEVOLVE_REPETIDA} moedas`:'',bts:(r.repetida?'':btsPremio(it))+deNovo+btFechar})}`;
+    <div class="rl"><div class="rl-nome">${L.CAIXAS[caixa].nome}</div><img class="cx" src="${imgCaixa(caixa)}" alt=""><div class="rl-janela"><div class="rl-fita">${fita.map(cartaRoleta).join('')}</div><i class="rl-marca"></i></div><div class="pula">clique para pular</div></div>
+    ${telaPremio(it,{caixa,nota:r.repetida?`Você já tinha: +${L.DEVOLVE_REPETIDA} moedas`:'',bts:(r.repetida?'':btsPremio(it))+deNovo+btFechar})}`;
   el.classList.remove('aberta','girando');el.classList.add('on');
   const meu=SORTEIO={},vale=()=>SORTEIO===meu; // se a pessoa pular ou fechar, esta rodada para aqui
   if(matchMedia('(prefers-reduced-motion:reduce)').matches){setTimeout(()=>vale()&&revelar(),300);return;}
   const janela=el.querySelector('.rl-janela'),tira=el.querySelector('.rl-fita');
   await Promise.all([BonecoDesenho.esperar(tira,2500),new Promise(ok=>setTimeout(ok,800))]);
   if(!vale())return;
-  el.classList.add('girando');el.querySelector('.rl .cx').src='boneco/pecas/loja-caixa-aberta.webp';
+  el.classList.add('girando');el.querySelector('.rl .cx').src=imgCaixa(caixa,true);
   const cartas=[...tira.children],alvo=cartas[parada],larg=alvo.offsetWidth,meio=janela.clientWidth/2,passo=cartas[1].offsetLeft-cartas[0].offsetLeft;
   // para em um ponto qualquer da carta, como na roleta do CS
   const fim=-(alvo.offsetLeft+larg*(.15+Math.random()*.7)-meio),inicio=meio-cartas[2].offsetLeft;
@@ -287,7 +295,7 @@ elSorteio().addEventListener('click',e=>{
   if(SORTEIO){revelar();return;}
   if(!b){if(e.target.id==='lj-sorteio')fecharSorteio();return;}
   const k=b.dataset.lj,v=b.dataset.v;fecharSorteio();
-  if(k==='outra')abrirUmaCaixa();else if(k!=='fecharSorteio')acaoPeca(k,v);
+  if(k==='outra')abrirUmaCaixa(v);else if(k!=='fecharSorteio')acaoPeca(k,v);
 });
 // ── vestir, vender e dar ──
 function acaoPeca(k,id){
@@ -306,12 +314,25 @@ let JAN=null; // {tipo, id, para}
 function abrirJanela(ic,tit,corpo,pe){
   document.getElementById('modal-lj-in').innerHTML=`<div class="painel-cab"><i class="ti ${ic}" style="color:var(--azul)"></i><span style="font-size:15px">${tit}</span><div class="espaco"></div><button class="btn-ic" data-jan="fechar" aria-label="Fechar"><i class="ti ti-x"></i></button></div>
     <div class="jan-corpo">${corpo}</div><div class="painel-pe">${pe}</div>`;
-  elJanela().classList.add('on');
+  elJanela().classList.remove('larga');elJanela().classList.add('on');
 }
 const pecaNaJanela=(it,txt)=>`<div class="jan-peca" style="--rc:${RAR_CSS[it.rar]}">${BonecoDesenho.desenharItem(it.id,160)}<div>${selo(it.rar)}<b>${it.nome}</b><small>${txt}</small></div></div>`;
+// tudo o que pode sair em uma caixa, uma raridade por vez (de 24 em 24, para não desenhar centenas de uma vez)
+const PECAS_POR_VEZ=24;
+function janelaPecas(caixa,rar='lend',ate=PECAS_POR_VEZ){
+  JAN={tipo:'pecas',caixa,rar,ate};
+  const cx=L.CAIXAS[caixa],c=carteiraDe(EU),esp=i=>L.ESPECIAIS.includes(i.peca),lista=[...cx.pecas[rar]].sort((a,b)=>esp(b)-esp(a)),temEsp=rar==='lend'&&lista.some(esp);
+  const falta=L.PRECO_CAIXA-L.saldoVisivel(saldoDeEu()),meus=lista.filter(i=>c.itens.includes(i.id)).length;
+  abrirJanela('ti-gift',cx.nome,`<div class="jp-abas">${['lend','epico','raro','comum'].map(r=>`<button data-jan="rar" data-v="${r}" class="${r===rar?'on':''}" style="--rc:${RAR_CSS[r]}" aria-pressed="${r===rar}"><b>${L.RAR_NOME[r]}</b><small>${L.CHANCE[r]} % · ${cx.pecas[r].length} ${cx.pecas[r].length===1?'peça':'peças'}</small></button>`).join('')}</div>
+    <p class="jan-nota jp-nota">Você tem ${meus} de ${lista.length}.${temEsp?' Metade das lendárias que saem são da edição especial.':''}</p>
+    <div class="jp-grade">${lista.slice(0,ate).map(i=>{const tem=c.itens.includes(i.id);return `<div class="jp-p${tem?' tem':''}" style="--rc:${RAR_CSS[rar]}">${esp(i)?'<em>Edição especial</em>':''}${BonecoDesenho.desenharItem(i.id,150)}<span>${i.nome}</span>${tem?'<small><i class="ti ti-check"></i> Já é sua</small>':''}</div>`;}).join('')}</div>
+    ${lista.length>ate?`<button class="btn jp-mais" data-jan="mais">Mostrar mais ${Math.min(PECAS_POR_VEZ,lista.length-ate)} de ${lista.length-ate}</button>`:''}`,
+    `<button class="btn" data-jan="fechar">Fechar</button><button class="btn pri" data-jan="abrirCaixa" ${falta>0?'disabled':''}>${falta>0?`Faltam ${nfmt(falta)} moedas`:`Abrir · ${L.PRECO_CAIXA}`}</button>`);
+  elJanela().classList.add('larga');
+}
 function janelaVender(it){
   JAN={tipo:'vender',id:it.id};const v=L.precoVenda(it.id);
-  abrirJanela('ti-coin','Vender peça',pecaNaJanela(it,it.preco?`Na loja custa ${nfmt(it.preco)}. Você recebe metade.`:'Só sai na caixa surpresa.')+`<p class="jan-nota">Ela sai do seu guarda-roupa e não dá para desfazer.</p>`,
+  abrirJanela('ti-coin','Vender peça',pecaNaJanela(it,it.preco?`Na loja custa ${nfmt(it.preco)}. Você recebe metade.`:'Só sai nas caixas.')+`<p class="jan-nota">Ela sai do seu guarda-roupa e não dá para desfazer.</p>`,
     `<button class="btn" data-jan="fechar">Ficar com ela</button><button class="btn pri" data-jan="vender">Vender por ${nfmt(v)} moedas</button>`);
 }
 const colegas=()=>Object.keys(FUNC_INFO).filter(l=>l!==EU&&FUNC_INFO[l].cargo!=='scanner');
@@ -327,6 +348,13 @@ elJanela().addEventListener('click',e=>{
   const b=e.target.closest('[data-jan]');if(!b||b.disabled||!JAN)return;
   const k=b.dataset.jan,it=L.item(JAN.id);
   if(k==='fechar'){fecharJanela();return;}
+  if(JAN.tipo==='pecas'){
+    const {caixa,rar,ate}=JAN,cx=document.getElementById('modal-lj-in'),y=cx.scrollTop;
+    if(k==='rar')janelaPecas(caixa,b.dataset.v);
+    else if(k==='mais'){janelaPecas(caixa,rar,ate+PECAS_POR_VEZ);cx.scrollTop=y;}
+    else if(k==='abrirCaixa'){fecharJanela();abrirUmaCaixa(caixa);}
+    return;
+  }
   if(k==='para'){
     JAN.para=b.dataset.v;for(const x of b.parentElement.children)x.classList.toggle('on',x===b);
     const en=document.getElementById('jan-enviar');en.disabled=false;en.textContent='Enviar para '+nomePuro(JAN.para).split(' ')[0];return;
@@ -357,7 +385,9 @@ document.getElementById('t-loja').addEventListener('click',e=>{
   const k=b.dataset.lj;
   if(k==='aba'){LJ_ABA=b.dataset.v;renderLoja();}
   else if(k==='guarda')abrirCriador('editar');
-  else if(k==='abrir')abrirUmaCaixa();
+  else if(k==='abrir')abrirUmaCaixa(b.dataset.v);
+  else if(k==='verPecas')janelaPecas(b.dataset.v);
+  else if(k==='verCaixa'){LJ_ABA='caixa';renderLoja();document.querySelector(`#t-loja .cxs [data-caixa="${b.dataset.v}"]`)?.scrollIntoView({block:'center'});}
   else if(k==='som'){gravar('previa2_som',!comSom());renderLoja();tique(true);}
   else if(k==='abrirPresente')abrirPresente();
   else if(k==='vestir'||k==='vender'||k==='dar')acaoPeca(k,b.dataset.v);

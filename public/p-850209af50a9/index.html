@@ -1207,14 +1207,36 @@ aside.painel .painel-pe{padding-bottom:14px}
 .lj-card .btn{height:34px;width:100%;font-size:13px}
 .lj-card .btn[disabled]{opacity:.55;cursor:not-allowed}
 .lj-ja{font-size:12.5px;color:var(--ok,#22C55E);display:flex;align-items:center;gap:5px;height:34px}
-.lj-caixa-wrap{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:20px;padding:0 12px;align-items:start}
-.lj-caixa{border:1px solid var(--borda);border-radius:18px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
-  background:radial-gradient(90% 70% at 50% 10%,color-mix(in srgb,#A855F7 22%,transparent),transparent 70%),var(--sup)}
-.lj-caixa img.cx{width:150px;height:150px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
-.lj-caixa .chances{font-size:12px;color:var(--txt2)}
-.lj-caixa .garantia{font-size:12.5px;color:#C4B5FD}
-.lj-caixa .garantia.ja{color:#F5C842;font-weight:600}
-.lj-caixa .btn{width:100%}
+.cxs-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:2px 12px 14px}
+.cxs-info b{display:block;font-weight:500;font-size:14px;color:#C4B5FD}.cxs-info b.ja{color:#F5C842}
+[data-tema="claro"] .cxs-info b:not(.ja){color:#7C3AED}
+.cxs-info span{font-size:12.5px;color:var(--txt3)}
+.cxs{display:grid;grid-template-columns:repeat(auto-fill,minmax(164px,1fr));gap:12px;padding:0 12px 16px}
+.cxs-c{min-width:0;border:1px solid color-mix(in srgb,var(--cc) 35%,var(--borda));border-radius:18px;padding:18px 11px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;
+  background:radial-gradient(90% 60% at 50% 12%,color-mix(in srgb,var(--cc) 24%,transparent),transparent 72%),var(--sup)}
+.cxs-c img.cx{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35));transition:transform .2s}
+.cxs-ver{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;flex:1;text-align:center;border-radius:12px}
+.cxs-ver:hover img.cx{transform:translateY(-4px) rotate(-2deg)}
+.cxs-ver b{font-size:15px;font-weight:500;margin-top:4px}.cxs-ver .oq{font-size:12.5px;line-height:1.35;color:var(--txt3);flex:1}
+.cxs-l{font-size:12.5px;color:var(--azul)}.cxs-ver:hover .cxs-l{text-decoration:underline}
+.cxs-d{display:flex;align-items:center;gap:9px;width:100%;padding:6px 9px;border-radius:12px;border:1px solid color-mix(in srgb,var(--rc) 45%,var(--borda));background:color-mix(in srgb,var(--rc) 10%,var(--sup));font-size:12.5px;line-height:1.2;text-align:left}
+.cxs-d .fig-item{width:44px;height:44px;flex:none}.cxs-d small{display:block;font-size:11px;color:var(--txt3);margin-bottom:2px}
+.cxs-c .btn{width:100%}.lj-preco.so{font-family:inherit;font-size:12.5px;color:var(--txt3)}
+.rl-nome{font-size:17px;font-weight:500;color:#fff}
+#modal-lj.larga .modal-in{width:min(820px,95vw)}
+.jp-abas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.jp-abas button{padding:8px 6px;border-radius:12px;border:1px solid var(--borda);border-bottom:3px solid var(--rc);text-align:center;color:var(--txt2)}
+.jp-abas button.on{background:color-mix(in srgb,var(--rc) 20%,var(--sup));color:var(--txt);border-color:var(--rc)}
+.jp-abas b{display:block;font-weight:500;font-size:14px}.jp-abas small{font-size:11.5px;color:var(--txt3)}
+.jan-nota.jp-nota{margin:12px 0}
+.jp-grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.jp-p{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 8px 9px;border-radius:10px;border:1px solid color-mix(in srgb,var(--rc) 35%,var(--borda));border-bottom:4px solid var(--rc);background:color-mix(in srgb,var(--rc) 9%,var(--sup));text-align:center;font-size:12px;line-height:1.25}
+.jp-p .fig-item{width:84px;height:84px}.jp-p.tem .fig-item{opacity:.45}.jp-p small{font-size:11.5px;color:var(--ok,#22C55E)}
+.jp-p em{font-style:normal;font-size:10.5px;font-weight:600;color:#3A2600;background:#F5C842;border-radius:99px;padding:2px 8px}
+.jp-mais{display:block;margin:14px auto 0}
+#modal-lj.larga .painel-pe{position:sticky;bottom:0;background:var(--sup)}
+@media (max-width:560px){.jp-abas{grid-template-columns:1fr 1fr}}
+#lj-corpo>.lj-hist{margin:0 12px 16px}
 .lj-hist{border:1px solid var(--borda);border-radius:16px;padding:14px 16px;background:var(--sup)}
 .lj-hist h3{font-size:13px;font-weight:500;margin:0 0 8px;color:var(--txt2)}
 .lj-hist .l{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--linha);font-size:13px}
@@ -1288,7 +1310,6 @@ aside.painel .painel-pe{padding-bottom:14px}
 .pf-moedas{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:13px;color:var(--txt2)}
 .pf-moedas b{font-family:var(--mono);color:var(--txt)}
 .pf-moedas i.ti-coin{color:#F2B33D}
-@container (max-width:640px){.lj-caixa-wrap{grid-template-columns:1fr}}
 /* RANKING: pódio com os bonequinhos */
 .eq-podio.podio3{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:4px 0 12px;padding:22px 10px 0;border:1px solid var(--borda);border-radius:16px;overflow:hidden;
   background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--cisne-azul2) 22%,transparent),transparent 70%),linear-gradient(180deg,color-mix(in srgb,var(--cisne-azul) 10%,var(--sup)),var(--sup))}
@@ -1746,7 +1767,7 @@ body.trancado{overflow:hidden}
 <div class="modal" id="modal-perfil"><div class="modal-in" id="modal-perfil-in"></div></div>
 <div class="modal" id="modal-criador"><div class="modal-in" id="modal-criador-in"></div></div>
 <div class="modal" id="modal-lj"><div class="modal-in" id="modal-lj-in"></div></div>
-<div class="lj-sorteio" id="lj-sorteio" role="dialog" aria-label="Caixa surpresa"><div class="cena" id="lj-sorteio-in"></div></div>
+<div class="lj-sorteio" id="lj-sorteio" role="dialog" aria-label="Abrir caixa"><div class="cena" id="lj-sorteio-in"></div></div>
 <div class="modal" id="modal-etqh"><div class="modal-in" style="width:min(980px,95vw)">
   <div class="painel-cab"><i class="ti ti-history" style="color:var(--c-cad)"></i><span style="font-size:15px">Histórico de etiquetas</span><span class="conta mono" id="et-conta" style="font-size:12px;color:var(--txt3)"></span><div class="espaco"></div><button class="btn-ic" onclick="fecharEtqHist()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
   <div style="padding:14px 18px 10px;border-bottom:1px solid var(--borda)"><div class="busca-g" style="margin:0;max-width:none"><i class="ti ti-search"></i><input id="et-q" placeholder="Nº, morador, lote e unidade (12 3), local ou rastreio" autocomplete="off" oninput="etPag=1;renderEtiquetas()"/></div>
