@@ -53,6 +53,16 @@ function camadas(cfgCru){
   return saida;
 }
 
+// a peça sozinha, sem o boneco (roleta e guarda-roupa). null = emote que não tem desenho
+function camadaDoItem(id){
+  const it=BL.item(id);if(!it)return null;
+  if(it.slot==='emote')return it.peca==='tchau'||it.peca==='joinha'?{nome:'mao-'+it.peca,cor:'#e0a878'}:null;
+  if(it.slot==='peito')return{nome:'adesivo-'+(ADESIVO[it.peca]||it.peca)};
+  const veste=it.slot==='tecido'?{cima:'cima.camiseta.branco.liso',tecido:id}:{[it.slot]:id},alvo=it.slot==='tecido'?'cima-camiseta':arquivo(it.slot,it.peca);
+  const t=camadas({veste}).find(c=>c.nome===alvo);
+  return t?{...t,desde:undefined}:null;
+}
+
 // ── daqui para baixo precisa de navegador ──
 const PASTA=(()=>{try{return new URL('pecas/',document.currentScript.src).href;}catch(e){return'boneco/pecas/';}})();
 const tela=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c;};
@@ -125,7 +135,7 @@ async function pintada(t){
 }
 // peça pronta para colar: [imagem, x, y]
 async function camadaPronta(t){
-  const [x0,y0,w,h]=P(t.nome).caixa,im=await pintada(t);
+  const im=await pintada(t),[x0,y0,w,h]=P(t.nome).caixa||[0,0,im.width,im.height];
   if(!t.adesivo&&!t.corte&&!t.desde)return[im,x0,y0];
   const c=tela(w,h),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0);
   if(t.desde)x.clearRect(0,0,w,t.desde-y0);
@@ -144,9 +154,13 @@ async function montar(cfg,recorte,larg){
   }
   c.falhou=falhou;return c;
 }
+async function montarItem(id,larg){
+  const c=tela(larg,larg),[im]=await camadaPronta(camadaDoItem(id)),x=c.getContext('2d'),e=Math.min((larg-8)/im.width,(larg-8)/im.height,1.6);
+  x.imageSmoothingQuality='high';x.drawImage(im,(larg-im.width*e)/2,(larg-im.height*e)/2,im.width*e,im.height*e);return c;
+}
 function pronto(chave){
   const [cfg,recorte,larg]=JSON.parse(chave);
-  if(!FAZENDO.has(chave))FAZENDO.set(chave,montar(cfg,recorte,larg).then(c=>{if(!c.falhou)PRONTOS.set(chave,c);return c;}).finally(()=>FAZENDO.delete(chave)));
+  if(!FAZENDO.has(chave))FAZENDO.set(chave,(recorte==='item'?montarItem(cfg,larg):montar(cfg,recorte,larg)).then(c=>{if(!c.falhou)PRONTOS.set(chave,c);return c;}).finally(()=>FAZENDO.delete(chave)));
   return FAZENDO.get(chave);
 }
 if(!NODE&&raiz.customElements&&!customElements.get('boneco-fig')){
@@ -156,7 +170,7 @@ if(!NODE&&raiz.customElements&&!customElements.get('boneco-fig')){
       const chave=this.dataset.b,c=document.createElement('canvas');this.append(c);
       const cola=p=>{c.width=p.width;c.height=p.height;c.getContext('2d').drawImage(p,0,0);};
       const ja=PRONTOS.get(chave);
-      if(ja)cola(ja);else pronto(chave).then(cola).catch(e=>console.warn('boneco',e));
+      this.feito=ja?(cola(ja),Promise.resolve()):pronto(chave).then(cola).catch(e=>console.warn('boneco',e));
       const m=this.dataset.mao;
       if(m){const mao=document.createElement('canvas');mao.className='mao';this.append(mao);
         const pele='#'+JSON.parse(chave)[0].pele;
@@ -172,6 +186,13 @@ function desenhar(cfg,opts={}){
   const inteiro=recorte==='tudo',cls=[inteiro?'fig':'fig-mini',opts.classe,inteiro&&em?'emote-'+em:''].filter(Boolean).join(' ');
   return`<boneco-fig class="${esc(cls)}" data-b="${esc(chave)}"${inteiro&&(em==='tchau'||em==='joinha')?` data-mao="${em}"`:''}></boneco-fig>`;
 }
-const API={desenhar,camadas,RECORTE,ACEITA_ADESIVO:Object.keys(PEITO_Y),limparCache:()=>{PINTADAS.clear();PRONTOS.clear();}};
+const ICONE_EMOTE={pulinho:'ti-arrow-big-up-lines',danca:'ti-music'};
+function desenharItem(id,larg=160){
+  if(!camadaDoItem(id)){const it=BL.item(id);return`<span class="fig-item so-icone"><i class="ti ${ICONE_EMOTE[it&&it.peca]||'ti-shirt'}"></i></span>`;}
+  return`<boneco-fig class="fig-item" data-b="${esc(JSON.stringify([id,'item',larg]))}"></boneco-fig>`;
+}
+// espera os desenhos de dentro de um elemento (no máximo ms)
+const esperar=(el,ms)=>Promise.race([Promise.all([...el.querySelectorAll('boneco-fig')].map(f=>f.feito)),new Promise(r=>setTimeout(r,ms))]);
+const API={desenhar,desenharItem,esperar,camadas,camadaDoItem,RECORTE,ACEITA_ADESIVO:Object.keys(PEITO_Y),limparCache:()=>{PINTADAS.clear();PRONTOS.clear();}};
 if(NODE)module.exports=API;else raiz.BonecoDesenho=API;
 })(typeof window!=='undefined'?window:globalThis);

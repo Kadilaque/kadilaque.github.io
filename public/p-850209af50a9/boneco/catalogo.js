@@ -27,10 +27,10 @@ const ROSTO={
 };
 const COM_PANO=['hijab','turbante','black-faixa'];
 const PECAS={
-  cima:{camiseta:'Camiseta',longa:'Manga longa',regata:'Regata',cropped:'Cropped',polo:'Polo',social:'Camisa social',time:'Camisa de time',moletom:'Moletom com capuz',sueter:'Suéter',jaqueta:'Jaqueta aberta',puffer:'Jaqueta puffer',blazer:'Blazer e gravata',uniforme:'Uniforme da portaria'},
-  baixo:{reta:'Jeans reto',rasgada:'Jeans rasgado',larga:'Calça larga',baggy:'Baggy com cinto',cargo:'Cargo',pantalona:'Pantalona',jogger:'Jogger',socialB:'Calça social',bermuda:'Bermuda',short:'Short',saia:'Saia'},
+  cima:{camiseta:'Camiseta',longa:'Manga longa',regata:'Regata',cropped:'Cropped',polo:'Polo',social:'Camisa social',time:'Camisa de time',moletom:'Moletom com capuz',sueter:'Suéter',jaqueta:'Jaqueta aberta',puffer:'Jaqueta puffer',blazer:'Blazer e gravata',uniforme:'Uniforme da portaria',plaid:'Plaid Polo'},
+  baixo:{reta:'Jeans reto',rasgada:'Jeans rasgado',larga:'Calça larga',baggy:'Baggy com cinto',cargo:'Cargo',pantalona:'Pantalona',jogger:'Jogger',socialB:'Calça social',bermuda:'Bermuda',short:'Short',saia:'Saia',chairman:'Chairman Shorts'},
   pes:{tenis:'Tênis',retro:'Tênis retrô',cano:'Tênis cano alto',bota:'Bota',socialP:'Sapato social',chinelo:'Chinelo'},
-  chapeu:{bone:'Boné',boneTras:'Boné virado',gorro:'Gorro',caido:'Gorro caído',pompom:'Gorro com pompom',bucket:'Bucket',fedora:'Chapéu fedora',palha:'Chapéu de palha',fone:'Fone de ouvido',coroa:'Coroa'},
+  chapeu:{bone:'Boné',boneTras:'Boné virado',gorro:'Gorro',caido:'Gorro caído',pompom:'Gorro com pompom',bucket:'Bucket',fedora:'Chapéu fedora',palha:'Chapéu de palha',fone:'Fone de ouvido',coroa:'Coroa',baseball:'Baseball Cap'},
   tecido:{pneu:'Estampa marca de pneu',faixas:'Estampa duas faixas',chamas:'Estampa em chamas'},
   peito:{coracao:'Coração no peito',raio:'Raio no peito',estrela:'Estrela no peito',carinha:'Carinha no peito',cisne:'Cisne no peito',chama:'Chama no peito',planeta:'Planeta no peito',
     arteCisne:'Emblema do Cisne',arteEntrega:'Encomenda com asas',arteNoite:'Turno da noite'},
@@ -40,6 +40,11 @@ const PECAS={
 const SLOTS=['cima','baixo','pes','chapeu','oculos','peito','tecido'];
 const RAR_NOME={comum:'Comum',raro:'Raro',epico:'Épico',lend:'Lendário'};
 const PRECO={comum:40,raro:100,epico:250},PRECO_CAIXA=120,CHANCE={comum:60,raro:28,epico:10,lend:2},DEVOLVE_REPETIDA=60,GARANTIA=20;
+
+// peças de edição especial: uma cor só (a do desenho) e sempre à venda na Loja
+const ESPECIAIS=['baseball','plaid','chairman'];
+// quanto vale para vender; o lendário não tem preço de compra, então tem um valor próprio
+const VALOR_LEND=500;
 
 // ── monta o catálogo ──
 const CATALOGO=[],POR_ID=new Map();
@@ -52,6 +57,7 @@ function poe(slot,peca,cor,est,rar){
   CATALOGO.push(it);POR_ID.set(id,it);
 }
 for(const slot of ['cima','baixo','pes','chapeu'])for(const peca of Object.keys(PECAS[slot])){
+  if(ESPECIAIS.includes(peca)){poe(slot,peca,null,null,'epico');continue;}
   if(peca==='coroa'){poe(slot,peca,null,null,'lend');continue;}
   if(peca==='fone'){poe(slot,peca,null,null,'comum');continue;}
   if(peca==='uniforme'){poe(slot,peca,'azul','liso','comum');continue;}
@@ -106,6 +112,38 @@ function abrirCaixa(carteira,rnd=Math.random){
   anota(c,{id:it.id,tipo:'caixa',repetida});
   return{item:it,repetida,carteira:c};
 }
+// ── vender, dar e receber: só o que não é do kit (o básico é de todo mundo) ──
+const podePassar=(c,id)=>!!item(id)&&!NO_KIT.has(id)&&c.itens.includes(id);
+const precoVenda=id=>{const it=item(id);return it?Math.floor((it.preco??VALOR_LEND)/2):0;};
+function vender(carteira,id){
+  const c=normalizarCarteira(carteira);
+  if(!podePassar(c,id))return null;
+  const valor=precoVenda(id);
+  c.itens=c.itens.filter(i=>i!==id);c.devolvido+=valor;anota(c,{id,tipo:'venda',valor});
+  return c;
+}
+function darPresente(carteira,id,para){
+  const c=normalizarCarteira(carteira);
+  if(!para||!podePassar(c,id))return null;
+  c.itens=c.itens.filter(i=>i!==id);anota(c,{id,tipo:'deu',para});
+  return c;
+}
+// quem já tem a peça recebe o mesmo valor da venda em moedas
+function receberPresente(carteira,id,de){
+  const c=normalizarCarteira(carteira);
+  if(!item(id))return null;
+  const repetida=c.itens.includes(id)||NO_KIT.has(id),valor=repetida?precoVenda(id):0;
+  if(repetida)c.devolvido+=valor;else c.itens.push(id);
+  anota(c,{id,tipo:'ganhou',de,repetida});
+  return{carteira:c,repetida,valor};
+}
+// ── roleta da caixa: só enfeite, o prêmio já foi sorteado antes. As peças da fita saem com as chances de verdade ──
+function fitaDaCaixa(premio,{total=52,parada=44,variedade=16}={},rnd=Math.random){
+  const sorteia=()=>{const x=rnd()*100,r=x<CHANCE.comum?'comum':x<CHANCE.comum+CHANCE.raro?'raro':x<100-CHANCE.lend?'epico':'lend';return pega(SORTEAVEIS[r],rnd);};
+  const poucas=Array.from({length:variedade},sorteia); // poucas peças diferentes = pouca imagem para baixar
+  const fita=Array.from({length:total},()=>pega(poucas,rnd));fita[parada]=premio;
+  return{fita,parada};
+}
 function saldo({fechados={},atual={},login,lancamento,carteira}){
   const c=normalizarCarteira(carteira);let s=0;
   for(const k of Object.keys(fechados))if(k>=lancamento)s+=num(fechados[k]?.[login]?.pts);
@@ -119,7 +157,7 @@ const dois=n=>String(n).padStart(2,'0');
 function segundaDe(data){const d=new Date(data);d.setDate(d.getDate()-(d.getDay()+6)%7);return`${d.getFullYear()}-${dois(d.getMonth()+1)}-${dois(d.getDate())}`;}
 function vitrineDaSemana(data){
   const rnd=semeado(hashStr('vitrine'+segundaDe(data))),out=[];
-  for(const [r,n] of [['comum',3],['raro',2],['epico',1]]){const pool=SORTEAVEIS[r].slice();for(let k=0;k<n;k++)out.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);}
+  for(const [r,n] of [['comum',3],['raro',2],['epico',1]]){const pool=SORTEAVEIS[r].filter(i=>!ESPECIAIS.includes(i.peca));for(let k=0;k<n;k++)out.push(pool.splice(Math.floor(rnd()*pool.length),1)[0]);}
   return out;
 }
 
@@ -157,6 +195,6 @@ function cfgDeMentira(login){
 }
 
 const API={hashStr,semeado,CORES,NEON,ROSTO,PECAS,SLOTS,COM_PANO,ESTAMPA,RAR_NOME,CATALOGO,item,KIT,PRECO,PRECO_CAIXA,CHANCE,DEVOLVE_REPETIDA,GARANTIA,
-  carteiraVazia,normalizarCarteira,normalizarCfg,cfgPadrao,cfgDeMentira,segundaDe,vitrineDaSemana,comprar,abrirCaixa,saldo,saldoVisivel,podeGastar};
+  carteiraVazia,normalizarCarteira,normalizarCfg,ESPECIAIS,podePassar,precoVenda,vender,darPresente,receberPresente,fitaDaCaixa,cfgPadrao,cfgDeMentira,segundaDe,vitrineDaSemana,comprar,abrirCaixa,saldo,saldoVisivel,podeGastar};
 if(typeof module!=='undefined'&&module.exports)module.exports=API;else raiz.BonecoLoja=API;
 })(typeof window!=='undefined'?window:globalThis);

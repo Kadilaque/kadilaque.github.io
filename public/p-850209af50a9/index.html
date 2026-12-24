@@ -1239,9 +1239,52 @@ aside.painel .painel-pe{padding-bottom:14px}
 .lj-sorteio .res h2{font-size:20px;font-weight:500;margin:0}
 .lj-sorteio .rep{color:#FDE68A;font-size:13px}
 .lj-sorteio .pula{font-size:12px;color:rgba(255,255,255,.6)}
-.lj-sorteio .bts{display:flex;gap:8px}
+.lj-sorteio .bts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.lj-sorteio .btn.claro{color:#fff;border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.lj-sorteio .de{font-size:14px;color:rgba(255,255,255,.85);max-width:420px}
+/* roleta da caixa */
+.rl{display:flex;flex-direction:column;align-items:center;gap:14px;width:100vw}
+.lj-sorteio.aberta .rl{display:none}
+.lj-sorteio .rl img.cx{width:150px;height:150px}
+.lj-sorteio.girando .rl img.cx{animation:none}
+.rl-janela{position:relative;width:min(1100px,100vw);overflow:hidden;padding:14px 0;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-block:1px solid rgba(255,255,255,.14);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.rl-fita{display:flex;gap:8px;width:max-content;will-change:transform;opacity:0;transition:opacity .25s}
+.lj-sorteio.girando .rl-fita{opacity:1}
+.rl-carta{width:136px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 8px 9px;border-radius:8px;border-bottom:5px solid var(--rc);color:#fff;
+  background:linear-gradient(180deg,#2a3142 0%,color-mix(in srgb,var(--rc) 42%,#1b2130) 100%)}
+.rl-carta .fig-item{width:96px;height:96px}
+.rl-carta span:last-child{font-size:11.5px;line-height:1.2;height:28px;display:flex;align-items:center;text-align:center}
+.rl-carta.ganhou{animation:rl-ganhou .45s ease-in-out 2 alternate;box-shadow:0 0 0 2px #fff inset,0 0 26px var(--rc)}
+@keyframes rl-ganhou{to{filter:brightness(1.45)}}
+.rl-marca{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#F5C842;box-shadow:0 0 12px rgba(245,200,66,.8);z-index:2}
+.rl-marca::before,.rl-marca::after{content:"";position:absolute;left:50%;margin-left:-9px;border:9px solid transparent}
+.rl-marca::before{top:0;border-top-color:#F5C842;border-bottom:0}.rl-marca::after{bottom:0;border-bottom-color:#F5C842;border-top:0}
+.rl-marca.bate{animation:rl-bate .09s ease-out}
+@keyframes rl-bate{50%{transform:skewX(-3deg)}}
+.fig-item{display:block;width:120px;height:120px}.fig-item>canvas{width:100%;height:100%;display:block;object-fit:contain}
+.fig-item.so-icone{display:grid;place-items:center;font-size:54px;color:#C4B5FD}
+/* guarda-roupa, presentes e janelas */
+.lj-tit{font-size:15px;font-weight:500;margin:18px 12px 12px}.lj-tit:first-child{margin-top:4px}
+.lj-tit small{font-size:12.5px;font-weight:400;color:var(--txt3);margin-left:8px}
+.lj-guarda-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 12px 12px 0}.lj-guarda-top .lj-dica{margin-block:0;flex:1 1 260px}
+.lj-meus{padding-bottom:16px}
+.lj-card{min-width:0}.lj-card .nome{white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.25;min-height:2.5em;display:flex;align-items:center;justify-content:center}
+.lj-dois{display:grid;grid-template-columns:3fr 2fr;gap:6px;width:100%}.lj-dois .btn{padding:0 6px;font-size:12.5px;white-space:nowrap}
+.lj-nada{margin:0 12px;padding:28px 18px;border:1px dashed var(--borda);border-radius:16px;text-align:center;color:var(--txt3);font-size:13.5px}
+.lj-chegou{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 12px 16px;padding:12px 16px;border:1px solid color-mix(in srgb,#F5C842 50%,var(--borda));border-radius:16px;background:color-mix(in srgb,#F5C842 9%,var(--sup))}
+.lj-chegou img{width:46px;height:46px;object-fit:contain}.lj-chegou div{flex:1 1 180px;font-size:14px}.lj-chegou b{font-weight:500}.lj-chegou span{display:block;font-size:12.5px;color:var(--txt3);margin-top:2px}
+#modal-lj{z-index:97}
+.jan-corpo{padding:16px 20px}
+.jan-peca{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--rc) 45%,var(--borda));background:color-mix(in srgb,var(--rc) 12%,var(--sup))}
+.jan-peca .fig-item{width:84px;height:84px;flex:none}.jan-peca b{display:block;font-weight:500;font-size:15px;margin:6px 0 3px}.jan-peca small{font-size:12.5px;color:var(--txt3)}
+.jan-nota{font-size:12.5px;color:var(--txt3);margin:12px 0 0}
+.jan-gente{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin-bottom:12px}
+.jan-gente button{display:flex;align-items:center;gap:9px;padding:7px 10px;border:1px solid var(--borda);border-radius:12px;font-size:13px;text-align:left}
+.jan-gente button.on{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul) inset}.jan-gente button:disabled{opacity:.5;cursor:not-allowed}.jan-gente small{display:block;font-size:11px;color:var(--txt3)}
+@media (max-width:640px){.rl-carta{width:112px}.rl-carta .fig-item{width:78px;height:78px}}
 @keyframes lj-treme{from{transform:rotate(-6deg) scale(1)}to{transform:rotate(6deg) scale(1.06)}}
-@media (prefers-reduced-motion:reduce){.lj-sorteio img.cx{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.lj-sorteio img.cx,.rl-marca,.rl-carta{animation:none!important}}
 .pf-moedas{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-size:13px;color:var(--txt2)}
 .pf-moedas b{font-family:var(--mono);color:var(--txt)}
 .pf-moedas i.ti-coin{color:#F2B33D}
@@ -1702,6 +1745,7 @@ body.trancado{overflow:hidden}
 <div class="modal" id="modal-scan"><div class="modal-in" id="modal-scan-in"></div></div>
 <div class="modal" id="modal-perfil"><div class="modal-in" id="modal-perfil-in"></div></div>
 <div class="modal" id="modal-criador"><div class="modal-in" id="modal-criador-in"></div></div>
+<div class="modal" id="modal-lj"><div class="modal-in" id="modal-lj-in"></div></div>
 <div class="lj-sorteio" id="lj-sorteio" role="dialog" aria-label="Caixa surpresa"><div class="cena" id="lj-sorteio-in"></div></div>
 <div class="modal" id="modal-etqh"><div class="modal-in" style="width:min(980px,95vw)">
   <div class="painel-cab"><i class="ti ti-history" style="color:var(--c-cad)"></i><span style="font-size:15px">Histórico de etiquetas</span><span class="conta mono" id="et-conta" style="font-size:12px;color:var(--txt3)"></span><div class="espaco"></div><button class="btn-ic" onclick="fecharEtqHist()" title="Fechar (Esc)"><i class="ti ti-x"></i></button></div>
